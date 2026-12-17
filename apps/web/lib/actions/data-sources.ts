@@ -124,6 +124,7 @@ export async function syncDataSourceAction(_prev: FormState, formData: FormData)
   const id = field(formData, 'id');
   const res = await apiRequest(`/data-sources/${encodeURIComponent(id)}/sync`, { method: 'POST' });
   revalidatePath(`/data-sources/${id}`);
+  revalidatePath('/data-sources');
   if (!res.ok) return { error: res.error };
   return { success: 'Schema re-discovered.' };
 }

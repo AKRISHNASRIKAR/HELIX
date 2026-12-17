@@ -10,7 +10,8 @@ import {
 import { formatCell, formatNumber, formatPercent, formatRelative } from '../../../../lib/format';
 import { formatDate } from '../../../../lib/investigations';
 import { Panel } from '../../../../components/panel';
-import { EmptyState, Notice, PageHeader, linkClass } from '../../../../components/ui';
+import { EmptyState, Notice, PageHeader } from '../../../../components/ui';
+import { BackLink as BackLinkButton } from '../../../../components/back-link';
 import { MotionRow, ShareBar } from '../../../../components/brand/motion-row';
 import { SourceTile } from '../../../../components/brand/source-icon';
 import { Reveal } from '../../../../components/motion';
@@ -133,9 +134,7 @@ export default async function DataSourceDetailPage({
 
 function BackLink() {
   return (
-    <Link href="/data-sources" className={`text-sm ${linkClass}`}>
-      ← Data sources
-    </Link>
+    <BackLinkButton href="/data-sources" label="Data sources" />
   );
 }
 
@@ -217,12 +216,15 @@ async function TableDetail({ sourceId, table }: { sourceId: string; table: Disco
         ) : preview.data.rows.length === 0 ? (
           <EmptyState title="This table is empty" />
         ) : (
-          <div className="-mx-5 -mb-5 max-h-[480px] overflow-auto border-t border-[var(--border)]">
+          <div className="relative -mx-5 -mb-5 border-t border-[var(--border)]">
+            {/* Fades the right edge so a wide table reads as scrollable sideways. */}
+            <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 rounded-br-2xl bg-gradient-to-l from-[var(--surface)] to-transparent" />
+            <div className="max-h-[480px] overflow-auto [scrollbar-color:var(--border-strong)_transparent] [scrollbar-width:thin]">
             <table className="w-full text-xs">
               <thead className="sticky top-0 bg-[var(--surface)] text-left text-[11px] text-[var(--text-muted)] shadow-[0_1px_0_var(--border)]">
                 <tr>
                   {preview.data.columns.map((col) => (
-                    <th key={col} scope="col" className="whitespace-nowrap px-3 py-2 font-mono font-medium first:pl-5">
+                    <th key={col} scope="col" className="whitespace-nowrap px-3 py-2 font-mono font-medium first:pl-5 last:pr-12">
                       {col}
                     </th>
                   ))}
@@ -236,7 +238,7 @@ async function TableDetail({ sourceId, table }: { sourceId: string; table: Disco
                       return (
                         <td
                           key={col}
-                          className={`max-w-[260px] truncate whitespace-nowrap px-3 py-1.5 font-mono tabular-nums first:pl-5 ${
+                          className={`max-w-[260px] truncate whitespace-nowrap px-3 py-1.5 font-mono tabular-nums first:pl-5 last:pr-12 ${
                             value == null ? 'text-[var(--text-muted)]' : ''
                           }`}
                           title={formatCell(value)}
@@ -249,6 +251,7 @@ async function TableDetail({ sourceId, table }: { sourceId: string; table: Disco
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
         )}
       </Panel>

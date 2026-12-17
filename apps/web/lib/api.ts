@@ -385,6 +385,18 @@ export interface TableProfile {
 }
 
 export const getDataSources = () => getJson<DataSourceSummary[]>('/data-sources');
+
+/** Slack alert status from `GET /notifications/slack` (never includes the webhook URL). */
+export interface SlackStatus {
+  configured: boolean;
+  enabled: boolean;
+  scope: 'all' | 'autonomous' | 'off';
+  lastDelivery: { ok: boolean; at: string; status: number | null } | null;
+}
+export async function getSlackStatus(): Promise<SlackStatus | null> {
+  if (isDemoMode()) return null;
+  return getJson<SlackStatus>('/notifications/slack');
+}
 export const getDataSource = (id: string) =>
   apiRequest<DataSourceDetail>(`/data-sources/${encodeURIComponent(id)}`);
 export const getDataSourcePreview = (id: string, table: string, limit = 50) =>

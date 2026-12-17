@@ -6,6 +6,7 @@ import { EmptyState, Notice, PageHeader } from '../../../components/ui';
 import { CountUp, Stagger } from '../../../components/motion';
 import { MotionRow } from '../../../components/brand/motion-row';
 import { AddMemberForm, CreateProjectForm } from './settings-forms';
+import { BackLink } from '../../../components/back-link';
 
 function initials(name: string, email: string): string {
   const parts = (name.trim() || email).split(/\s+/).filter(Boolean);
@@ -18,6 +19,7 @@ export default async function SettingsPage() {
   if (isDemoMode()) {
     return (
       <main className="space-y-6">
+      <BackLink href="/" label="Overview" />
         <PageHeader eyebrow="Workspace" title="Settings" />
         <Notice tone="info">Projects and members are managed against a real API. They are not available in demo mode.</Notice>
       </main>
@@ -32,6 +34,7 @@ export default async function SettingsPage() {
 
   return (
     <main className="space-y-6">
+      <BackLink href="/" label="Overview" />
       <PageHeader
         eyebrow="Workspace"
         title="Settings"

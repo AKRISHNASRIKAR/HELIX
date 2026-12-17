@@ -13,6 +13,12 @@ import type { Cue } from '../lib/sound';
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
+/**
+ * Start entrances a little before content scrolls into view, so a fast scroll
+ * never shows an empty card waiting to fade in.
+ */
+export const VIEWPORT = { once: true, margin: '0px 0px 160px 0px' } as const;
+
 /** Fades and lifts children in when they scroll into view. */
 export function Reveal({
   children,
@@ -25,10 +31,10 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y, filter: 'blur(6px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.6, delay, ease: EASE }}
+      initial={reduce ? false : { opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={VIEWPORT}
+      transition={{ duration: 0.45, delay, ease: EASE }}
       {...rest}
     >
       {children}
@@ -58,15 +64,15 @@ export function Stagger({
       className={className}
       initial={reduce ? false : 'hidden'}
       whileInView="show"
-      viewport={{ once: true, margin: '-40px' }}
+      viewport={VIEWPORT}
       variants={{ hidden: {}, show: { transition: { staggerChildren: step, delayChildren: delay } } }}
     >
       {Children.map(children, (child) =>
         child == null ? null : (
           <Item
             variants={{
-              hidden: { opacity: 0, y: 12, scale: 0.98 },
-              show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5, ease: EASE } },
+              hidden: { opacity: 0, y: 10 },
+              show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE } },
             }}
           >
             {child}
@@ -81,7 +87,7 @@ export function Stagger({
 export function CountUp({
   value,
   format = (n) => Math.round(n).toLocaleString('en-US'),
-  duration = 1.2,
+  duration = 0.7,
   className,
 }: {
   value: number;
@@ -100,7 +106,8 @@ export function CountUp({
       mv.set(value);
       return;
     }
-    const c = animate(mv, value, { duration, ease: EASE });
+    // Never longer than 0.8s, so a glance (or a screenshot) sees the real number.
+    const c = animate(mv, value, { duration: Math.min(duration, 0.8), ease: EASE });
     return () => c.stop();
   }, [inView, value, duration, mv, reduce]);
   return (

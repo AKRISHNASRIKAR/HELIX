@@ -6,6 +6,7 @@ import { LogoMark } from '../../components/logo';
 import { OrgSwitcher } from '../../components/org-switcher';
 import { NotificationBell } from '../../components/notification-bell';
 import { NotificationToaster } from '../../components/notification-toaster';
+import { RouteHistory } from '../../components/back-link';
 import { SoundToggle, ThemeToggle } from '../../components/experience';
 import { logoutAction } from '../../lib/actions/auth';
 import {
@@ -94,6 +95,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <MobileBar me={me} orgLabel={orgLabel} unread={unread} />
         <div className="mx-auto max-w-[1280px] px-4 py-6 sm:px-8 sm:py-8">{children}</div>
         {me && <NotificationToaster />}
+        <RouteHistory />
       </div>
     </div>
   );

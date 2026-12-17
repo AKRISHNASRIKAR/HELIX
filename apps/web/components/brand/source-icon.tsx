@@ -13,6 +13,14 @@ const PATHS: Record<string, string[]> = {
   MCP: ['M9 2v5M15 2v5', 'M6 7h12v4a6 6 0 01-12 0z', 'M12 17v5'],
   // Branch graph.
   GITHUB: ['M6 3v12', 'M6 21a3 3 0 100-6 3 3 0 000 6z', 'M18 9a3 3 0 100-6 3 3 0 000 6z', 'M18 9a9 9 0 01-9 9'],
+  // Slack-style hash of four rounded bars (alerts channel).
+  SLACK: [
+    'M14.5 2a2.5 2.5 0 000 5H17V4.5A2.5 2.5 0 0014.5 2z',
+    'M2 9.5A2.5 2.5 0 004.5 12H7V9.5a2.5 2.5 0 00-5 0z',
+    'M9.5 22a2.5 2.5 0 000-5H7v2.5A2.5 2.5 0 009.5 22z',
+    'M22 14.5a2.5 2.5 0 00-2.5-2.5H17v2.5a2.5 2.5 0 005 0z',
+    'M7 12h10M12 7v10',
+  ],
   // Curly braces for an API.
   REST_API: ['M8 3c-2 0-3 1-3 3v3c0 1.5-1 3-2 3 1 0 2 1.5 2 3v3c0 2 1 3 3 3', 'M16 3c2 0 3 1 3 3v3c0 1.5 1 3 2 3-1 0-2 1.5-2 3v3c0 2-1 3-3 3'],
 };
@@ -23,6 +31,7 @@ export const SOURCE_LABEL: Record<string, string> = {
   REST_API: 'REST API',
   GITHUB: 'GitHub',
   MCP: 'MCP server',
+  SLACK: 'Slack alerts',
 };
 
 export function SourceIcon({ type, className = 'h-5 w-5' }: { type: string; className?: string }) {

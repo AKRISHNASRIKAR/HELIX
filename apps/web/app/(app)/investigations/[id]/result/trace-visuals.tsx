@@ -6,7 +6,7 @@ import { agentLabel, type SequenceArrow, type SnapshotBudget, type SnapshotDecis
 import { useSound } from '../../../../../components/experience';
 import { EASE, Stagger, motion } from '../../../../../components/motion';
 
-const VIEW = { once: true, margin: '-40px' } as const;
+const VIEW = { once: true, margin: '0px 0px 160px 0px' } as const;
 
 /** Tokens used against the context engine's budget, filling when visible. */
 export function BudgetBar({ budget }: { budget: SnapshotBudget }) {

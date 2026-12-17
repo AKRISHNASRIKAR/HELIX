@@ -5,6 +5,7 @@ import { CountUp, LiveDot, Stagger } from '../../../components/motion';
 import { EmptyState, Notice, PageHeader } from '../../../components/ui';
 import { MarkAllReadButton } from './notification-actions';
 import { NotificationFeed } from './notification-feed';
+import { BackLink } from '../../../components/back-link';
 
 export const metadata = { title: 'Notifications · HELIX' };
 
@@ -23,7 +24,8 @@ export default async function NotificationsPage() {
   ];
 
   return (
-    <main className="max-w-3xl space-y-6">
+    <main className="max-w-5xl space-y-6">
+      <BackLink href="/" label="Overview" />
       <PageHeader
         eyebrow="Inbox"
         title="Notifications"

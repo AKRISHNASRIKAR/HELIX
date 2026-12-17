@@ -41,7 +41,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </div>
         </div>
 
-        <p className="text-center text-[11px] text-[var(--text-muted)]">
+        <p className="text-center text-xs text-[var(--text-secondary)]">
           Agents read only the sources you connect. Credentials are encrypted at rest.
         </p>
       </main>

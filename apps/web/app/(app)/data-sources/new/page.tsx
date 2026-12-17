@@ -1,6 +1,6 @@
-import Link from 'next/link';
 import { Panel } from '../../../../components/panel';
-import { PageHeader, linkClass } from '../../../../components/ui';
+import { PageHeader } from '../../../../components/ui';
+import { BackLink } from '../../../../components/back-link';
 import { CsvForm, GithubForm, McpForm, PostgresForm } from './connect-forms';
 import { TypeTabs } from './type-tabs';
 import { Reveal } from '../../../../components/motion';
@@ -41,9 +41,7 @@ export default async function NewDataSourcePage({
 
   return (
     <main className="max-w-2xl space-y-6">
-      <Link href="/data-sources" className={`text-sm ${linkClass}`}>
-        ← Data sources
-      </Link>
+      <BackLink href="/data-sources" label="Data sources" />
       <PageHeader eyebrow="Data" title="Connect a data source" description="HELIX tests the connection and discovers tables right away." />
 
       <TypeTabs tabs={TABS} current={current} />

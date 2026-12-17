@@ -47,7 +47,7 @@ function edgePath(a: CausalNode, b: CausalNode) {
  * hovering a node highlights its whole chain. Red marks only what broke.
  */
 export function EvidenceGraph({ data }: { data: GraphData }) {
-  const layout = useMemo(() => layoutCausalGraph(data, { width: 1200, rowGap: 36 }), [data]);
+  const layout = useMemo(() => layoutCausalGraph(data, { width: 1200, rowGap: 44 }), [data]);
   const byId = useMemo(() => new Map(layout.nodes.map((n) => [n.id, n])), [layout]);
   const total = layout.nodes.length;
   const reduce = useReducedMotion();
@@ -235,7 +235,7 @@ export function EvidenceGraph({ data }: { data: GraphData }) {
                     fontSize={isRoot ? 13 : n.type === 'question' || n.type === 'task' ? 12 : 10.5}
                     fontWeight={isRoot || n.type === 'task' || n.type === 'question' ? 600 : 400}
                     fill={n.alarm ? 'var(--text-bad)' : isRoot || n.type === 'task' ? 'var(--text-primary)' : 'var(--text-secondary)'}
-                    style={{ paintOrder: 'stroke', stroke: 'var(--surface)', strokeWidth: 3, strokeLinejoin: 'round' }}
+                    style={{ paintOrder: 'stroke', stroke: 'var(--surface)', strokeWidth: 6, strokeLinejoin: 'round' }}
                   >
                     {label}
                   </text>

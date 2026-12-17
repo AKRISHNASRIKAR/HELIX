@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { DataSourceStatusPill } from '@helix/ui';
-import { getDataSources, type DataSourceSummary } from '../../../lib/api';
+import { getDataSources, getSlackStatus, type DataSourceSummary } from '../../../lib/api';
+import { SlackCard } from './slack-card';
 import { formatRelative } from '../../../lib/format';
 import { Panel } from '../../../components/panel';
 import { EmptyState, Notice, PageHeader, buttonClass } from '../../../components/ui';
@@ -11,7 +12,7 @@ import { RESULTS } from '../../../lib/evaluation';
 export const metadata = { title: 'Data sources · HELIX' };
 
 export default async function DataSourcesPage() {
-  const sources = await getDataSources();
+  const [sources, slack] = await Promise.all([getDataSources(), getSlackStatus()]);
   const connected = sources?.filter((s) => s.status === 'CONNECTED').length ?? 0;
   const tables = sources?.reduce((n, s) => n + (s.tables ?? 0), 0) ?? 0;
 
@@ -31,6 +32,7 @@ export default async function DataSourcesPage() {
       {sources === null ? (
         <Notice tone="error">Could not load data sources. Check that the HELIX API is running and try again.</Notice>
       ) : sources.length === 0 ? (
+        <>
         <Panel>
           <div className="flex justify-center gap-3 pt-6 text-[var(--text-muted)]" aria-hidden>
             {['CSV', 'POSTGRESQL', 'MCP', 'GITHUB'].map((t) => (
@@ -43,6 +45,10 @@ export default async function DataSourcesPage() {
             Connect a PostgreSQL database, upload a CSV, or connect an MCP server or GitHub repository. Credentials are encrypted at rest and never shown again.
           </EmptyState>
         </Panel>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <SlackCard slack={slack} />
+        </div>
+        </>
       ) : (
         <>
           <dl className="grid grid-cols-3 gap-3 sm:max-w-xl">
@@ -64,6 +70,7 @@ export default async function DataSourcesPage() {
             {sources.map((s) => (
               <SourceCard key={s.id ?? s.name} source={s} />
             ))}
+            <SlackCard slack={slack} />
           </Stagger>
         </>
       )}

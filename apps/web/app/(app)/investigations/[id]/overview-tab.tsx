@@ -19,6 +19,7 @@ import { formatPercent, formatRelative } from '../../../../lib/format';
 import {
   agentLabel,
   buildRootCauseStory,
+  evidenceVisual,
   readCulprit,
   readIncidents,
   contributingFindings,
@@ -153,16 +154,20 @@ export function OverviewTab({
                       </p>
                     )}
                     {why.length > 0 && (
-                      <div className="mt-auto pt-3">
-                        <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">Justified by</p>
-                        <ul className="mt-1 space-y-1">
+                      <details className="group mt-auto pt-3">
+                        <summary className="flex cursor-pointer list-none items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)] transition-colors hover:text-[var(--text-secondary)] [&::-webkit-details-marker]:hidden">
+                          <span aria-hidden className="inline-block transition-transform group-open:rotate-90">▸</span>
+                          Justified by
+                          <span className="tabular-nums">({why.length})</span>
+                        </summary>
+                        <ul className="mt-1.5 space-y-1">
                           {why.map((f) => (
                             <li key={f.id} className="border-l-2 border-[var(--border-strong)] pl-2 text-xs text-[var(--text-secondary)]">
                               <span className="font-medium text-[var(--text-primary)]">{agentLabel(f.agentType)}:</span> {f.statement}
                             </li>
                           ))}
                         </ul>
-                      </div>
+                      </details>
                     )}
                   </article>
                 );
@@ -229,6 +234,26 @@ export function OverviewTab({
   );
 }
 
+/**
+ * The planner's reasoning, one line per step: the same text, split before each
+ * "Step N" so it reads as a list instead of one run-on paragraph.
+ */
+function PlanReasoning({ text }: { text: string }) {
+  const parts = text
+    .split(/(?=\bStep \d+\b)/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  return (
+    <div className="-mt-2 mb-4 space-y-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+      {parts.map((p, i) => (
+        <p key={i} className={i > 0 ? 'border-l-2 border-[var(--grid)] pl-2' : undefined}>
+          {p}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 /** The Coordinator's plan and the event timeline, shown under "How the agents got there". */
 export function PlanAndTimeline({
   investigation,
@@ -244,12 +269,9 @@ export function PlanAndTimeline({
   );
   const meta = investigation.meta ?? trace?.meta ?? null;
   return (
-    <div className="grid gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-      <Panel
-        title={meta?.planner ? `Plan, ${plannerLabel(meta)}` : 'Plan'}
-        subtitle={investigation.plan?.reasoning ?? undefined}
-        className="!pb-2"
-      >
+    <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <Panel title={meta?.planner ? `Plan, ${plannerLabel(meta)}` : 'Plan'} className="!pb-2">
+        {investigation.plan?.reasoning && <PlanReasoning text={investigation.plan.reasoning} />}
         {steps.length === 0 ? (
           <p className="pb-3 text-sm text-[var(--text-muted)]">
             {active ? 'The Coordinator is planning which agents to involve.' : 'No plan was produced.'}
@@ -421,7 +443,11 @@ function seriesFor(item: EvidenceItem, series: Map<string, MetricSeries>): Serie
 function FindingCard({ finding: f, series }: { finding: InvestigationFinding; series: Map<string, MetricSeries> }) {
   const items = f.evidenceItems ?? [];
   // The root cause card links every contributing item; show the first few and leave the rest in details.
-  const shown = f.isRootCause ? items.filter((i) => (i.data as { kind?: string } | null)?.kind === 'root_cause_ranking') : items.slice(0, 2);
+  // Only items with something to plot get a chart box; others (e.g. incident tickets) would be an empty frame.
+  const plottable = items.filter((i) => evidenceVisual(i.data) != null);
+  const shown = f.isRootCause
+    ? plottable.filter((i) => (i.data as { kind?: string } | null)?.kind === 'root_cause_ranking')
+    : plottable.slice(0, 2);
   return (
     <article
       className={`flex h-full flex-col rounded-2xl border bg-[var(--surface)] p-4 shadow-[var(--shadow)] transition-colors hover:border-[var(--border-strong)] ${

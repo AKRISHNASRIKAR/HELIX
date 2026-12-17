@@ -74,13 +74,12 @@ export function NotificationBell({ count: initial }: { count: number | null }) {
             transition={{ type: 'spring', stiffness: 520, damping: 22 }}
             className="absolute -right-0.5 -top-0.5 min-w-[16px]"
           >
-            <span className="helix-ping absolute inset-0 rounded-full bg-[var(--status-critical)] opacity-60" />
             <motion.span
               key={badge}
               initial={reduce ? false : { scale: 1.5 }}
               animate={{ scale: 1 }}
               transition={{ type: 'spring', stiffness: 600, damping: 18 }}
-              className="relative block rounded-full bg-[var(--status-critical)] px-1 text-center text-[10px] font-semibold leading-4 text-[var(--accent-contrast)] tabular-nums shadow-[0_0_12px_var(--status-critical)] dark:text-[var(--text-primary)]"
+              className="relative block rounded-full bg-[var(--status-critical)] px-1 text-center text-[10px] font-semibold leading-4 text-white tabular-nums ring-2 ring-[var(--surface)]"
             >
               {badge}
             </motion.span>

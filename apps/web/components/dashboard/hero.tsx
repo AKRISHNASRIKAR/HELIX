@@ -141,7 +141,7 @@ function Step({
       initial={reduce ? false : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, delay, ease: EASE }}
-      className="relative rounded-2xl border border-[var(--border)] bg-[var(--surface-2)]/80 p-4 backdrop-blur-sm"
+      className="relative flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface-2)]/80 p-4 backdrop-blur-sm"
     >
       <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
         <span
@@ -159,6 +159,31 @@ function Step({
       {detail && <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">{detail}</p>}
       {children}
     </motion.li>
+  );
+}
+
+/**
+ * A wordless bar pinned to the bottom of a step tile: the filled part is
+ * `value` of `max`, with a dashed tick where `mark` (e.g. the expected value) sits.
+ */
+function TileBar({ value, max, mark, bad, delay }: { value: number; max: number; mark?: number; bad?: boolean; delay: number }) {
+  const reduce = useReducedMotion();
+  const pct = (v: number) => `${Math.max(0, Math.min(100, (v / (max || 1)) * 100))}%`;
+  return (
+    <div aria-hidden className="mt-auto pt-4">
+    <div className="relative h-1.5 w-full rounded-full bg-[var(--grid)]">
+      <motion.div
+        className="absolute inset-y-0 left-0 rounded-full"
+        style={{ background: bad ? 'var(--status-critical)' : 'var(--text-secondary)' }}
+        initial={reduce ? false : { width: 0 }}
+        animate={{ width: pct(value) }}
+        transition={{ duration: 0.8, delay, ease: EASE }}
+      />
+      {mark != null && (
+        <span className="absolute -inset-y-1 w-px border-l border-dashed border-[var(--text-muted)]" style={{ left: pct(mark) }} />
+      )}
+    </div>
+    </div>
   );
 }
 
@@ -197,7 +222,9 @@ function StoryStrip({ story, investigation }: { story: RevenueStory; investigati
             </>
           }
           delay={base}
-        />
+        >
+          <TileBar value={story.actual} max={Math.max(story.actual, story.expected)} mark={story.expected} bad={story.direction === 'drop'} delay={base + 0.3} />
+        </Step>
         <Step
           n={2}
           label="When"
@@ -208,7 +235,9 @@ function StoryStrip({ story, investigation }: { story: RevenueStory; investigati
           }
           detail={`${story.severity} anomaly, ${Math.abs(story.zScore).toFixed(1)} standard deviations from normal`}
           delay={base + 0.25}
-        />
+        >
+          <TileBar value={Math.min(Math.abs(story.zScore), 10)} max={10} bad delay={base + 0.55} />
+        </Step>
         <Step
           n={3}
           label="Where"
@@ -230,7 +259,11 @@ function StoryStrip({ story, investigation }: { story: RevenueStory; investigati
               : 'No single slice explains it'
           }
           delay={base + 0.5}
-        />
+        >
+          {top && (
+            <TileBar value={top.actual} max={Math.max(top.actual, top.expected)} mark={top.expected} bad={top.delta < 0} delay={base + 0.8} />
+          )}
+        </Step>
         <Step
           n={4}
           label="Why"

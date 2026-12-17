@@ -19,7 +19,7 @@ import type {
  * Every chart draws in once when it scrolls into view.
  */
 
-const VIEW = { once: true, margin: '-40px' } as const;
+const VIEW = { once: true, margin: '0px 0px 160px 0px' } as const;
 
 /**
  * "USD" values as currency, everything else as plain numbers. Compact form is
@@ -73,13 +73,13 @@ export function ConfidenceRing({ value, size = 116, label = 'confidence' }: { va
           initial={reduce ? false : { strokeDashoffset: c }}
           whileInView={{ strokeDashoffset: c * (1 - pct) }}
           viewport={VIEW}
-          transition={{ duration: 1.6, ease: EASE, delay: 0.2 }}
+          transition={{ duration: 0.8, ease: EASE }}
           style={{ filter: 'drop-shadow(0 0 6px var(--glow-strong))' }}
         />
       </svg>
       <div className="absolute inset-0 grid place-items-center text-center">
         <div>
-          <CountUp value={pct * 100} format={(n) => `${Math.round(n)}%`} duration={1.6} className="block text-2xl font-semibold tracking-tight" />
+          <CountUp value={pct * 100} format={(n) => `${Math.round(n)}%`} duration={0.8} className="block text-2xl font-semibold tracking-tight" />
           <span className="block text-[10px] uppercase tracking-wider text-[var(--text-muted)]">{label}</span>
         </div>
       </div>

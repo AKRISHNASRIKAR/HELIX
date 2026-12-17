@@ -155,7 +155,7 @@ export function StoryHero({
           </Reveal>
 
           {tiles.length > 0 && (
-            <Stagger className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4" step={0.12} delay={0.2}>
+            <Stagger className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4" step={0.06}>
               {tiles}
             </Stagger>
           )}
@@ -178,7 +178,7 @@ export function StoryHero({
           )}
 
           {(ruled.length > 0 || story.signals.length > 0) && (
-            <Reveal delay={0.5} className="mt-4 flex flex-col gap-3 lg:flex-row lg:items-start lg:gap-8">
+            <Reveal className="mt-4 flex flex-col gap-3 lg:flex-row lg:items-start lg:gap-8">
               {ruled.length > 0 && (
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">Ruled out</p>

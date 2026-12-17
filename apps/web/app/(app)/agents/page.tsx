@@ -67,7 +67,7 @@ export default async function AgentsPage() {
             </section>
           </Reveal>
 
-          <Stagger as="ul" className="grid gap-4 lg:grid-cols-2" step={0.08}>
+          <Stagger as="ul" className="grid gap-4 lg:grid-cols-2 lg:[&>li:last-child:nth-child(odd)]:col-span-2" step={0.08}>
             {sorted.map((a) => (
               <AgentCard key={a.type} agent={a} />
             ))}

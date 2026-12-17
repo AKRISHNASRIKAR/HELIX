@@ -7,7 +7,8 @@ import { formatDate, formatTriggerType, isActiveStatus } from '../../../../lib/i
 import { buildGraphData, buildReplaySteps, formatMs } from '../../../../lib/trace';
 import { Panel } from '../../../../components/panel';
 import { AutoRefresh } from '../../../../components/auto-refresh';
-import { EmptyState, linkClass } from '../../../../components/ui';
+import { EmptyState } from '../../../../components/ui';
+import { BackLink } from '../../../../components/back-link';
 import { CancelInvestigationButton } from './cancel-button';
 import { OverviewTab, PlanAndTimeline } from './overview-tab';
 import { ReplayPlayer } from './replay-player';
@@ -84,9 +85,7 @@ export default async function InvestigationDetailPage({
 
   return (
     <main className="space-y-6">
-      <Link href="/investigations" className={`text-sm ${linkClass}`}>
-        ← Investigations
-      </Link>
+      <BackLink href="/investigations" label="Investigations" />
 
       <header className="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow)]">
         <div className="helix-dots pointer-events-none absolute inset-0 opacity-50" aria-hidden />

@@ -1,7 +1,7 @@
 'use client';
 
 import { CulpritAvatar, FIX_STEP_LABEL, FixStepIcon } from '../../../../../components/culprit';
-import { EASE, Stagger, motion } from '../../../../../components/motion';
+import { EASE, Stagger, VIEWPORT, motion } from '../../../../../components/motion';
 import { useReducedMotion } from 'motion/react';
 import { culpritChange, utcClock, utcShortDay, type Culprit, type IncidentTicket } from '../../../../../lib/trace';
 
@@ -81,10 +81,10 @@ export function CulpritCard({
   return (
     <motion.section
       aria-label={`Caused by ${who}`}
-      initial={reduce ? false : { opacity: 0, y: 16, filter: 'blur(6px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.6, delay: 0.55, ease: EASE }}
+      initial={reduce ? false : { opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={VIEWPORT}
+      transition={{ duration: 0.45, ease: EASE }}
       className="mt-3 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-2)] p-4 sm:p-5"
     >
       <div className="grid gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
@@ -165,7 +165,7 @@ export function CulpritCard({
         <div className="min-w-0">
           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">How to fix</p>
           {plan ? (
-            <Stagger as="ol" className="mt-2 space-y-1.5" step={0.1} delay={0.7}>
+            <Stagger as="ol" className="mt-2 space-y-1.5" step={0.05}>
               {plan.steps.map((s, i) => (
                 <div key={`${s.kind}-${i}`} className="flex gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2">
                   <span

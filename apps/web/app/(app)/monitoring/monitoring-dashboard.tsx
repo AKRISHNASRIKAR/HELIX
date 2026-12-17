@@ -19,11 +19,9 @@ import { AddSuggestionForm, RunAllMonitorsButton } from './monitor-actions';
 import { MonitorCard } from './monitor-card';
 import { MonitorLiveProvider, PipelineStrip } from './monitoring-live';
 import { AnomalyTimeline } from './anomaly-timeline';
+import { BackLink } from '../../../components/back-link';
 
-/**
- * The full monitoring screen. Hidden for now (the route shows "coming soon",
- * see page.tsx); kept intact so it can be switched back on by rendering it there.
- */
+/** The full monitoring screen, rendered by page.tsx. */
 export async function MonitoringDashboard() {
   const demo = isDemoMode();
   const [monitors, suggestions, anomalies, investigations, projects] = await Promise.all([
@@ -53,6 +51,7 @@ export async function MonitoringDashboard() {
   return (
     <MonitorLiveProvider>
       <main className="space-y-6">
+        <BackLink href="/" label="Overview" />
         <PageHeader
           eyebrow="Monitoring"
           title={

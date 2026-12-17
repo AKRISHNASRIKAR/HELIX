@@ -53,7 +53,7 @@ export function DropBreakdown({ story }: { story: RevenueStory }) {
               </div>
               <div className="relative h-6">
                 <motion.div
-                  className="absolute inset-y-0 left-0 rounded-md border border-dashed border-[var(--border-strong)] bg-[var(--band)]"
+                  className="absolute inset-y-0 left-0 rounded-md border-[1.5px] border-dashed border-[var(--text-muted)] bg-[var(--band)]"
                   initial={reduce ? false : { width: 0 }}
                   animate={show ? { width: `${(s.expected / max) * 100}%` } : {}}
                   transition={{ duration: 0.8, delay: 0.1 * i, ease: EASE }}
