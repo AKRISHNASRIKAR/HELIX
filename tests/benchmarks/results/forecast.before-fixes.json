@@ -1,0 +1,1986 @@
+{
+  "horizonDays": 14,
+  "series": {
+    "retail_revenue": {
+      "days": 739,
+      "start": "2009-12-01",
+      "end": "2011-12-09"
+    },
+    "retail_orders": {
+      "days": 739,
+      "start": "2009-12-01",
+      "end": "2011-12-09"
+    },
+    "nyc_taxi": {
+      "days": 213,
+      "start": "2014-07-02",
+      "end": "2015-01-30"
+    },
+    "helix_orders": {
+      "days": 90,
+      "start": "2026-07-17",
+      "end": "2026-10-14"
+    }
+  },
+  "summary": [
+    {
+      "series": "helix_orders",
+      "method": "helix",
+      "mase": 1.08,
+      "wape": 8.297,
+      "smape": 8.417
+    },
+    {
+      "series": "helix_orders",
+      "method": "naive",
+      "mase": 2.103,
+      "wape": 16.128,
+      "smape": 16.363
+    },
+    {
+      "series": "helix_orders",
+      "method": "seasonal_mean",
+      "mase": 1.242,
+      "wape": 9.536,
+      "smape": 10.045
+    },
+    {
+      "series": "helix_orders",
+      "method": "seasonal_naive",
+      "mase": 1.025,
+      "wape": 7.872,
+      "smape": 7.903
+    },
+    {
+      "series": "nyc_taxi",
+      "method": "helix",
+      "mase": 2.497,
+      "wape": 14.894,
+      "smape": 15.846
+    },
+    {
+      "series": "nyc_taxi",
+      "method": "naive",
+      "mase": 3.225,
+      "wape": 18.702,
+      "smape": 18.704
+    },
+    {
+      "series": "nyc_taxi",
+      "method": "seasonal_mean",
+      "mase": 1.79,
+      "wape": 10.616,
+      "smape": 10.91
+    },
+    {
+      "series": "nyc_taxi",
+      "method": "seasonal_naive",
+      "mase": 2.24,
+      "wape": 13.266,
+      "smape": 13.778
+    },
+    {
+      "series": "retail_orders",
+      "method": "helix",
+      "mase": 0.959,
+      "wape": 27.73,
+      "smape": 52.38
+    },
+    {
+      "series": "retail_orders",
+      "method": "naive",
+      "mase": 1.628,
+      "wape": 46.514,
+      "smape": 59.172
+    },
+    {
+      "series": "retail_orders",
+      "method": "seasonal_mean",
+      "mase": 0.836,
+      "wape": 23.617,
+      "smape": 24.112
+    },
+    {
+      "series": "retail_orders",
+      "method": "seasonal_naive",
+      "mase": 0.897,
+      "wape": 26.18,
+      "smape": 27.593
+    },
+    {
+      "series": "retail_revenue",
+      "method": "helix",
+      "mase": 0.978,
+      "wape": 41.998,
+      "smape": 63.219
+    },
+    {
+      "series": "retail_revenue",
+      "method": "naive",
+      "mase": 1.439,
+      "wape": 62.767,
+      "smape": 72.205
+    },
+    {
+      "series": "retail_revenue",
+      "method": "seasonal_mean",
+      "mase": 0.813,
+      "wape": 34.851,
+      "smape": 33.236
+    },
+    {
+      "series": "retail_revenue",
+      "method": "seasonal_naive",
+      "mase": 0.951,
+      "wape": 41.287,
+      "smape": 39.841
+    }
+  ],
+  "wins": {
+    "retail_revenue": {
+      "originsWhereHelixBeatsSeasonalNaive": 11,
+      "origins": 20
+    },
+    "retail_orders": {
+      "originsWhereHelixBeatsSeasonalNaive": 7,
+      "origins": 20
+    },
+    "nyc_taxi": {
+      "originsWhereHelixBeatsSeasonalNaive": 4,
+      "origins": 10
+    },
+    "helix_orders": {
+      "originsWhereHelixBeatsSeasonalNaive": 1,
+      "origins": 3
+    }
+  },
+  "piCoverage95": {
+    "helix_orders": 0.952,
+    "nyc_taxi": 0.786,
+    "retail_orders": 0.971,
+    "retail_revenue": 0.982
+  },
+  "modelsChosen": {
+    "helix_orders": {
+      "arima": 0,
+      "ets": 3
+    },
+    "nyc_taxi": {
+      "arima": 2,
+      "ets": 8
+    },
+    "retail_orders": {
+      "arima": 8,
+      "ets": 12
+    },
+    "retail_revenue": {
+      "arima": 10,
+      "ets": 10
+    }
+  },
+  "rows": [
+    {
+      "series": "retail_revenue",
+      "origin": "2011-03-05",
+      "method": "helix",
+      "mase": 0.5217771731219006,
+      "wape": 33.87524914682392,
+      "smape": 53.178314697766794,
+      "piCoverage": 1.0,
+      "model": "arima"
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-03-05",
+      "method": "naive",
+      "mase": 0.7541033046235768,
+      "wape": 48.9585183915258,
+      "smape": 64.31902855897287
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-03-05",
+      "method": "seasonal_naive",
+      "mase": 0.3238945666941665,
+      "wape": 21.028150922010763,
+      "smape": 21.032575503242054
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-03-05",
+      "method": "seasonal_mean",
+      "mase": 0.29031345736633807,
+      "wape": 18.84797037041512,
+      "smape": 18.64166779922818
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-03-19",
+      "method": "helix",
+      "mase": 0.5080256278161224,
+      "wape": 25.742446356522652,
+      "smape": 51.62495259980885,
+      "piCoverage": 1.0,
+      "model": "ets"
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-03-19",
+      "method": "naive",
+      "mase": 0.948358436430228,
+      "wape": 48.054792592859194,
+      "smape": 56.212127933717696
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-03-19",
+      "method": "seasonal_naive",
+      "mase": 0.6460998442031239,
+      "wape": 32.73888101246835,
+      "smape": 34.80234738167214
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-03-19",
+      "method": "seasonal_mean",
+      "mase": 0.6148996729442504,
+      "wape": 31.1579199526917,
+      "smape": 27.81340024095833
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-04-02",
+      "method": "helix",
+      "mase": 0.5995247402648388,
+      "wape": 38.64252597212161,
+      "smape": 57.39346720797883,
+      "piCoverage": 1.0,
+      "model": "ets"
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-04-02",
+      "method": "naive",
+      "mase": 0.7326325801924347,
+      "wape": 47.22202706030514,
+      "smape": 55.72841199570638
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-04-02",
+      "method": "seasonal_naive",
+      "mase": 0.7924433306603493,
+      "wape": 51.07714482800142,
+      "smape": 29.31745751701272
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-04-02",
+      "method": "seasonal_mean",
+      "mase": 0.3638969920279189,
+      "wape": 23.455077032190488,
+      "smape": 19.76783829166091
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-04-16",
+      "method": "helix",
+      "mase": 0.8768644399945081,
+      "wape": 66.72388815140972,
+      "smape": 101.41854949961116,
+      "piCoverage": 1.0,
+      "model": "ets"
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-04-16",
+      "method": "naive",
+      "mase": 1.3084839149639822,
+      "wape": 99.56742502925796,
+      "smape": 100.92709225488974
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-04-16",
+      "method": "seasonal_naive",
+      "mase": 0.8702220378022292,
+      "wape": 66.21844297571407,
+      "smape": 72.36782512991617
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-04-16",
+      "method": "seasonal_mean",
+      "mase": 0.9187389855879092,
+      "wape": 69.91027862310305,
+      "smape": 72.55669033521876
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-04-30",
+      "method": "helix",
+      "mase": 1.1209621718541418,
+      "wape": 55.90077776919497,
+      "smape": 87.06733145260579,
+      "piCoverage": 1.0,
+      "model": "arima"
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-04-30",
+      "method": "naive",
+      "mase": 2.0052711546919952,
+      "wape": 100.0,
+      "smape": 157.14285714285714
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-04-30",
+      "method": "seasonal_naive",
+      "mase": 1.1096928466528944,
+      "wape": 55.33879266434373,
+      "smape": 86.16483211105498
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-04-30",
+      "method": "seasonal_mean",
+      "mase": 0.8820593026327992,
+      "wape": 43.98703390157135,
+      "smape": 47.853837700864645
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-05-14",
+      "method": "helix",
+      "mase": 0.6595363853052211,
+      "wape": 30.337346677336676,
+      "smape": 48.76469405129974,
+      "piCoverage": 1.0,
+      "model": "arima"
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-05-14",
+      "method": "naive",
+      "mase": 0.8878347924168271,
+      "wape": 40.83861404748082,
+      "smape": 51.42058222186932
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-05-14",
+      "method": "seasonal_naive",
+      "mase": 0.6868399717304103,
+      "wape": 31.59325671561646,
+      "smape": 25.080020859075486
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-05-14",
+      "method": "seasonal_mean",
+      "mase": 0.603021585933823,
+      "wape": 27.737779619126858,
+      "smape": 28.41705228497773
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-05-28",
+      "method": "helix",
+      "mase": 1.1550185493390208,
+      "wape": 60.59977845076047,
+      "smape": 77.36608592508996,
+      "piCoverage": 1.0,
+      "model": "arima"
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-05-28",
+      "method": "naive",
+      "mase": 1.2873036308836319,
+      "wape": 67.54031342184967,
+      "smape": 77.56886188959825
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-05-28",
+      "method": "seasonal_naive",
+      "mase": 0.9516469186247897,
+      "wape": 49.92958118725759,
+      "smape": 47.08311783249887
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-05-28",
+      "method": "seasonal_mean",
+      "mase": 0.9160216033051906,
+      "wape": 48.060445651000045,
+      "smape": 47.726753081544004
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-06-11",
+      "method": "helix",
+      "mase": 1.2221574975490817,
+      "wape": 64.92101854643013,
+      "smape": 68.99440102227761,
+      "piCoverage": 1.0,
+      "model": "ets"
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-06-11",
+      "method": "naive",
+      "mase": 3.064738947843468,
+      "wape": 162.79896369487528,
+      "smape": 97.40539200778412
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-06-11",
+      "method": "seasonal_naive",
+      "mase": 1.1384514473154244,
+      "wape": 60.4745523171875,
+      "smape": 42.50149493377692
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-06-11",
+      "method": "seasonal_mean",
+      "mase": 0.617945167025164,
+      "wape": 32.82525347966163,
+      "smape": 27.158978684808545
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-06-25",
+      "method": "helix",
+      "mase": 0.9515156086798585,
+      "wape": 52.62359978149491,
+      "smape": 70.37657919488665,
+      "piCoverage": 1.0,
+      "model": "arima"
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-06-25",
+      "method": "naive",
+      "mase": 1.0871396654619674,
+      "wape": 60.12429238153162,
+      "smape": 75.58480634753067
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-06-25",
+      "method": "seasonal_naive",
+      "mase": 0.7468393967748704,
+      "wape": 41.30397563468346,
+      "smape": 40.36044978106926
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-06-25",
+      "method": "seasonal_mean",
+      "mase": 0.6393096539958704,
+      "wape": 35.357039928121594,
+      "smape": 35.01324269699705
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-07-09",
+      "method": "helix",
+      "mase": 0.49472549946697125,
+      "wape": 27.145652914402092,
+      "smape": 53.7969675372454,
+      "piCoverage": 1.0,
+      "model": "ets"
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-07-09",
+      "method": "naive",
+      "mase": 0.958242346739574,
+      "wape": 52.57888299774455,
+      "smape": 61.12424980882233
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-07-09",
+      "method": "seasonal_naive",
+      "mase": 0.5402643686119438,
+      "wape": 29.644376625340165,
+      "smape": 26.518405249939015
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-07-09",
+      "method": "seasonal_mean",
+      "mase": 0.399780433690192,
+      "wape": 21.936004727097373,
+      "smape": 21.237346642596947
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-07-23",
+      "method": "helix",
+      "mase": 0.8025516410928633,
+      "wape": 37.330458941867455,
+      "smape": 59.703413286362995,
+      "piCoverage": 1.0,
+      "model": "ets"
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-07-23",
+      "method": "naive",
+      "mase": 1.0050227756748178,
+      "wape": 46.74834557920896,
+      "smape": 58.608101756109335
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-07-23",
+      "method": "seasonal_naive",
+      "mase": 1.034909349640982,
+      "wape": 48.13851097820774,
+      "smape": 37.15107138038719
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-07-23",
+      "method": "seasonal_mean",
+      "mase": 0.8018937596101815,
+      "wape": 37.29985777376764,
+      "smape": 34.324384478642386
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-08-06",
+      "method": "helix",
+      "mase": 1.0952294990179485,
+      "wape": 55.9063136491701,
+      "smape": 71.4454225374247,
+      "piCoverage": 1.0,
+      "model": "arima"
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-08-06",
+      "method": "naive",
+      "mase": 1.3117087392209252,
+      "wape": 66.95656048070045,
+      "smape": 77.19695117484326
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-08-06",
+      "method": "seasonal_naive",
+      "mase": 0.7453768787767622,
+      "wape": 38.04798319356645,
+      "smape": 37.26963071818058
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-08-06",
+      "method": "seasonal_mean",
+      "mase": 0.7457487844189995,
+      "wape": 38.06696722705118,
+      "smape": 37.34707574144151
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-08-20",
+      "method": "helix",
+      "mase": 0.8555655320142064,
+      "wape": 46.175572195361624,
+      "smape": 66.224304696491,
+      "piCoverage": 1.0,
+      "model": "arima"
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-08-20",
+      "method": "naive",
+      "mase": 1.149300205986459,
+      "wape": 62.028673023717026,
+      "smape": 83.92788074598816
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-08-20",
+      "method": "seasonal_naive",
+      "mase": 1.0294711648004409,
+      "wape": 55.56140156952518,
+      "smape": 56.969490607201045
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-08-20",
+      "method": "seasonal_mean",
+      "mase": 1.008065348342932,
+      "wape": 54.40611213084553,
+      "smape": 48.06320886335496
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-09-03",
+      "method": "helix",
+      "mase": 1.1029160677391707,
+      "wape": 44.36687702831103,
+      "smape": 59.25159463240829,
+      "piCoverage": 0.9285714285714286,
+      "model": "arima"
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-09-03",
+      "method": "naive",
+      "mase": 1.5568702748103815,
+      "wape": 62.628040384919146,
+      "smape": 62.289390802171084
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-09-03",
+      "method": "seasonal_naive",
+      "mase": 1.2503587444053337,
+      "wape": 50.29803652060315,
+      "smape": 59.447963574048316
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-09-03",
+      "method": "seasonal_mean",
+      "mase": 1.0407110914788926,
+      "wape": 41.86456464660272,
+      "smape": 41.14582832155785
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-09-17",
+      "method": "helix",
+      "mase": 1.3635111955680879,
+      "wape": 42.07891930641153,
+      "smape": 61.907036928021085,
+      "piCoverage": 0.9285714285714286,
+      "model": "arima"
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-09-17",
+      "method": "naive",
+      "mase": 1.760716619372255,
+      "wape": 54.336959453533986,
+      "smape": 70.1093461371618
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-09-17",
+      "method": "seasonal_naive",
+      "mase": 1.4163204675225392,
+      "wape": 43.70865076767457,
+      "smape": 38.498452033555914
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-09-17",
+      "method": "seasonal_mean",
+      "mase": 1.1208342296908769,
+      "wape": 34.58973660086181,
+      "smape": 30.86292493510979
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-10-01",
+      "method": "helix",
+      "mase": 1.0185466671840016,
+      "wape": 32.82336828661167,
+      "smape": 58.816275046354995,
+      "piCoverage": 1.0,
+      "model": "ets"
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-10-01",
+      "method": "naive",
+      "mase": 1.6032549709817432,
+      "wape": 51.665996331190236,
+      "smape": 62.712489557315635
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-10-01",
+      "method": "seasonal_naive",
+      "mase": 1.2080311750890909,
+      "wape": 38.929637138063875,
+      "smape": 38.87230358370325
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-10-01",
+      "method": "seasonal_mean",
+      "mase": 0.9714028486950487,
+      "wape": 31.304126246403285,
+      "smape": 30.479926465396982
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-10-15",
+      "method": "helix",
+      "mase": 0.5861554937095951,
+      "wape": 19.52874043201843,
+      "smape": 46.817330492881545,
+      "piCoverage": 1.0,
+      "model": "ets"
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-10-15",
+      "method": "naive",
+      "mase": 1.360815595488385,
+      "wape": 45.33782388006003,
+      "smape": 59.153995701295074
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-10-15",
+      "method": "seasonal_naive",
+      "mase": 0.7061996869220275,
+      "wape": 23.528211416722918,
+      "smape": 21.675188469307848
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-10-15",
+      "method": "seasonal_mean",
+      "mase": 0.6196703395697967,
+      "wape": 20.645342993022915,
+      "smape": 17.943390375173767
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-10-29",
+      "method": "helix",
+      "mase": 1.2366611564201095,
+      "wape": 31.977082467667117,
+      "smape": 60.73071927143071,
+      "piCoverage": 0.9285714285714286,
+      "model": "ets"
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-10-29",
+      "method": "naive",
+      "mase": 1.7345344192532213,
+      "wape": 44.85088731017363,
+      "smape": 59.15541140102189
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-10-29",
+      "method": "seasonal_naive",
+      "mase": 1.2659228583304236,
+      "wape": 32.73371968415339,
+      "smape": 37.3395081055942
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-10-29",
+      "method": "seasonal_mean",
+      "mase": 1.0297211206647767,
+      "wape": 26.62611097894813,
+      "smape": 29.65446098316949
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-11-12",
+      "method": "helix",
+      "mase": 1.057484835274758,
+      "wape": 25.610458962555082,
+      "smape": 45.295095766201,
+      "piCoverage": 0.9285714285714286,
+      "model": "ets"
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-11-12",
+      "method": "naive",
+      "mase": 1.6377865179909925,
+      "wape": 39.664364924473084,
+      "smape": 48.92513632277293
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-11-12",
+      "method": "seasonal_naive",
+      "mase": 0.8239450753861061,
+      "wape": 19.954528742809405,
+      "smape": 15.980243352314497
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-11-12",
+      "method": "seasonal_mean",
+      "mase": 1.0862716683414984,
+      "wape": 26.307626413401913,
+      "smape": 22.711572137947442
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-11-26",
+      "method": "helix",
+      "mase": 2.332537554759139,
+      "wape": 47.65079234049787,
+      "smape": 64.2044132585819,
+      "piCoverage": 0.9285714285714286,
+      "model": "arima"
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-11-26",
+      "method": "naive",
+      "mase": 2.6161378283981387,
+      "wape": 53.444387268608594,
+      "smape": 64.58441645092391
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-11-26",
+      "method": "seasonal_naive",
+      "mase": 1.737128750314993,
+      "wape": 35.487343464665386,
+      "smape": 28.389168817883924
+    },
+    {
+      "series": "retail_revenue",
+      "origin": "2011-11-26",
+      "method": "seasonal_mean",
+      "mase": 1.597356015796267,
+      "wape": 32.6319632656087,
+      "smape": 25.998952050530594
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-03-05",
+      "method": "helix",
+      "mase": 0.6876525306585137,
+      "wape": 26.69793369629711,
+      "smape": 47.98811794733878,
+      "piCoverage": 1.0,
+      "model": "arima"
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-03-05",
+      "method": "naive",
+      "mase": 0.9643134212567882,
+      "wape": 37.439222042139384,
+      "smape": 49.27552388982958
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-03-05",
+      "method": "seasonal_naive",
+      "mase": 0.5218146218922014,
+      "wape": 20.25931928687196,
+      "smape": 19.626950010913163
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-03-05",
+      "method": "seasonal_mean",
+      "mase": 0.4132771805386235,
+      "wape": 16.045380875202593,
+      "smape": 15.192333488673368
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-03-19",
+      "method": "helix",
+      "mase": 0.6955188803753982,
+      "wape": 20.79730400834935,
+      "smape": 46.028840774513675,
+      "piCoverage": 1.0,
+      "model": "ets"
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-03-19",
+      "method": "naive",
+      "mase": 1.1034407387843572,
+      "wape": 32.99492385786802,
+      "smape": 43.839551312379236
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-03-19",
+      "method": "seasonal_naive",
+      "mase": 0.8657765796615725,
+      "wape": 25.888324873096447,
+      "smape": 28.952496953670703
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-03-19",
+      "method": "seasonal_mean",
+      "mase": 0.8084825413016156,
+      "wape": 24.1751269035533,
+      "smape": 23.827427100912274
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-04-02",
+      "method": "helix",
+      "mase": 0.8935283587067686,
+      "wape": 30.09604930987031,
+      "smape": 53.374129046010644,
+      "piCoverage": 1.0,
+      "model": "ets"
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-04-02",
+      "method": "naive",
+      "mase": 1.9522266918230038,
+      "wape": 65.75539568345323,
+      "smape": 62.258430792098466
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-04-02",
+      "method": "seasonal_naive",
+      "mase": 0.6706774411733294,
+      "wape": 22.58992805755396,
+      "smape": 18.32116863213789
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-04-02",
+      "method": "seasonal_mean",
+      "mase": 0.4357267452208892,
+      "wape": 14.676258992805755,
+      "smape": 13.303153002689266
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-04-16",
+      "method": "helix",
+      "mase": 1.4033812248086055,
+      "wape": 60.076172081626275,
+      "smape": 94.48867553574944,
+      "piCoverage": 0.8571428571428571,
+      "model": "arima"
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-04-16",
+      "method": "naive",
+      "mase": 1.9739656947425364,
+      "wape": 84.50184501845018,
+      "smape": 99.19897891772631
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-04-16",
+      "method": "seasonal_naive",
+      "mase": 1.2585108796175122,
+      "wape": 53.874538745387454,
+      "smape": 66.47706759043139
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-04-16",
+      "method": "seasonal_mean",
+      "mase": 1.3360903174021534,
+      "wape": 57.19557195571956,
+      "smape": 64.73764456700751
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-04-30",
+      "method": "helix",
+      "mase": 2.0776149585378287,
+      "wape": 59.879027051099534,
+      "smape": 91.92961004428201,
+      "piCoverage": 0.8571428571428571,
+      "model": "ets"
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-04-30",
+      "method": "naive",
+      "mase": 3.4696872358410817,
+      "wape": 100.0,
+      "smape": 157.14285714285714
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-04-30",
+      "method": "seasonal_naive",
+      "mase": 1.7606086221470834,
+      "wape": 50.742574257425744,
+      "smape": 80.14919571469028
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-04-30",
+      "method": "seasonal_mean",
+      "mase": 1.2796618765849532,
+      "wape": 36.88118811881188,
+      "smape": 44.98555095741242
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-05-14",
+      "method": "helix",
+      "mase": 0.5442164174068208,
+      "wape": 15.152039218503447,
+      "smape": 38.457899590078675,
+      "piCoverage": 1.0,
+      "model": "arima"
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-05-14",
+      "method": "naive",
+      "mase": 1.1773988665233535,
+      "wape": 32.781065088757394,
+      "smape": 42.443012880035596
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-05-14",
+      "method": "seasonal_naive",
+      "mase": 0.5483193277310924,
+      "wape": 15.266272189349111,
+      "smape": 13.42734823863021
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-05-14",
+      "method": "seasonal_mean",
+      "mase": 0.8947381278092632,
+      "wape": 24.911242603550296,
+      "smape": 26.16748681994124
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-05-28",
+      "method": "helix",
+      "mase": 1.3165104421523235,
+      "wape": 46.25083354614547,
+      "smape": 66.71645463222461,
+      "piCoverage": 0.9285714285714286,
+      "model": "arima"
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-05-28",
+      "method": "naive",
+      "mase": 1.6975862565382216,
+      "wape": 59.63855421686747,
+      "smape": 66.67036137261582
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-05-28",
+      "method": "seasonal_naive",
+      "mase": 1.1745925108370525,
+      "wape": 41.265060240963855,
+      "smape": 38.71403803975903
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-05-28",
+      "method": "seasonal_mean",
+      "mase": 1.1595885919030025,
+      "wape": 40.73795180722892,
+      "smape": 40.219174382358666
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-06-11",
+      "method": "helix",
+      "mase": 0.6037883995290552,
+      "wape": 19.332457934168527,
+      "smape": 43.4268207954934,
+      "piCoverage": 1.0,
+      "model": "ets"
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-06-11",
+      "method": "naive",
+      "mase": 0.9625966800158968,
+      "wape": 30.82099596231494,
+      "smape": 42.16191858383323
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-06-11",
+      "method": "seasonal_naive",
+      "mase": 0.8112714377426554,
+      "wape": 25.97577388963661,
+      "smape": 19.92754319761345
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-06-11",
+      "method": "seasonal_mean",
+      "mase": 0.5506557427165174,
+      "wape": 17.631224764468374,
+      "smape": 15.42884538364129
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-06-25",
+      "method": "helix",
+      "mase": 0.9816859954929698,
+      "wape": 34.54086127573681,
+      "smape": 54.33853361330635,
+      "piCoverage": 1.0,
+      "model": "arima"
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-06-25",
+      "method": "naive",
+      "mase": 1.2216790264594837,
+      "wape": 42.98507462686567,
+      "smape": 54.26711097058637
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-06-25",
+      "method": "seasonal_naive",
+      "mase": 0.8738398592036584,
+      "wape": 30.74626865671642,
+      "smape": 27.331021709258774
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-06-25",
+      "method": "seasonal_mean",
+      "mase": 0.504790986627356,
+      "wape": 17.761194029850746,
+      "smape": 17.506887055423626
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-07-09",
+      "method": "helix",
+      "mase": 0.5628138980463291,
+      "wape": 19.037759553092222,
+      "smape": 45.62885619309574,
+      "piCoverage": 1.0,
+      "model": "ets"
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-07-09",
+      "method": "naive",
+      "mase": 1.3414439451277198,
+      "wape": 45.3757225433526,
+      "smape": 51.249728296719034
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-07-09",
+      "method": "seasonal_naive",
+      "mase": 0.7006267738883633,
+      "wape": 23.699421965317917,
+      "smape": 20.812799696315793
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-07-09",
+      "method": "seasonal_mean",
+      "mase": 0.43789173368022705,
+      "wape": 14.8121387283237,
+      "smape": 14.307957291239697
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-07-23",
+      "method": "helix",
+      "mase": 0.8087553057837761,
+      "wape": 26.301561925471677,
+      "smape": 46.37708810414755,
+      "piCoverage": 1.0,
+      "model": "arima"
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-07-23",
+      "method": "naive",
+      "mase": 1.2291105121293802,
+      "wape": 39.97194950911641,
+      "smape": 53.59019222486082
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-07-23",
+      "method": "seasonal_naive",
+      "mase": 0.711590296495957,
+      "wape": 23.14165497896213,
+      "smape": 20.0193280846417
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-07-23",
+      "method": "seasonal_mean",
+      "mase": 0.5628032345013477,
+      "wape": 18.302945301542778,
+      "smape": 17.608662757001966
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-08-06",
+      "method": "helix",
+      "mase": 0.5407778405952532,
+      "wape": 20.582782572915193,
+      "smape": 45.885246291420025,
+      "piCoverage": 1.0,
+      "model": "ets"
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-08-06",
+      "method": "naive",
+      "mase": 1.0526723803781386,
+      "wape": 40.06622516556291,
+      "smape": 48.16770418191786
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-08-06",
+      "method": "seasonal_naive",
+      "mase": 0.4784874456264266,
+      "wape": 18.211920529801322,
+      "smape": 15.981679578403158
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-08-06",
+      "method": "seasonal_mean",
+      "mase": 0.5154614755157414,
+      "wape": 19.619205298013245,
+      "smape": 17.535521824217597
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-08-20",
+      "method": "helix",
+      "mase": 0.9748346773796057,
+      "wape": 32.81907590940361,
+      "smape": 58.126465594186236,
+      "piCoverage": 1.0,
+      "model": "arima"
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-08-20",
+      "method": "naive",
+      "mase": 1.4697172470742332,
+      "wape": 49.47994056463596,
+      "smape": 63.059998911997376
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-08-20",
+      "method": "seasonal_naive",
+      "mase": 0.8076824510948489,
+      "wape": 27.191679049034175,
+      "smape": 32.74004730381542
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-08-20",
+      "method": "seasonal_mean",
+      "mase": 0.6598280133261198,
+      "wape": 22.213967310549776,
+      "smape": 26.468696610593128
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-09-03",
+      "method": "helix",
+      "mase": 0.5520224177912142,
+      "wape": 15.325565213544904,
+      "smape": 42.65845534855083,
+      "piCoverage": 1.0,
+      "model": "ets"
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-09-03",
+      "method": "naive",
+      "mase": 1.3363577989335271,
+      "wape": 37.1007371007371,
+      "smape": 43.2974300837158
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-09-03",
+      "method": "seasonal_naive",
+      "mase": 1.3540579022306598,
+      "wape": 37.59213759213759,
+      "smape": 48.18669988200146
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-09-03",
+      "method": "seasonal_mean",
+      "mase": 0.8540299840866581,
+      "wape": 23.710073710073708,
+      "smape": 24.61954342227097
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-09-17",
+      "method": "helix",
+      "mase": 0.7762378951025628,
+      "wape": 18.884098513999202,
+      "smape": 45.57259658824795,
+      "piCoverage": 1.0,
+      "model": "ets"
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-09-17",
+      "method": "naive",
+      "mase": 1.740097822959624,
+      "wape": 42.33261339092873,
+      "smape": 56.770371461016964
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-09-17",
+      "method": "seasonal_naive",
+      "mase": 0.7546342599569797,
+      "wape": 18.3585313174946,
+      "smape": 17.42982609655904
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-09-17",
+      "method": "seasonal_mean",
+      "mase": 1.0165367384126374,
+      "wape": 24.73002159827214,
+      "smape": 24.20100869934525
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-10-01",
+      "method": "helix",
+      "mase": 0.9485159721615722,
+      "wape": 21.367024751139002,
+      "smape": 45.21811995397885,
+      "piCoverage": 1.0,
+      "model": "ets"
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-10-01",
+      "method": "naive",
+      "mase": 1.8032687651331716,
+      "wape": 40.62186559679037,
+      "smape": 52.16177073887349
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-10-01",
+      "method": "seasonal_naive",
+      "mase": 0.9751008878127521,
+      "wape": 21.965897693079235,
+      "smape": 20.717429930910168
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-10-01",
+      "method": "seasonal_mean",
+      "mase": 1.0864137745493676,
+      "wape": 24.473420260782348,
+      "smape": 22.740780934576545
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-10-15",
+      "method": "helix",
+      "mase": 0.6980667003715302,
+      "wape": 16.308883033296897,
+      "smape": 41.483124492640485,
+      "piCoverage": 1.0,
+      "model": "ets"
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-10-15",
+      "method": "naive",
+      "mase": 1.6435226059799437,
+      "wape": 38.397502601456814,
+      "smape": 49.84097203000816
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-10-15",
+      "method": "seasonal_naive",
+      "mase": 0.5211169238472992,
+      "wape": 12.174817898022892,
+      "smape": 10.186631441740284
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-10-15",
+      "method": "seasonal_mean",
+      "mase": 0.43203710780502586,
+      "wape": 10.093652445369408,
+      "smape": 9.072959706395398
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-10-29",
+      "method": "helix",
+      "mase": 1.7572989138028001,
+      "wape": 32.03135487454284,
+      "smape": 56.15726036030615,
+      "piCoverage": 0.9285714285714286,
+      "model": "arima"
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-10-29",
+      "method": "naive",
+      "mase": 1.8257299270072993,
+      "wape": 33.278688524590166,
+      "smape": 46.40335604688083
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-10-29",
+      "method": "seasonal_naive",
+      "mase": 1.106230448383733,
+      "wape": 20.163934426229506,
+      "smape": 21.042899240778898
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-10-29",
+      "method": "seasonal_mean",
+      "mase": 1.2209006777893638,
+      "wape": 22.25409836065574,
+      "smape": 23.623332644544746
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-11-12",
+      "method": "helix",
+      "mase": 1.1117876710902712,
+      "wape": 17.48682155786407,
+      "smape": 38.341112729845094,
+      "piCoverage": 0.9285714285714286,
+      "model": "ets"
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-11-12",
+      "method": "naive",
+      "mase": 2.002049600327936,
+      "wape": 31.48936170212766,
+      "smape": 43.105448318564825
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-11-12",
+      "method": "seasonal_naive",
+      "mase": 0.7845870055339209,
+      "wape": 12.340425531914894,
+      "smape": 10.880744681638443
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-11-12",
+      "method": "seasonal_mean",
+      "mase": 1.4406640705062512,
+      "wape": 22.659574468085104,
+      "smape": 21.505893367310566
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-11-26",
+      "method": "helix",
+      "mase": 1.2360754488311245,
+      "wape": 21.624837288961178,
+      "smape": 45.403925698270456,
+      "piCoverage": 0.9285714285714286,
+      "model": "ets"
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-11-26",
+      "method": "naive",
+      "mase": 2.586670361646113,
+      "wape": 45.25316455696203,
+      "smape": 58.526826319244506
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-11-26",
+      "method": "seasonal_naive",
+      "mase": 1.2662022749316637,
+      "wape": 22.151898734177212,
+      "smape": 20.94002615512416
+    },
+    {
+      "series": "retail_orders",
+      "origin": "2011-11-26",
+      "method": "seasonal_mean",
+      "mase": 1.1124491415471047,
+      "wape": 19.462025316455698,
+      "smape": 19.18960010476354
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-11-15",
+      "method": "helix",
+      "mase": 1.3233564898275745,
+      "wape": 6.116100267554065,
+      "smape": 6.39774859747481,
+      "piCoverage": 0.8571428571428571,
+      "model": "ets"
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-11-15",
+      "method": "naive",
+      "mase": 3.3719861531471245,
+      "wape": 15.584164638916636,
+      "smape": 15.24925708704257
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-11-15",
+      "method": "seasonal_naive",
+      "mase": 1.4440788061200729,
+      "wape": 6.6740374497509025,
+      "smape": 7.000083803332465
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-11-15",
+      "method": "seasonal_mean",
+      "mase": 1.5501087652545034,
+      "wape": 7.164071591280924,
+      "smape": 7.406620232155273
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-11-22",
+      "method": "helix",
+      "mase": 2.017381020240423,
+      "wape": 9.491121040805286,
+      "smape": 9.370210972513064,
+      "piCoverage": 0.7142857142857143,
+      "model": "ets"
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-11-22",
+      "method": "naive",
+      "mase": 4.041520383684217,
+      "wape": 19.01403788653534,
+      "smape": 18.038541367764672
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-11-22",
+      "method": "seasonal_naive",
+      "mase": 2.0211033428532454,
+      "wape": 9.508633357079093,
+      "smape": 9.410389999051521
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-11-22",
+      "method": "seasonal_mean",
+      "mase": 2.0700055992139648,
+      "wape": 9.738702555525682,
+      "smape": 9.581126828309081
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-11-29",
+      "method": "helix",
+      "mase": 3.967966926272391,
+      "wape": 18.841072392467574,
+      "smape": 20.76839001815298,
+      "piCoverage": 0.42857142857142855,
+      "model": "ets"
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-11-29",
+      "method": "naive",
+      "mase": 3.69181827413195,
+      "wape": 17.52983748483487,
+      "smape": 18.77752304685429
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-11-29",
+      "method": "seasonal_naive",
+      "mase": 2.8558174820235553,
+      "wape": 13.560260183173353,
+      "smape": 14.493500491885628
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-11-29",
+      "method": "seasonal_mean",
+      "mase": 1.5033000554982194,
+      "wape": 7.138110195855527,
+      "smape": 7.022020954525068
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-12-06",
+      "method": "helix",
+      "mase": 0.8674909386888966,
+      "wape": 4.361323286758506,
+      "smape": 4.417598034702274,
+      "piCoverage": 1.0,
+      "model": "ets"
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-12-06",
+      "method": "naive",
+      "mase": 1.835198355798936,
+      "wape": 9.226486373521894,
+      "smape": 9.111448139445265
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-12-06",
+      "method": "seasonal_naive",
+      "mase": 1.5395254489433687,
+      "wape": 7.739986542317063,
+      "smape": 8.025657952885808
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-12-06",
+      "method": "seasonal_mean",
+      "mase": 1.1282227287087734,
+      "wape": 5.672156145866585,
+      "smape": 5.782980149169641
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-12-13",
+      "method": "helix",
+      "mase": 2.482862007099449,
+      "wape": 14.211364460388296,
+      "smape": 15.002441957117222,
+      "piCoverage": 0.8571428571428571,
+      "model": "ets"
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-12-13",
+      "method": "naive",
+      "mase": 3.640638718844126,
+      "wape": 20.83822763977823,
+      "smape": 20.750854730525475
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-12-13",
+      "method": "seasonal_naive",
+      "mase": 2.215161563325714,
+      "wape": 12.679105091241707,
+      "smape": 13.581259068934404
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-12-13",
+      "method": "seasonal_mean",
+      "mase": 1.9965411909703292,
+      "wape": 11.427769422515707,
+      "smape": 12.477569652492093
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-12-20",
+      "method": "helix",
+      "mase": 4.475857512733992,
+      "wape": 28.107031837325742,
+      "smape": 25.718756905744904,
+      "piCoverage": 0.5714285714285714,
+      "model": "ets"
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-12-20",
+      "method": "naive",
+      "mase": 5.855522157326072,
+      "wape": 36.77090864306778,
+      "smape": 32.3221746501693
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-12-20",
+      "method": "seasonal_naive",
+      "mase": 3.83803507536769,
+      "wape": 24.101699785844772,
+      "smape": 22.417724015960484
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-12-20",
+      "method": "seasonal_mean",
+      "mase": 2.9770739349371347,
+      "wape": 18.69512414845359,
+      "smape": 18.20257854679084
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-12-27",
+      "method": "helix",
+      "mase": 4.684704831252219,
+      "wape": 31.647637813126867,
+      "smape": 37.714422874847685,
+      "piCoverage": 0.5714285714285714,
+      "model": "ets"
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-12-27",
+      "method": "naive",
+      "mase": 3.470935358792618,
+      "wape": 23.44798852107878,
+      "smape": 26.0343454963696
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-12-27",
+      "method": "seasonal_naive",
+      "mase": 3.4096077851073296,
+      "wape": 23.033688600408844,
+      "smape": 24.24023585890934
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2014-12-27",
+      "method": "seasonal_mean",
+      "mase": 1.9309298596845446,
+      "wape": 13.044443789538358,
+      "smape": 12.493122853437622
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2015-01-03",
+      "method": "helix",
+      "mase": 1.9631665667841118,
+      "wape": 13.240619574018977,
+      "smape": 13.823332089765847,
+      "piCoverage": 1.0,
+      "model": "ets"
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2015-01-03",
+      "method": "naive",
+      "mase": 2.3385997369989155,
+      "wape": 15.772736749600844,
+      "smape": 16.49425171195898
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2015-01-03",
+      "method": "seasonal_naive",
+      "mase": 1.8186125350417928,
+      "wape": 12.265671765425216,
+      "smape": 12.699534003196147
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2015-01-03",
+      "method": "seasonal_mean",
+      "mase": 1.2350952478018629,
+      "wape": 8.330126740397747,
+      "smape": 8.399097225698839
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2015-01-10",
+      "method": "helix",
+      "mase": 0.9851133065609093,
+      "wape": 6.472179592983332,
+      "smape": 6.5413866681498885,
+      "piCoverage": 1.0,
+      "model": "arima"
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2015-01-10",
+      "method": "naive",
+      "mase": 1.1738096592546103,
+      "wape": 7.711911789311193,
+      "smape": 7.7530067506216716
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2015-01-10",
+      "method": "seasonal_naive",
+      "mase": 1.3717932349274655,
+      "wape": 9.012660900790683,
+      "smape": 9.459724433065553
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2015-01-10",
+      "method": "seasonal_mean",
+      "mase": 1.3755651539551508,
+      "wape": 9.037442352015411,
+      "smape": 9.220635242241078
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2015-01-17",
+      "method": "helix",
+      "mase": 2.2057207734028834,
+      "wape": 16.455437612715123,
+      "smape": 18.70245747837304,
+      "piCoverage": 0.8571428571428571,
+      "model": "arima"
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2015-01-17",
+      "method": "naive",
+      "mase": 2.8315714568424304,
+      "wape": 21.12449953587338,
+      "smape": 22.507401727661723
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2015-01-17",
+      "method": "seasonal_naive",
+      "mase": 1.887855192158001,
+      "wape": 14.08405076063636,
+      "smape": 16.448265541866178
+    },
+    {
+      "series": "nyc_taxi",
+      "origin": "2015-01-17",
+      "method": "seasonal_mean",
+      "mase": 2.1334092453715656,
+      "wape": 15.91596867696053,
+      "smape": 18.515740006697985
+    },
+    {
+      "series": "helix_orders",
+      "origin": "2026-09-17",
+      "method": "helix",
+      "mase": 0.9691987337114442,
+      "wape": 7.342489681935743,
+      "smape": 7.478879293732989,
+      "piCoverage": 1.0,
+      "model": "ets"
+    },
+    {
+      "series": "helix_orders",
+      "origin": "2026-09-17",
+      "method": "naive",
+      "mase": 1.9321642364652307,
+      "wape": 14.63775743466357,
+      "smape": 15.120432125887678
+    },
+    {
+      "series": "helix_orders",
+      "origin": "2026-09-17",
+      "method": "seasonal_naive",
+      "mase": 0.9891509276734606,
+      "wape": 7.493644211138525,
+      "smape": 7.615043319560002
+    },
+    {
+      "series": "helix_orders",
+      "origin": "2026-09-17",
+      "method": "seasonal_mean",
+      "mase": 1.2381891245467742,
+      "wape": 9.380316497582719,
+      "smape": 9.859089243184242
+    },
+    {
+      "series": "helix_orders",
+      "origin": "2026-09-24",
+      "method": "helix",
+      "mase": 1.0451734593742,
+      "wape": 7.945487559447112,
+      "smape": 7.702932796305599,
+      "piCoverage": 1.0,
+      "model": "ets"
+    },
+    {
+      "series": "helix_orders",
+      "origin": "2026-09-24",
+      "method": "naive",
+      "mase": 2.343964687008594,
+      "wape": 17.818996543943292,
+      "smape": 17.694539313830177
+    },
+    {
+      "series": "helix_orders",
+      "origin": "2026-09-24",
+      "method": "seasonal_naive",
+      "mase": 0.9816425359228392,
+      "wape": 7.462520682135461,
+      "smape": 7.355091223579239
+    },
+    {
+      "series": "helix_orders",
+      "origin": "2026-09-24",
+      "method": "seasonal_mean",
+      "mase": 1.1492125659161156,
+      "wape": 8.736400703395233,
+      "smape": 9.315649237145061
+    },
+    {
+      "series": "helix_orders",
+      "origin": "2026-10-01",
+      "method": "helix",
+      "mase": 1.2250412742567045,
+      "wape": 9.602251567629654,
+      "smape": 10.068457993135112,
+      "piCoverage": 0.8571428571428571,
+      "model": "ets"
+    },
+    {
+      "series": "helix_orders",
+      "origin": "2026-10-01",
+      "method": "naive",
+      "mase": 2.031979543108678,
+      "wape": 15.927282748122401,
+      "smape": 16.27332442857275
+    },
+    {
+      "series": "helix_orders",
+      "origin": "2026-10-01",
+      "method": "seasonal_naive",
+      "mase": 1.1048776541351903,
+      "wape": 8.660372029420662,
+      "smape": 8.737869139401248
+    },
+    {
+      "series": "helix_orders",
+      "origin": "2026-10-01",
+      "method": "seasonal_mean",
+      "mase": 1.3384222131975334,
+      "wape": 10.490966357541101,
+      "smape": 10.959142123895841
+    }
+  ],
+  "seconds": 12.7
+}

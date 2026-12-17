@@ -126,6 +126,11 @@ root-cause accuracy against `tests/fixtures/ground_truth.json`, numbers in
 findings that cannot be traced to evidence, and latency. Latest run: 24 of 24
 checks, 0 untraced numbers, about 1.2 seconds per investigation.
 
+That scenario is one we designed. Accuracy on public data (Numenta Anomaly
+Benchmark, UCI Online Retail II), against simple baselines and on a held-out
+set of 57 root-cause scenarios, is in `tests/benchmarks`; results in
+[docs/research/benchmark-results.md](docs/research/benchmark-results.md).
+
 ### Demo mode
 `HELIX_DEMO=1` on the API (`pnpm --filter @helix/api dev:demo`) and the web
 app serves fixture data with no Postgres, Redis or login.

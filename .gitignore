@@ -43,3 +43,10 @@ infrastructure/redis/data/
 
 # python-run.sh install lock
 .venv.lock/
+
+# Public benchmark datasets (downloaded by tests/benchmarks/fetch_datasets.py) and generated scenarios
+tests/benchmarks/data/
+tests/benchmarks/results/*.log
+tests/benchmarks/results/rca-partial.json
+testing-remaining.md
+dump.rdb

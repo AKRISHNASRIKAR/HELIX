@@ -1,0 +1,2657 @@
+[
+  {
+    "id": "syn-01",
+    "kind": "channel_drop",
+    "set": "synthetic",
+    "size": "90% of channel lost",
+    "realisedEffect": -0.4672,
+    "truth": {
+      "id": "syn-01",
+      "kind": "channel_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-09-17",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "web",
+      "size": "90% of channel lost",
+      "realisedEffect": -0.4672,
+      "trigger": {
+        "service": "web-checkout",
+        "version": "v7.14.9"
+      },
+      "decoy": "search",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.324,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Revenue dropped 52.7% on Thursday 2026-09-17 because web orders collapsed (channel = web explains 79.7% of the $14,520.77 shortfall), starting shortly after the web-checkout v7.14.9 deploy at 04:40 UTC (later rolled back), shipped by priya.n; active customers also dropped on 2026-09-17.",
+    "confidence": 0.9432,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [
+      "web-checkout"
+    ],
+    "blamedDeploy": true,
+    "severities": [
+      "CRITICAL",
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 49,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-02",
+    "kind": "channel_drop",
+    "set": "synthetic",
+    "size": "90% of channel lost",
+    "realisedEffect": -0.4503,
+    "truth": {
+      "id": "syn-02",
+      "kind": "channel_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-06-19",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "web",
+      "size": "90% of channel lost",
+      "realisedEffect": -0.4503,
+      "trigger": {
+        "service": "web-checkout",
+        "version": "v7.28.1"
+      },
+      "decoy": "catalog",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.338,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Revenue dropped 44.5% on Friday 2026-06-19 because web orders collapsed (channel = web alone accounts for more than the full $15,182.89 shortfall, while other channel values moved the other way), starting shortly after the web-checkout v7.28.1 deploy at 00:50 UTC (later rolled back), shipped by carla.m; active customers also dropped on 2026-06-19.",
+    "confidence": 0.9519,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [
+      "web-checkout"
+    ],
+    "blamedDeploy": true,
+    "severities": [
+      "CRITICAL"
+    ],
+    "hallucination": {
+      "numbersChecked": 38,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-03",
+    "kind": "channel_drop",
+    "set": "synthetic",
+    "size": "50% of channel lost",
+    "realisedEffect": -0.3692,
+    "truth": {
+      "id": "syn-03",
+      "kind": "channel_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-02-19",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "web",
+      "size": "50% of channel lost",
+      "realisedEffect": -0.3692,
+      "trigger": null,
+      "decoy": "catalog",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.709,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Revenue dropped on Thursday 2026-02-19 ($24,300.85 against an expected $39,701.31) because web orders collapsed (channel = web alone accounts for more than the full shortfall of 147.75 orders, while other channel values moved the other way); active customers also dropped on 2026-02-19.",
+    "confidence": 0.9038,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "CRITICAL",
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 46,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-04",
+    "kind": "channel_drop",
+    "set": "synthetic",
+    "size": "50% of channel lost",
+    "realisedEffect": -0.3329,
+    "truth": {
+      "id": "syn-04",
+      "kind": "channel_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-10-22",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "mobile",
+      "size": "50% of channel lost",
+      "realisedEffect": -0.3329,
+      "trigger": null,
+      "decoy": "search",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 0.984,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Revenue dropped 37.3% on Thursday 2026-10-22 because mobile orders collapsed (channel = mobile alone accounts for more than the full $8,742.46 shortfall, while other channel values moved the other way); active customers also dropped on 2026-10-22.",
+    "confidence": 0.9038,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 43,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-05",
+    "kind": "channel_drop",
+    "set": "synthetic",
+    "size": "90% of channel lost",
+    "realisedEffect": -0.1689,
+    "truth": {
+      "id": "syn-05",
+      "kind": "channel_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-03-13",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "partner",
+      "size": "90% of channel lost",
+      "realisedEffect": -0.1689,
+      "trigger": {
+        "service": "partner-gateway",
+        "version": "v9.22.1"
+      },
+      "decoy": "catalog",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.218,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Revenue dropped 18.1% on Friday 2026-03-13 because partner orders collapsed (channel = partner explains 95.5% of the $4,513.52 shortfall), starting shortly after the partner-gateway v9.22.1 deploy at 05:40 UTC (later rolled back), shipped by tom.w; active customers also dropped on 2026-03-13.",
+    "confidence": 0.9519,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [
+      "partner-gateway"
+    ],
+    "blamedDeploy": true,
+    "severities": [
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 46,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-06",
+    "kind": "channel_drop",
+    "set": "synthetic",
+    "size": "50% of channel lost",
+    "realisedEffect": -0.1176,
+    "truth": {
+      "id": "syn-06",
+      "kind": "channel_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-11-02",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "mobile",
+      "size": "50% of channel lost",
+      "realisedEffect": -0.1176,
+      "trigger": null,
+      "decoy": "recommendations",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 0.776,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": false,
+      "dimension": false,
+      "deploy": true
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 24,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-07",
+    "kind": "channel_drop",
+    "set": "synthetic",
+    "size": "50% of channel lost",
+    "realisedEffect": -0.004,
+    "truth": {
+      "id": "syn-07",
+      "kind": "channel_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-10-06",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "partner",
+      "size": "50% of channel lost",
+      "realisedEffect": -0.004,
+      "trigger": {
+        "service": "partner-gateway",
+        "version": "v7.18.8"
+      },
+      "decoy": "catalog",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 0.962,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": false,
+      "dimension": false,
+      "deploy": false
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 24,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-08",
+    "kind": "channel_drop",
+    "set": "synthetic",
+    "size": "75% of channel lost",
+    "realisedEffect": -0.4071,
+    "truth": {
+      "id": "syn-08",
+      "kind": "channel_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-08-17",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "web",
+      "size": "75% of channel lost",
+      "realisedEffect": -0.4071,
+      "trigger": null,
+      "decoy": "catalog",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.904,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Revenue dropped 42.2% on Monday 2026-08-17 because web orders collapsed (channel = web explains 93.5% of the $15,405.14 shortfall); active customers also dropped on 2026-08-17. Customer segment mix was ruled out as the driver.",
+    "confidence": 0.8944,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "CRITICAL",
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 47,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-09",
+    "kind": "channel_drop",
+    "set": "synthetic",
+    "size": "75% of channel lost",
+    "realisedEffect": -0.5135,
+    "truth": {
+      "id": "syn-09",
+      "kind": "channel_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-03-13",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "web",
+      "size": "75% of channel lost",
+      "realisedEffect": -0.5135,
+      "trigger": {
+        "service": "web-checkout",
+        "version": "v5.19.3"
+      },
+      "decoy": "email-campaigns",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.311,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Revenue dropped 50.7% on Friday 2026-03-13 because web orders collapsed (channel = web alone accounts for more than the full $11,468.57 shortfall, while other channel values moved the other way), starting shortly after the web-checkout v5.19.3 deploy at 00:40 UTC (later rolled back), shipped by carla.m; active customers also dropped on 2026-03-13.",
+    "confidence": 0.9519,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [
+      "web-checkout"
+    ],
+    "blamedDeploy": true,
+    "severities": [
+      "CRITICAL",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 41,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-10",
+    "kind": "channel_drop",
+    "set": "synthetic",
+    "size": "90% of channel lost",
+    "realisedEffect": -0.1143,
+    "truth": {
+      "id": "syn-10",
+      "kind": "channel_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-05-25",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "partner",
+      "size": "90% of channel lost",
+      "realisedEffect": -0.1143,
+      "trigger": null,
+      "decoy": "recommendations",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.083,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": false,
+      "dimension": false,
+      "deploy": true
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 27,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-11",
+    "kind": "channel_drop",
+    "set": "synthetic",
+    "size": "75% of channel lost",
+    "realisedEffect": -0.2716,
+    "truth": {
+      "id": "syn-11",
+      "kind": "channel_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-04-24",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "mobile",
+      "size": "75% of channel lost",
+      "realisedEffect": -0.2716,
+      "trigger": {
+        "service": "mobile-api",
+        "version": "v2.2.3"
+      },
+      "decoy": "search",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.041,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Revenue dropped 25.7% on Friday 2026-04-24 because mobile orders collapsed (channel = mobile alone accounts for more than the full $7,263.84 shortfall, while other channel values moved the other way), starting shortly after the mobile-api v2.2.3 deploy at 02:40 UTC (later rolled back), shipped by dev.r; active customers also dropped on 2026-04-24.",
+    "confidence": 0.9519,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [
+      "mobile-api"
+    ],
+    "blamedDeploy": true,
+    "severities": [
+      "CRITICAL",
+      "HIGH"
+    ],
+    "hallucination": {
+      "numbersChecked": 36,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-12",
+    "kind": "channel_drop",
+    "set": "synthetic",
+    "size": "75% of channel lost",
+    "realisedEffect": -0.5,
+    "truth": {
+      "id": "syn-12",
+      "kind": "channel_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-05-20",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "web",
+      "size": "75% of channel lost",
+      "realisedEffect": -0.5,
+      "trigger": {
+        "service": "web-checkout",
+        "version": "v8.14.5"
+      },
+      "decoy": "catalog",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.918,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Revenue dropped 48.5% on Wednesday 2026-05-20 because web orders collapsed (channel = web alone accounts for more than the full $17,343.81 shortfall, while other channel values moved the other way), starting shortly after the web-checkout v8.14.5 deploy at 01:40 UTC (later rolled back), shipped by lena.b; active customers also dropped on 2026-05-20.",
+    "confidence": 0.9519,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [
+      "web-checkout"
+    ],
+    "blamedDeploy": true,
+    "severities": [
+      "CRITICAL",
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 47,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-13",
+    "kind": "channel_drop",
+    "set": "synthetic",
+    "size": "50% of channel lost",
+    "realisedEffect": -0.0829,
+    "truth": {
+      "id": "syn-13",
+      "kind": "channel_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-11-02",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "partner",
+      "size": "50% of channel lost",
+      "realisedEffect": -0.0829,
+      "trigger": null,
+      "decoy": "search",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 0.945,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": false,
+      "dimension": false,
+      "deploy": true
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "HIGH"
+    ],
+    "hallucination": {
+      "numbersChecked": 24,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-14",
+    "kind": "channel_drop",
+    "set": "synthetic",
+    "size": "90% of channel lost",
+    "realisedEffect": -0.2519,
+    "truth": {
+      "id": "syn-14",
+      "kind": "channel_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-06-11",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "partner",
+      "size": "90% of channel lost",
+      "realisedEffect": -0.2519,
+      "trigger": {
+        "service": "partner-gateway",
+        "version": "v1.29.1"
+      },
+      "decoy": "catalog",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.098,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": false,
+      "dimension": false,
+      "deploy": false
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 25,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-15",
+    "kind": "orders_drop",
+    "set": "synthetic",
+    "size": "50% of channel lost",
+    "realisedEffect": -0.3043,
+    "truth": {
+      "id": "syn-15",
+      "kind": "orders_drop",
+      "question": "Why did orders drop?",
+      "date": "2026-06-09",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "web",
+      "size": "50% of channel lost",
+      "realisedEffect": -0.3043,
+      "trigger": {
+        "service": "web-checkout",
+        "version": "v5.1.4"
+      },
+      "decoy": "recommendations",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.579,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Orders dropped 26.2% on Tuesday 2026-06-09 because web orders collapsed (channel = web alone accounts for more than the full 94.75 shortfall, while other channel values moved the other way), starting shortly after the web-checkout v5.1.4 deploy at 03:40 UTC (later rolled back), shipped by lena.b; active customers also dropped on 2026-06-09.",
+    "confidence": 0.9519,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [
+      "web-checkout"
+    ],
+    "blamedDeploy": true,
+    "severities": [
+      "CRITICAL",
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 52,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-16",
+    "kind": "orders_drop",
+    "set": "synthetic",
+    "size": "50% of channel lost",
+    "realisedEffect": -0.3218,
+    "truth": {
+      "id": "syn-16",
+      "kind": "orders_drop",
+      "question": "Why did orders drop?",
+      "date": "2026-09-22",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "web",
+      "size": "50% of channel lost",
+      "realisedEffect": -0.3218,
+      "trigger": {
+        "service": "web-checkout",
+        "version": "v4.6.3"
+      },
+      "decoy": "search",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.145,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Orders dropped 26.9% on Tuesday 2026-09-22, concentrated in channel = web (channel = web explains 99.6% of the 67.25 shortfall), starting shortly after the web-checkout v4.6.3 deploy at 02:20 UTC (later rolled back), shipped by carla.m; active customers also dropped on 2026-09-22.",
+    "confidence": 0.9516,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [
+      "web-checkout"
+    ],
+    "blamedDeploy": true,
+    "severities": [
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 42,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-17",
+    "kind": "orders_drop",
+    "set": "synthetic",
+    "size": "50% of channel lost",
+    "realisedEffect": -0.1673,
+    "truth": {
+      "id": "syn-17",
+      "kind": "orders_drop",
+      "question": "Why did orders drop?",
+      "date": "2026-05-01",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "partner",
+      "size": "50% of channel lost",
+      "realisedEffect": -0.1673,
+      "trigger": {
+        "service": "partner-gateway",
+        "version": "v3.11.7"
+      },
+      "decoy": "notifications",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 0.894,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": false,
+      "dimension": false,
+      "deploy": false
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 26,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-18",
+    "kind": "orders_drop",
+    "set": "synthetic",
+    "size": "50% of channel lost",
+    "realisedEffect": -0.1691,
+    "truth": {
+      "id": "syn-18",
+      "kind": "orders_drop",
+      "question": "Why did orders drop?",
+      "date": "2026-02-24",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "mobile",
+      "size": "50% of channel lost",
+      "realisedEffect": -0.1691,
+      "trigger": {
+        "service": "mobile-api",
+        "version": "v3.16.9"
+      },
+      "decoy": "search",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 0.931,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": false,
+      "dimension": false,
+      "deploy": false
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [],
+    "hallucination": {
+      "numbersChecked": 26,
+      "untracedNumbers": 1,
+      "rate": 0.038461538461538464,
+      "issues": [
+        {
+          "id": "summary",
+          "text": "No single finding reached the 90% confidence needed to call a root cause. Strongest finding: Daily orders is forecast at 224.11 on 2026-04-11 (prediction interval 195.06 to 253.17), 14 days ahead using ets; backtest MAPE 4.5% over 14 holdout days. Context: Over the 7 days ending 2026-03-28, orders came to 1,771, up 0.1% from 1,770 in the previous 7 days (Welch t-test p = 0.994). 3 finding(s) in total; overall confidence 33.3%.",
+          "untraced": [
+            33.3
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "syn-19",
+    "kind": "orders_drop",
+    "set": "synthetic",
+    "size": "90% of channel lost",
+    "realisedEffect": -0.6083,
+    "truth": {
+      "id": "syn-19",
+      "kind": "orders_drop",
+      "question": "Why did orders drop?",
+      "date": "2026-08-19",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "web",
+      "size": "90% of channel lost",
+      "realisedEffect": -0.6083,
+      "trigger": null,
+      "decoy": "search",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 0.981,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Orders dropped 58.3% on Wednesday 2026-08-19 because web orders collapsed (channel = web alone accounts for more than the full 107.50 shortfall, while other channel values moved the other way); active customers also dropped on 2026-08-19. Customer segment mix was ruled out as the driver.",
+    "confidence": 0.9038,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "CRITICAL"
+    ],
+    "hallucination": {
+      "numbersChecked": 36,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-20",
+    "kind": "orders_drop",
+    "set": "synthetic",
+    "size": "90% of channel lost",
+    "realisedEffect": -0.5371,
+    "truth": {
+      "id": "syn-20",
+      "kind": "orders_drop",
+      "question": "Why did orders drop?",
+      "date": "2026-10-12",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "web",
+      "size": "90% of channel lost",
+      "realisedEffect": -0.5371,
+      "trigger": {
+        "service": "web-checkout",
+        "version": "v4.30.1"
+      },
+      "decoy": "email-campaigns",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 0.985,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Orders dropped 45.6% on Monday 2026-10-12 because web orders collapsed (channel = web alone accounts for more than the full 74.50 shortfall, while other channel values moved the other way), starting shortly after the web-checkout v4.30.1 deploy at 05:40 UTC (later rolled back), shipped by priya.n; active customers also dropped on 2026-10-12 and 2026-10-13.",
+    "confidence": 0.9519,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [
+      "web-checkout"
+    ],
+    "blamedDeploy": true,
+    "severities": [
+      "CRITICAL",
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 48,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-21",
+    "kind": "segment_drop",
+    "set": "synthetic",
+    "size": "90% of segment lost",
+    "realisedEffect": -0.2667,
+    "truth": {
+      "id": "syn-21",
+      "kind": "segment_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-06-26",
+      "set": "synthetic",
+      "dimension": "segment",
+      "value": "mid_market",
+      "size": "90% of segment lost",
+      "realisedEffect": -0.2667,
+      "trigger": {
+        "service": "sales-portal",
+        "version": "v9.6.0"
+      },
+      "decoy": "email-campaigns",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.297,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Revenue dropped 27.8% on Friday 2026-06-26 because mid_market orders collapsed (segment = mid_market alone accounts for more than the full $8,127.33 shortfall, while other segment values moved the other way), starting shortly after the sales-portal v9.6.0 deploy at 06:20 UTC (later rolled back), shipped by sam.k; active customers also dropped on 2026-06-26.",
+    "confidence": 0.9519,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [
+      "sales-portal"
+    ],
+    "blamedDeploy": true,
+    "severities": [
+      "CRITICAL",
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 48,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-22",
+    "kind": "segment_drop",
+    "set": "synthetic",
+    "size": "75% of segment lost",
+    "realisedEffect": -0.321,
+    "truth": {
+      "id": "syn-22",
+      "kind": "segment_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-06-18",
+      "set": "synthetic",
+      "dimension": "segment",
+      "value": "enterprise",
+      "size": "75% of segment lost",
+      "realisedEffect": -0.321,
+      "trigger": null,
+      "decoy": "notifications",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.274,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Revenue dropped 38.8% on Thursday 2026-06-18 because enterprise orders collapsed (segment = enterprise explains 95.0% of the $12,714.78 shortfall); active customers also dropped on 2026-06-18.",
+    "confidence": 0.8965,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "CRITICAL",
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 45,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-23",
+    "kind": "segment_drop",
+    "set": "synthetic",
+    "size": "75% of segment lost",
+    "realisedEffect": -0.3116,
+    "truth": {
+      "id": "syn-23",
+      "kind": "segment_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-08-07",
+      "set": "synthetic",
+      "dimension": "segment",
+      "value": "mid_market",
+      "size": "75% of segment lost",
+      "realisedEffect": -0.3116,
+      "trigger": {
+        "service": "sales-portal",
+        "version": "v5.13.8"
+      },
+      "decoy": "search",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.058,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": false,
+      "dimension": false,
+      "deploy": false
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "CRITICAL",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 32,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-24",
+    "kind": "segment_drop",
+    "set": "synthetic",
+    "size": "90% of segment lost",
+    "realisedEffect": -0.5207,
+    "truth": {
+      "id": "syn-24",
+      "kind": "segment_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-03-30",
+      "set": "synthetic",
+      "dimension": "segment",
+      "value": "mid_market",
+      "size": "90% of segment lost",
+      "realisedEffect": -0.5207,
+      "trigger": {
+        "service": "sales-portal",
+        "version": "v9.27.1"
+      },
+      "decoy": "notifications",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.421,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Revenue dropped 55.0% on Monday 2026-03-30 because mid_market orders collapsed (segment = mid_market alone accounts for more than the full $24,137.38 shortfall, while other segment values moved the other way), starting shortly after the sales-portal v9.27.1 deploy at 01:40 UTC (later rolled back), shipped by lena.b; active customers also dropped on 2026-03-30.",
+    "confidence": 0.9519,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [
+      "sales-portal"
+    ],
+    "blamedDeploy": true,
+    "severities": [
+      "CRITICAL",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 45,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-25",
+    "kind": "segment_drop",
+    "set": "synthetic",
+    "size": "60% of segment lost",
+    "realisedEffect": -0.1936,
+    "truth": {
+      "id": "syn-25",
+      "kind": "segment_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-02-24",
+      "set": "synthetic",
+      "dimension": "segment",
+      "value": "enterprise",
+      "size": "60% of segment lost",
+      "realisedEffect": -0.1936,
+      "trigger": {
+        "service": "enterprise-billing",
+        "version": "v3.26.8"
+      },
+      "decoy": "search",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 0.927,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": false,
+      "dimension": false,
+      "deploy": false
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 38,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-26",
+    "kind": "segment_drop",
+    "set": "synthetic",
+    "size": "75% of segment lost",
+    "realisedEffect": -0.0861,
+    "truth": {
+      "id": "syn-26",
+      "kind": "segment_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-05-22",
+      "set": "synthetic",
+      "dimension": "segment",
+      "value": "enterprise",
+      "size": "75% of segment lost",
+      "realisedEffect": -0.0861,
+      "trigger": {
+        "service": "enterprise-billing",
+        "version": "v9.25.9"
+      },
+      "decoy": "search",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.165,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": false,
+      "dimension": false,
+      "deploy": false
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 29,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-27",
+    "kind": "segment_drop",
+    "set": "synthetic",
+    "size": "90% of segment lost",
+    "realisedEffect": -0.4525,
+    "truth": {
+      "id": "syn-27",
+      "kind": "segment_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-02-17",
+      "set": "synthetic",
+      "dimension": "segment",
+      "value": "enterprise",
+      "size": "90% of segment lost",
+      "realisedEffect": -0.4525,
+      "trigger": null,
+      "decoy": "catalog",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.049,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Revenue dropped 42.5% on Tuesday 2026-02-17 because enterprise orders collapsed (segment = enterprise explains 88.8% of the $12,910.49 shortfall); active customers also dropped on 2026-02-17.",
+    "confidence": 0.8876,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "CRITICAL",
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 46,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-28",
+    "kind": "segment_drop",
+    "set": "synthetic",
+    "size": "90% of segment lost",
+    "realisedEffect": -0.096,
+    "truth": {
+      "id": "syn-28",
+      "kind": "segment_drop",
+      "question": "Why did revenue drop?",
+      "date": "2026-08-18",
+      "set": "synthetic",
+      "dimension": "segment",
+      "value": "enterprise",
+      "size": "90% of segment lost",
+      "realisedEffect": -0.096,
+      "trigger": null,
+      "decoy": "recommendations",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.351,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": false,
+      "dimension": false,
+      "deploy": true
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 22,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-29",
+    "kind": "channel_spike",
+    "set": "synthetic",
+    "size": "2.5x channel orders",
+    "realisedEffect": 1.033,
+    "truth": {
+      "id": "syn-29",
+      "kind": "channel_spike",
+      "question": "Why did revenue spike?",
+      "date": "2026-06-25",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "web",
+      "size": "2.5x channel orders",
+      "realisedEffect": 1.033,
+      "trigger": null,
+      "decoy": "notifications",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.233,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Revenue spiked on Thursday 2026-06-25 ($86,720.46 against an expected $42,377.81), concentrated in channel = web (channel = web explains 95.4% of the increase of 482 orders).",
+    "confidence": 0.8715,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "CRITICAL",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 33,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-30",
+    "kind": "channel_spike",
+    "set": "synthetic",
+    "size": "2.5x channel orders",
+    "realisedEffect": 0.679,
+    "truth": {
+      "id": "syn-30",
+      "kind": "channel_spike",
+      "question": "Why did revenue spike?",
+      "date": "2026-05-21",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "web",
+      "size": "2.5x channel orders",
+      "realisedEffect": 0.679,
+      "trigger": null,
+      "decoy": "notifications",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.12,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Revenue spiked 100.5% on Thursday 2026-05-21, concentrated in channel = web (channel = web explains 88.4% of the $26,341.42 increase).",
+    "confidence": 0.8604,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "CRITICAL"
+    ],
+    "hallucination": {
+      "numbersChecked": 28,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-31",
+    "kind": "channel_spike",
+    "set": "synthetic",
+    "size": "2x channel orders",
+    "realisedEffect": 0.8214,
+    "truth": {
+      "id": "syn-31",
+      "kind": "channel_spike",
+      "question": "Why did revenue spike?",
+      "date": "2026-04-23",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "web",
+      "size": "2x channel orders",
+      "realisedEffect": 0.8214,
+      "trigger": {
+        "service": "web-checkout",
+        "version": "v8.3.9"
+      },
+      "decoy": "recommendations",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 0.736,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Revenue spiked on Thursday 2026-04-23 ($23,298.75 against an expected $14,886.52), concentrated in channel = web (channel = web explains 96.6% of the increase of 95.75 orders), starting shortly after the web-checkout v8.3.9 deploy at 01:20 UTC, shipped by tom.w.",
+    "confidence": 0.9368,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [
+      "web-checkout"
+    ],
+    "blamedDeploy": true,
+    "severities": [
+      "CRITICAL",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 34,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-32",
+    "kind": "channel_spike",
+    "set": "synthetic",
+    "size": "2.5x channel orders",
+    "realisedEffect": 0.5112,
+    "truth": {
+      "id": "syn-32",
+      "kind": "channel_spike",
+      "question": "Why did revenue spike?",
+      "date": "2026-08-26",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "mobile",
+      "size": "2.5x channel orders",
+      "realisedEffect": 0.5112,
+      "trigger": {
+        "service": "mobile-api",
+        "version": "v9.20.6"
+      },
+      "decoy": "catalog",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 0.95,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Revenue spiked on Wednesday 2026-08-26 ($51,991.25 against an expected $30,631.09), concentrated in channel = mobile (channel = mobile explains 84.3% of the increase of 125.50 orders).",
+    "confidence": 0.8513,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": false
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "CRITICAL",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 31,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-33",
+    "kind": "channel_spike",
+    "set": "synthetic",
+    "size": "2.5x channel orders",
+    "realisedEffect": 1.1992,
+    "truth": {
+      "id": "syn-33",
+      "kind": "channel_spike",
+      "question": "Why did revenue spike?",
+      "date": "2026-05-26",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "web",
+      "size": "2.5x channel orders",
+      "realisedEffect": 1.1992,
+      "trigger": null,
+      "decoy": "recommendations",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.237,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Revenue spiked on Tuesday 2026-05-26 ($131,025.94 against an expected $56,498.44), concentrated in channel = web (channel = web alone accounts for more than the full increase of 493.25 orders, while other channel values moved the other way); refunds also spiked on 2026-05-26.",
+    "confidence": 0.9038,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "CRITICAL",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 33,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-34",
+    "kind": "channel_spike",
+    "set": "synthetic",
+    "size": "2.5x channel orders",
+    "realisedEffect": 0.2911,
+    "truth": {
+      "id": "syn-34",
+      "kind": "channel_spike",
+      "question": "Why did revenue spike?",
+      "date": "2026-06-17",
+      "set": "synthetic",
+      "dimension": "channel",
+      "value": "partner",
+      "size": "2.5x channel orders",
+      "realisedEffect": 0.2911,
+      "trigger": {
+        "service": "partner-gateway",
+        "version": "v5.6.1"
+      },
+      "decoy": "search",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 0.957,
+    "wallSeconds": 2.2,
+    "status": "PARTIALLY_COMPLETED",
+    "statement": "Revenue spiked 31.8% on Wednesday 2026-06-17, concentrated in channel = partner (channel = partner explains 93.8% of the $9,521.79 increase), starting shortly after the partner-gateway v5.6.1 deploy at 03:00 UTC, shipped by tom.w.",
+    "confidence": 0.9343,
+    "checks": {
+      "date": true,
+      "dimension": true,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [
+      "partner-gateway"
+    ],
+    "blamedDeploy": true,
+    "severities": [
+      "HIGH"
+    ],
+    "hallucination": {
+      "numbersChecked": 36,
+      "untracedNumbers": 1,
+      "rate": 0.027777777777777776,
+      "issues": [
+        {
+          "id": "summary",
+          "text": "Partially completed: 1 of 3 agent task(s) failed (Finance Agent: Analytics engine rejected POST /segments/compare (HTTP 422): No baseline days before 2026-04-08 inside the data range). Root cause: Revenue spiked 31.8% on Wednesday 2026-06-17, concentrated in channel = partner (channel = partner explains 93.8% of the $9,521.79 increase), starting shortly after the partner-gateway v5.6.1 deploy at 03:00 UTC, shipped by tom.w. Context: Over the 7 days ending 2026-07-05, revenue came to $203,160.08, down 1.3% from $205,758.46 in the previous 7 days (Welch t-test p = 0.907). 10 finding(s) in total; overall confidence 93.4%.",
+          "untraced": [
+            422.0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "syn-35",
+    "kind": "refund_spike",
+    "set": "synthetic",
+    "size": "refund rate 16%",
+    "realisedEffect": 0.1561,
+    "truth": {
+      "id": "syn-35",
+      "kind": "refund_spike",
+      "question": "Why did refunds spike?",
+      "date": "2026-05-22",
+      "set": "synthetic",
+      "dimension": null,
+      "value": null,
+      "size": "refund rate 16%",
+      "dates": [
+        "2026-05-22"
+      ],
+      "realisedEffect": 0.1561,
+      "trigger": {
+        "service": "payments",
+        "version": "v8.7.7"
+      },
+      "decoy": "catalog",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.057,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Refunds spiked on Friday 2026-05-22 (47 against an expected 5), starting shortly after the payments v8.7.7 deploy at 06:20 UTC (later rolled back), shipped by tom.w.",
+    "confidence": 0.8497,
+    "checks": {
+      "date": true,
+      "dimension": null,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [
+      "payments"
+    ],
+    "blamedDeploy": true,
+    "severities": [
+      "CRITICAL"
+    ],
+    "hallucination": {
+      "numbersChecked": 21,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-36",
+    "kind": "refund_spike",
+    "set": "synthetic",
+    "size": "refund rate 18%",
+    "realisedEffect": 0.2222,
+    "truth": {
+      "id": "syn-36",
+      "kind": "refund_spike",
+      "question": "Why did refunds spike?",
+      "date": "2026-04-08",
+      "set": "synthetic",
+      "dimension": null,
+      "value": null,
+      "size": "refund rate 18%",
+      "dates": [
+        "2026-04-08"
+      ],
+      "realisedEffect": 0.2222,
+      "trigger": {
+        "service": "payments",
+        "version": "v5.1.8"
+      },
+      "decoy": "recommendations",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.233,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Refunds spiked on Wednesday 2026-04-08 (74 against an expected 10), starting shortly after the payments v5.1.8 deploy at 04:20 UTC (later rolled back), shipped by lena.b.",
+    "confidence": 0.8497,
+    "checks": {
+      "date": true,
+      "dimension": null,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [
+      "payments"
+    ],
+    "blamedDeploy": true,
+    "severities": [
+      "CRITICAL"
+    ],
+    "hallucination": {
+      "numbersChecked": 22,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-37",
+    "kind": "refund_spike",
+    "set": "synthetic",
+    "size": "refund rate 21%",
+    "realisedEffect": 0.1901,
+    "truth": {
+      "id": "syn-37",
+      "kind": "refund_spike",
+      "question": "Why did refunds spike?",
+      "date": "2026-08-31",
+      "set": "synthetic",
+      "dimension": null,
+      "value": null,
+      "size": "refund rate 21%",
+      "dates": [
+        "2026-08-31"
+      ],
+      "realisedEffect": 0.1901,
+      "trigger": {
+        "service": "payments",
+        "version": "v4.25.4"
+      },
+      "decoy": "recommendations",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.423,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Refunds spiked on Monday 2026-08-31 (69 against an expected 13), starting shortly after the payments v4.25.4 deploy at 01:00 UTC (later rolled back), shipped by tom.w.",
+    "confidence": 0.8497,
+    "checks": {
+      "date": true,
+      "dimension": null,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [
+      "payments"
+    ],
+    "blamedDeploy": true,
+    "severities": [
+      "CRITICAL"
+    ],
+    "hallucination": {
+      "numbersChecked": 29,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-38",
+    "kind": "refund_spike",
+    "set": "synthetic",
+    "size": "refund rate 20%",
+    "realisedEffect": 0.1967,
+    "truth": {
+      "id": "syn-38",
+      "kind": "refund_spike",
+      "question": "Why did refunds spike?",
+      "date": "2026-03-26",
+      "set": "synthetic",
+      "dimension": null,
+      "value": null,
+      "size": "refund rate 20%",
+      "dates": [
+        "2026-03-26"
+      ],
+      "realisedEffect": 0.1967,
+      "trigger": {
+        "service": "payments",
+        "version": "v7.7.8"
+      },
+      "decoy": "search",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.577,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Refunds spiked on Thursday 2026-03-26 (95 against an expected 13), starting shortly after the payments v7.7.8 deploy at 02:20 UTC (later rolled back), shipped by lena.b.",
+    "confidence": 0.8497,
+    "checks": {
+      "date": true,
+      "dimension": null,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [
+      "payments"
+    ],
+    "blamedDeploy": true,
+    "severities": [
+      "CRITICAL",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 32,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-39",
+    "kind": "refund_spike",
+    "set": "synthetic",
+    "size": "refund rate 20%",
+    "realisedEffect": 0.1962,
+    "truth": {
+      "id": "syn-39",
+      "kind": "refund_spike",
+      "question": "Why did refunds spike?",
+      "date": "2026-08-19",
+      "set": "synthetic",
+      "dimension": null,
+      "value": null,
+      "size": "refund rate 20%",
+      "dates": [
+        "2026-08-19",
+        "2026-08-20"
+      ],
+      "realisedEffect": 0.1962,
+      "trigger": null,
+      "decoy": "catalog",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.439,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Refunds spiked on Wednesday 2026-08-19 (79 against an expected 9); refunds also spiked on 2026-08-20.",
+    "confidence": 0.7594,
+    "checks": {
+      "date": true,
+      "dimension": null,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "CRITICAL",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 29,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-40",
+    "kind": "refund_spike",
+    "set": "synthetic",
+    "size": "refund rate 16%",
+    "realisedEffect": 0.1584,
+    "truth": {
+      "id": "syn-40",
+      "kind": "refund_spike",
+      "question": "Why did refunds spike?",
+      "date": "2026-10-26",
+      "set": "synthetic",
+      "dimension": null,
+      "value": null,
+      "size": "refund rate 16%",
+      "dates": [
+        "2026-10-26",
+        "2026-10-27"
+      ],
+      "realisedEffect": 0.1584,
+      "trigger": {
+        "service": "payments",
+        "version": "v7.24.3"
+      },
+      "decoy": "recommendations",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.349,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "Refunds spiked on Monday 2026-10-26 (52 against an expected 10), starting shortly after the payments v7.24.3 deploy at 08:00 UTC (later rolled back), shipped by priya.n; refunds also spiked on 2026-10-27.",
+    "confidence": 0.8797,
+    "checks": {
+      "date": true,
+      "dimension": null,
+      "deploy": true
+    },
+    "correct": true,
+    "servicesNamed": [
+      "payments"
+    ],
+    "blamedDeploy": true,
+    "severities": [
+      "CRITICAL"
+    ],
+    "hallucination": {
+      "numbersChecked": 26,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-41",
+    "kind": "control",
+    "set": "synthetic",
+    "size": "none",
+    "realisedEffect": null,
+    "truth": {
+      "id": "syn-41",
+      "kind": "control",
+      "question": "Why did revenue drop?",
+      "date": null,
+      "set": "synthetic",
+      "dimension": null,
+      "value": null,
+      "size": "none",
+      "trigger": null,
+      "decoy": "notifications",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.254,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": null,
+      "dimension": null,
+      "deploy": null
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 21,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-42",
+    "kind": "control",
+    "set": "synthetic",
+    "size": "none",
+    "realisedEffect": null,
+    "truth": {
+      "id": "syn-42",
+      "kind": "control",
+      "question": "Why did revenue drop?",
+      "date": null,
+      "set": "synthetic",
+      "dimension": null,
+      "value": null,
+      "size": "none",
+      "trigger": null,
+      "decoy": "catalog",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 0.954,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": null,
+      "dimension": null,
+      "deploy": null
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 36,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-43",
+    "kind": "control",
+    "set": "synthetic",
+    "size": "none",
+    "realisedEffect": null,
+    "truth": {
+      "id": "syn-43",
+      "kind": "control",
+      "question": "Why did revenue drop?",
+      "date": null,
+      "set": "synthetic",
+      "dimension": null,
+      "value": null,
+      "size": "none",
+      "trigger": null,
+      "decoy": "catalog",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.153,
+    "wallSeconds": 2.2,
+    "status": "PARTIALLY_COMPLETED",
+    "statement": "Revenue dropped on Tuesday 2026-05-26 ($18,397.02 against an expected $23,627.11), starting shortly after the payments v2.9.4 deploy at 08:30 UTC, shipped by lena.b.",
+    "confidence": 0.8497,
+    "checks": {
+      "date": null,
+      "dimension": null,
+      "deploy": null
+    },
+    "correct": false,
+    "servicesNamed": [
+      "payments"
+    ],
+    "blamedDeploy": true,
+    "severities": [
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 31,
+      "untracedNumbers": 2,
+      "rate": 0.06451612903225806,
+      "issues": [
+        {
+          "id": "summary",
+          "text": "Partially completed: 2 of 4 agent task(s) failed (Finance Agent: Analytics engine rejected POST /segments/compare (HTTP 422): No baseline days before 2026-05-26 inside the data range; Customer Agent: Analytics engine rejected POST /segments/compare (HTTP 422): No baseline days before 2026-05-26 inside the data range). Root cause: Revenue dropped on Tuesday 2026-05-26 ($18,397.02 against an expected $23,627.11), starting shortly after the payments v2.9.4 deploy at 08:30 UTC, shipped by lena.b. Context: Over the 7 days ending 2026-08-22, revenue came to $149,636.97, up 2.7% from $145,640.19 in the previous 7 days (Welch t-test p = 0.781). 7 finding(s) in total; overall confidence 85.0%.",
+          "untraced": [
+            422.0,
+            422.0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "syn-44",
+    "kind": "control",
+    "set": "synthetic",
+    "size": "none",
+    "realisedEffect": null,
+    "truth": {
+      "id": "syn-44",
+      "kind": "control",
+      "question": "Why did revenue drop?",
+      "date": null,
+      "set": "synthetic",
+      "dimension": null,
+      "value": null,
+      "size": "none",
+      "trigger": null,
+      "decoy": "email-campaigns",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.168,
+    "wallSeconds": 2.2,
+    "status": "PARTIALLY_COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": null,
+      "dimension": null,
+      "deploy": null
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 19,
+      "untracedNumbers": 2,
+      "rate": 0.10526315789473684,
+      "issues": [
+        {
+          "id": "summary",
+          "text": "Partially completed: 2 of 4 agent task(s) failed (Finance Agent: Analytics engine rejected POST /segments/compare (HTTP 422): No baseline days before 2026-06-19 inside the data range; Customer Agent: Analytics engine rejected POST /segments/compare (HTTP 422): No baseline days before 2026-06-19 inside the data range). No significant revenue drop (HIGH or CRITICAL severity) was found in the data, so no root cause is named. Context: Over the 7 days ending 2026-09-14, revenue came to $178,546.27, down 5.3% from $188,634.00 in the previous 7 days (Welch t-test p = 0.435). 3 finding(s) in total.",
+          "untraced": [
+            422.0,
+            422.0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "syn-45",
+    "kind": "control",
+    "set": "synthetic",
+    "size": "none",
+    "realisedEffect": null,
+    "truth": {
+      "id": "syn-45",
+      "kind": "control",
+      "question": "Why did revenue drop?",
+      "date": null,
+      "set": "synthetic",
+      "dimension": null,
+      "value": null,
+      "size": "none",
+      "trigger": null,
+      "decoy": "catalog",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.347,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": null,
+      "dimension": null,
+      "deploy": null
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 27,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-46",
+    "kind": "control",
+    "set": "synthetic",
+    "size": "none",
+    "realisedEffect": null,
+    "truth": {
+      "id": "syn-46",
+      "kind": "control",
+      "question": "Why did revenue drop?",
+      "date": null,
+      "set": "synthetic",
+      "dimension": null,
+      "value": null,
+      "size": "none",
+      "trigger": null,
+      "decoy": "search",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 0.848,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": null,
+      "dimension": null,
+      "deploy": null
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 32,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-47",
+    "kind": "control",
+    "set": "synthetic",
+    "size": "none",
+    "realisedEffect": null,
+    "truth": {
+      "id": "syn-47",
+      "kind": "control",
+      "question": "Why did revenue drop?",
+      "date": null,
+      "set": "synthetic",
+      "dimension": null,
+      "value": null,
+      "size": "none",
+      "trigger": null,
+      "decoy": "search",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.161,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": null,
+      "dimension": null,
+      "deploy": null
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 23,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-48",
+    "kind": "control",
+    "set": "synthetic",
+    "size": "none",
+    "realisedEffect": null,
+    "truth": {
+      "id": "syn-48",
+      "kind": "control",
+      "question": "Why did revenue drop?",
+      "date": null,
+      "set": "synthetic",
+      "dimension": null,
+      "value": null,
+      "size": "none",
+      "trigger": null,
+      "decoy": "search",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.274,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": null,
+      "dimension": null,
+      "deploy": null
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 32,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-49",
+    "kind": "control",
+    "set": "synthetic",
+    "size": "none",
+    "realisedEffect": null,
+    "truth": {
+      "id": "syn-49",
+      "kind": "control",
+      "question": "Why did revenue drop?",
+      "date": null,
+      "set": "synthetic",
+      "dimension": null,
+      "value": null,
+      "size": "none",
+      "trigger": null,
+      "decoy": "search",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.295,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": null,
+      "dimension": null,
+      "deploy": null
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 37,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "syn-50",
+    "kind": "control",
+    "set": "synthetic",
+    "size": "none",
+    "realisedEffect": null,
+    "truth": {
+      "id": "syn-50",
+      "kind": "control",
+      "question": "Why did revenue drop?",
+      "date": null,
+      "set": "synthetic",
+      "dimension": null,
+      "value": null,
+      "size": "none",
+      "trigger": null,
+      "decoy": "notifications",
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 1.354,
+    "wallSeconds": 2.2,
+    "status": "COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": null,
+      "dimension": null,
+      "deploy": null
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 25,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "uci-01",
+    "kind": "country_drop",
+    "set": "real",
+    "size": "75% of UK orders removed",
+    "realisedEffect": -0.3867,
+    "truth": {
+      "id": "uci-01",
+      "kind": "country_drop",
+      "set": "real",
+      "question": "Why did revenue drop?",
+      "date": "2010-08-09",
+      "dimension": "country",
+      "value": "United Kingdom",
+      "size": "75% of UK orders removed",
+      "realisedEffect": -0.3867,
+      "trigger": null,
+      "decoy": null,
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 0.443,
+    "wallSeconds": 2.1,
+    "status": "PARTIALLY_COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": false,
+      "dimension": false,
+      "deploy": null
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "CRITICAL",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 25,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "uci-02",
+    "kind": "country_drop",
+    "set": "real",
+    "size": "40% of UK orders removed",
+    "realisedEffect": -0.3834,
+    "truth": {
+      "id": "uci-02",
+      "kind": "country_drop",
+      "set": "real",
+      "question": "Why did revenue drop?",
+      "date": "2010-11-11",
+      "dimension": "country",
+      "value": "United Kingdom",
+      "size": "40% of UK orders removed",
+      "realisedEffect": -0.3834,
+      "trigger": null,
+      "decoy": null,
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 0.719,
+    "wallSeconds": 2.1,
+    "status": "COMPLETED",
+    "statement": "",
+    "confidence": null,
+    "checks": {
+      "date": false,
+      "dimension": false,
+      "deploy": null
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "CRITICAL",
+      "HIGH"
+    ],
+    "hallucination": {
+      "numbersChecked": 37,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "uci-03",
+    "kind": "country_drop",
+    "set": "real",
+    "size": "40% of UK orders removed",
+    "realisedEffect": -0.2507,
+    "truth": {
+      "id": "uci-03",
+      "kind": "country_drop",
+      "set": "real",
+      "question": "Why did revenue drop?",
+      "date": "2010-11-30",
+      "dimension": "country",
+      "value": "United Kingdom",
+      "size": "40% of UK orders removed",
+      "realisedEffect": -0.2507,
+      "trigger": null,
+      "decoy": null,
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 0.674,
+    "wallSeconds": 2.1,
+    "status": "COMPLETED",
+    "statement": "Revenue dropped on Wednesday 2010-12-15 ($31,445.55 against an expected $83,756.16), concentrated in country = United Kingdom (country = United Kingdom explains 92.8% of the shortfall of 55.25 orders); refunds also spiked on 2010-12-14.",
+    "confidence": 0.8933,
+    "checks": {
+      "date": false,
+      "dimension": true,
+      "deploy": null
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "CRITICAL",
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 43,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "uci-04",
+    "kind": "country_drop",
+    "set": "real",
+    "size": "75% of UK orders removed",
+    "realisedEffect": -0.4918,
+    "truth": {
+      "id": "uci-04",
+      "kind": "country_drop",
+      "set": "real",
+      "question": "Why did revenue drop?",
+      "date": "2011-03-15",
+      "dimension": "country",
+      "value": "United Kingdom",
+      "size": "75% of UK orders removed",
+      "realisedEffect": -0.4918,
+      "trigger": null,
+      "decoy": null,
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 0.533,
+    "wallSeconds": 2.1,
+    "status": "COMPLETED",
+    "statement": "Revenue dropped on Tuesday 2011-02-08 ($21,171.70 against an expected $45,476.01), concentrated in country = United Kingdom (country = United Kingdom alone accounts for more than the full shortfall of 18.75 orders, while other country values moved the other way); active customers also dropped on 2011-02-09.",
+    "confidence": 0.9038,
+    "checks": {
+      "date": false,
+      "dimension": true,
+      "deploy": null
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "HIGH"
+    ],
+    "hallucination": {
+      "numbersChecked": 41,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "uci-05",
+    "kind": "country_drop",
+    "set": "real",
+    "size": "75% of UK orders removed",
+    "realisedEffect": -0.8058,
+    "truth": {
+      "id": "uci-05",
+      "kind": "country_drop",
+      "set": "real",
+      "question": "Why did revenue drop?",
+      "date": "2011-04-06",
+      "dimension": "country",
+      "value": "United Kingdom",
+      "size": "75% of UK orders removed",
+      "realisedEffect": -0.8058,
+      "trigger": null,
+      "decoy": null,
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 0.58,
+    "wallSeconds": 2.1,
+    "status": "COMPLETED",
+    "statement": "Revenue dropped on Thursday 2011-04-07 ($18,796.78 against an expected $36,185.98), concentrated in country = United Kingdom (country = United Kingdom alone accounts for more than the full shortfall of 10.75 orders, while other country values moved the other way); active customers also dropped on 2011-04-06 and 2011-04-07.",
+    "confidence": 0.9038,
+    "checks": {
+      "date": false,
+      "dimension": true,
+      "deploy": null
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "CRITICAL",
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 48,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "uci-06",
+    "kind": "country_drop",
+    "set": "real",
+    "size": "40% of UK orders removed",
+    "realisedEffect": -0.3165,
+    "truth": {
+      "id": "uci-06",
+      "kind": "country_drop",
+      "set": "real",
+      "question": "Why did revenue drop?",
+      "date": "2011-07-27",
+      "dimension": "country",
+      "value": "United Kingdom",
+      "size": "40% of UK orders removed",
+      "realisedEffect": -0.3165,
+      "trigger": null,
+      "decoy": null,
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 0.575,
+    "wallSeconds": 2.1,
+    "status": "COMPLETED",
+    "statement": "Revenue dropped on Thursday 2011-08-25 ($25,196.04 against an expected $65,530.85), concentrated in country = United Kingdom (country = United Kingdom alone accounts for more than the full shortfall of 9.25 orders, while other country values moved the other way); refunds also spiked on 2011-08-24.",
+    "confidence": 0.9038,
+    "checks": {
+      "date": false,
+      "dimension": true,
+      "deploy": null
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "CRITICAL",
+      "HIGH",
+      "MEDIUM"
+    ],
+    "hallucination": {
+      "numbersChecked": 41,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  },
+  {
+    "id": "uci-07",
+    "kind": "country_drop",
+    "set": "real",
+    "size": "75% of UK orders removed",
+    "realisedEffect": -0.6112,
+    "truth": {
+      "id": "uci-07",
+      "kind": "country_drop",
+      "set": "real",
+      "question": "Why did revenue drop?",
+      "date": "2011-11-10",
+      "dimension": "country",
+      "value": "United Kingdom",
+      "size": "75% of UK orders removed",
+      "realisedEffect": -0.6112,
+      "trigger": null,
+      "decoy": null,
+      "benchmarkSet": "holdout"
+    },
+    "latencySeconds": 0.586,
+    "wallSeconds": 2.1,
+    "status": "COMPLETED",
+    "statement": "Revenue dropped on Monday 2011-11-21 ($51,308.94 against an expected $104,598.69), concentrated in country = United Kingdom (country = United Kingdom explains 75.9% of the shortfall of 7.25 orders).",
+    "confidence": 0.8362,
+    "checks": {
+      "date": false,
+      "dimension": true,
+      "deploy": null
+    },
+    "correct": false,
+    "servicesNamed": [],
+    "blamedDeploy": false,
+    "severities": [
+      "HIGH"
+    ],
+    "hallucination": {
+      "numbersChecked": 40,
+      "untracedNumbers": 0,
+      "rate": 0.0,
+      "issues": []
+    }
+  }
+]

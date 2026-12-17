@@ -1,0 +1,2688 @@
+{
+  "nab": {
+    "series": 58,
+    "windows": 116,
+    "hourlyPoints": 54827,
+    "methods": {
+      "helix": {
+        "3": {
+          "overall": {
+            "windowRecall": 0.896551724137931,
+            "eventPrecision": 0.15780141843971632,
+            "f1": 0.2683676427950131,
+            "windowsHit": 104.0,
+            "windows": 116,
+            "alertEvents": 1692,
+            "alertEventsInWindows": 267
+          },
+          "byCategory": {
+            "artificialNoAnomaly": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0,
+              "windows": 0,
+              "alertEvents": 48,
+              "alertEventsInWindows": 0
+            },
+            "artificialWithAnomaly": {
+              "windowRecall": 1.0,
+              "eventPrecision": 0.11173184357541899,
+              "f1": 0.20100502512562812,
+              "windowsHit": 6.0,
+              "windows": 6,
+              "alertEvents": 179,
+              "alertEventsInWindows": 20
+            },
+            "realAWSCloudwatch": {
+              "windowRecall": 0.7666666666666667,
+              "eventPrecision": 0.15021459227467812,
+              "f1": 0.25120923701045406,
+              "windowsHit": 23.0,
+              "windows": 30,
+              "alertEvents": 233,
+              "alertEventsInWindows": 35
+            },
+            "realAdExchange": {
+              "windowRecall": 0.9285714285714286,
+              "eventPrecision": 0.14184397163120568,
+              "f1": 0.2460955986748699,
+              "windowsHit": 13.0,
+              "windows": 14,
+              "alertEvents": 282,
+              "alertEventsInWindows": 40
+            },
+            "realKnownCause": {
+              "windowRecall": 0.8947368421052632,
+              "eventPrecision": 0.19047619047619047,
+              "f1": 0.3140877598152425,
+              "windowsHit": 17.0,
+              "windows": 19,
+              "alertEvents": 315,
+              "alertEventsInWindows": 60
+            },
+            "realTraffic": {
+              "windowRecall": 0.9285714285714286,
+              "eventPrecision": 0.1590909090909091,
+              "f1": 0.2716417910447761,
+              "windowsHit": 13.0,
+              "windows": 14,
+              "alertEvents": 176,
+              "alertEventsInWindows": 28
+            },
+            "realTweets": {
+              "windowRecall": 0.9696969696969697,
+              "eventPrecision": 0.1830065359477124,
+              "f1": 0.30790378006872854,
+              "windowsHit": 32.0,
+              "windows": 33,
+              "alertEvents": 459,
+              "alertEventsInWindows": 84
+            }
+          }
+        },
+        "4": {
+          "overall": {
+            "windowRecall": 0.8706896551724138,
+            "eventPrecision": 0.17548076923076922,
+            "f1": 0.29209254417241104,
+            "windowsHit": 101.0,
+            "windows": 116,
+            "alertEvents": 1248,
+            "alertEventsInWindows": 219
+          },
+          "byCategory": {
+            "artificialNoAnomaly": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0,
+              "windows": 0,
+              "alertEvents": 39,
+              "alertEventsInWindows": 0
+            },
+            "artificialWithAnomaly": {
+              "windowRecall": 1.0,
+              "eventPrecision": 0.1357142857142857,
+              "f1": 0.2389937106918239,
+              "windowsHit": 6.0,
+              "windows": 6,
+              "alertEvents": 140,
+              "alertEventsInWindows": 19
+            },
+            "realAWSCloudwatch": {
+              "windowRecall": 0.7666666666666667,
+              "eventPrecision": 0.16216216216216217,
+              "f1": 0.2677012609117362,
+              "windowsHit": 23.0,
+              "windows": 30,
+              "alertEvents": 222,
+              "alertEventsInWindows": 36
+            },
+            "realAdExchange": {
+              "windowRecall": 0.9285714285714286,
+              "eventPrecision": 0.14673913043478262,
+              "f1": 0.25342960288808664,
+              "windowsHit": 13.0,
+              "windows": 14,
+              "alertEvents": 184,
+              "alertEventsInWindows": 27
+            },
+            "realKnownCause": {
+              "windowRecall": 0.7894736842105263,
+              "eventPrecision": 0.19574468085106383,
+              "f1": 0.3137076608320073,
+              "windowsHit": 15.0,
+              "windows": 19,
+              "alertEvents": 235,
+              "alertEventsInWindows": 46
+            },
+            "realTraffic": {
+              "windowRecall": 0.9285714285714286,
+              "eventPrecision": 0.1984126984126984,
+              "f1": 0.32696177062374243,
+              "windowsHit": 13.0,
+              "windows": 14,
+              "alertEvents": 126,
+              "alertEventsInWindows": 25
+            },
+            "realTweets": {
+              "windowRecall": 0.9393939393939394,
+              "eventPrecision": 0.2185430463576159,
+              "f1": 0.3545927209705373,
+              "windowsHit": 31.0,
+              "windows": 33,
+              "alertEvents": 302,
+              "alertEventsInWindows": 66
+            }
+          }
+        },
+        "5": {
+          "overall": {
+            "windowRecall": 0.8103448275862069,
+            "eventPrecision": 0.20431211498973306,
+            "f1": 0.32634333565945567,
+            "windowsHit": 94.0,
+            "windows": 116,
+            "alertEvents": 974,
+            "alertEventsInWindows": 199
+          },
+          "byCategory": {
+            "artificialNoAnomaly": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0,
+              "windows": 0,
+              "alertEvents": 24,
+              "alertEventsInWindows": 0
+            },
+            "artificialWithAnomaly": {
+              "windowRecall": 1.0,
+              "eventPrecision": 0.1574074074074074,
+              "f1": 0.272,
+              "windowsHit": 6.0,
+              "windows": 6,
+              "alertEvents": 108,
+              "alertEventsInWindows": 17
+            },
+            "realAWSCloudwatch": {
+              "windowRecall": 0.7666666666666667,
+              "eventPrecision": 0.17307692307692307,
+              "f1": 0.28240109140518416,
+              "windowsHit": 23.0,
+              "windows": 30,
+              "alertEvents": 208,
+              "alertEventsInWindows": 36
+            },
+            "realAdExchange": {
+              "windowRecall": 0.8571428571428571,
+              "eventPrecision": 0.19008264462809918,
+              "f1": 0.3111612175873732,
+              "windowsHit": 12.0,
+              "windows": 14,
+              "alertEvents": 121,
+              "alertEventsInWindows": 23
+            },
+            "realKnownCause": {
+              "windowRecall": 0.6842105263157895,
+              "eventPrecision": 0.2182741116751269,
+              "f1": 0.33096506808762577,
+              "windowsHit": 13.0,
+              "windows": 19,
+              "alertEvents": 197,
+              "alertEventsInWindows": 43
+            },
+            "realTraffic": {
+              "windowRecall": 0.7142857142857143,
+              "eventPrecision": 0.2111111111111111,
+              "f1": 0.3259005145797598,
+              "windowsHit": 10.0,
+              "windows": 14,
+              "alertEvents": 90,
+              "alertEventsInWindows": 19
+            },
+            "realTweets": {
+              "windowRecall": 0.9090909090909091,
+              "eventPrecision": 0.26991150442477874,
+              "f1": 0.41624019106107124,
+              "windowsHit": 30.0,
+              "windows": 33,
+              "alertEvents": 226,
+              "alertEventsInWindows": 61
+            }
+          }
+        },
+        "6": {
+          "overall": {
+            "windowRecall": 0.7844827586206896,
+            "eventPrecision": 0.23106060606060605,
+            "f1": 0.35697749196141476,
+            "windowsHit": 91.0,
+            "windows": 116,
+            "alertEvents": 792,
+            "alertEventsInWindows": 183
+          },
+          "byCategory": {
+            "artificialNoAnomaly": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0,
+              "windows": 0,
+              "alertEvents": 10,
+              "alertEventsInWindows": 0
+            },
+            "artificialWithAnomaly": {
+              "windowRecall": 1.0,
+              "eventPrecision": 0.2222222222222222,
+              "f1": 0.3636363636363636,
+              "windowsHit": 6.0,
+              "windows": 6,
+              "alertEvents": 81,
+              "alertEventsInWindows": 18
+            },
+            "realAWSCloudwatch": {
+              "windowRecall": 0.7333333333333333,
+              "eventPrecision": 0.17894736842105263,
+              "f1": 0.2876923076923077,
+              "windowsHit": 22.0,
+              "windows": 30,
+              "alertEvents": 190,
+              "alertEventsInWindows": 34
+            },
+            "realAdExchange": {
+              "windowRecall": 0.8571428571428571,
+              "eventPrecision": 0.23076923076923078,
+              "f1": 0.36363636363636365,
+              "windowsHit": 12.0,
+              "windows": 14,
+              "alertEvents": 91,
+              "alertEventsInWindows": 21
+            },
+            "realKnownCause": {
+              "windowRecall": 0.631578947368421,
+              "eventPrecision": 0.23668639053254437,
+              "f1": 0.3443328550932568,
+              "windowsHit": 12.0,
+              "windows": 19,
+              "alertEvents": 169,
+              "alertEventsInWindows": 40
+            },
+            "realTraffic": {
+              "windowRecall": 0.7142857142857143,
+              "eventPrecision": 0.23684210526315788,
+              "f1": 0.3557312252964427,
+              "windowsHit": 10.0,
+              "windows": 14,
+              "alertEvents": 76,
+              "alertEventsInWindows": 18
+            },
+            "realTweets": {
+              "windowRecall": 0.8787878787878788,
+              "eventPrecision": 0.29714285714285715,
+              "f1": 0.4441172139596525,
+              "windowsHit": 29.0,
+              "windows": 33,
+              "alertEvents": 175,
+              "alertEventsInWindows": 52
+            }
+          }
+        },
+        "8": {
+          "overall": {
+            "windowRecall": 0.7068965517241379,
+            "eventPrecision": 0.2735191637630662,
+            "f1": 0.3944240196078431,
+            "windowsHit": 82.0,
+            "windows": 116,
+            "alertEvents": 574,
+            "alertEventsInWindows": 157
+          },
+          "byCategory": {
+            "artificialNoAnomaly": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0,
+              "windows": 0,
+              "alertEvents": 2,
+              "alertEventsInWindows": 0
+            },
+            "artificialWithAnomaly": {
+              "windowRecall": 1.0,
+              "eventPrecision": 0.39285714285714285,
+              "f1": 0.5641025641025641,
+              "windowsHit": 6.0,
+              "windows": 6,
+              "alertEvents": 28,
+              "alertEventsInWindows": 11
+            },
+            "realAWSCloudwatch": {
+              "windowRecall": 0.6666666666666666,
+              "eventPrecision": 0.165,
+              "f1": 0.26452905811623245,
+              "windowsHit": 20.0,
+              "windows": 30,
+              "alertEvents": 200,
+              "alertEventsInWindows": 33
+            },
+            "realAdExchange": {
+              "windowRecall": 0.7857142857142857,
+              "eventPrecision": 0.3050847457627119,
+              "f1": 0.43951165371809103,
+              "windowsHit": 11.0,
+              "windows": 14,
+              "alertEvents": 59,
+              "alertEventsInWindows": 18
+            },
+            "realKnownCause": {
+              "windowRecall": 0.5263157894736842,
+              "eventPrecision": 0.32926829268292684,
+              "f1": 0.4051012753188297,
+              "windowsHit": 10.0,
+              "windows": 19,
+              "alertEvents": 82,
+              "alertEventsInWindows": 27
+            },
+            "realTraffic": {
+              "windowRecall": 0.6428571428571429,
+              "eventPrecision": 0.265625,
+              "f1": 0.3759213759213759,
+              "windowsHit": 9.0,
+              "windows": 14,
+              "alertEvents": 64,
+              "alertEventsInWindows": 17
+            },
+            "realTweets": {
+              "windowRecall": 0.7878787878787878,
+              "eventPrecision": 0.3669064748201439,
+              "f1": 0.5006607513686993,
+              "windowsHit": 26.0,
+              "windows": 33,
+              "alertEvents": 139,
+              "alertEventsInWindows": 51
+            }
+          }
+        }
+      },
+      "zscore": {
+        "3": {
+          "overall": {
+            "windowRecall": 0.8448275862068966,
+            "eventPrecision": 0.16796267496111975,
+            "f1": 0.2802149797463662,
+            "windowsHit": 98.0,
+            "windows": 116,
+            "alertEvents": 1286,
+            "alertEventsInWindows": 216
+          },
+          "byCategory": {
+            "artificialNoAnomaly": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0,
+              "windows": 0,
+              "alertEvents": 28,
+              "alertEventsInWindows": 0
+            },
+            "artificialWithAnomaly": {
+              "windowRecall": 1.0,
+              "eventPrecision": 0.17117117117117117,
+              "f1": 0.2923076923076923,
+              "windowsHit": 6.0,
+              "windows": 6,
+              "alertEvents": 111,
+              "alertEventsInWindows": 19
+            },
+            "realAWSCloudwatch": {
+              "windowRecall": 0.7666666666666667,
+              "eventPrecision": 0.11009174311926606,
+              "f1": 0.1925357516567841,
+              "windowsHit": 23.0,
+              "windows": 30,
+              "alertEvents": 327,
+              "alertEventsInWindows": 36
+            },
+            "realAdExchange": {
+              "windowRecall": 0.7857142857142857,
+              "eventPrecision": 0.16352201257861634,
+              "f1": 0.2707051585423568,
+              "windowsHit": 11.0,
+              "windows": 14,
+              "alertEvents": 159,
+              "alertEventsInWindows": 26
+            },
+            "realKnownCause": {
+              "windowRecall": 0.6842105263157895,
+              "eventPrecision": 0.3132530120481928,
+              "f1": 0.4297520661157025,
+              "windowsHit": 13.0,
+              "windows": 19,
+              "alertEvents": 83,
+              "alertEventsInWindows": 26
+            },
+            "realTraffic": {
+              "windowRecall": 0.9285714285714286,
+              "eventPrecision": 0.1958041958041958,
+              "f1": 0.32341181697023547,
+              "windowsHit": 13.0,
+              "windows": 14,
+              "alertEvents": 143,
+              "alertEventsInWindows": 28
+            },
+            "realTweets": {
+              "windowRecall": 0.9696969696969697,
+              "eventPrecision": 0.18620689655172415,
+              "f1": 0.31242090037967823,
+              "windowsHit": 32.0,
+              "windows": 33,
+              "alertEvents": 435,
+              "alertEventsInWindows": 81
+            }
+          }
+        },
+        "4": {
+          "overall": {
+            "windowRecall": 0.7931034482758621,
+            "eventPrecision": 0.1826625386996904,
+            "f1": 0.29693654266958425,
+            "windowsHit": 92.0,
+            "windows": 116,
+            "alertEvents": 969,
+            "alertEventsInWindows": 177
+          },
+          "byCategory": {
+            "artificialNoAnomaly": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0,
+              "windows": 0,
+              "alertEvents": 28,
+              "alertEventsInWindows": 0
+            },
+            "artificialWithAnomaly": {
+              "windowRecall": 1.0,
+              "eventPrecision": 0.20212765957446807,
+              "f1": 0.33628318584070793,
+              "windowsHit": 6.0,
+              "windows": 6,
+              "alertEvents": 94,
+              "alertEventsInWindows": 19
+            },
+            "realAWSCloudwatch": {
+              "windowRecall": 0.7666666666666667,
+              "eventPrecision": 0.11455108359133127,
+              "f1": 0.19932076355545145,
+              "windowsHit": 23.0,
+              "windows": 30,
+              "alertEvents": 323,
+              "alertEventsInWindows": 37
+            },
+            "realAdExchange": {
+              "windowRecall": 0.7857142857142857,
+              "eventPrecision": 0.20618556701030927,
+              "f1": 0.32665181885671857,
+              "windowsHit": 11.0,
+              "windows": 14,
+              "alertEvents": 97,
+              "alertEventsInWindows": 20
+            },
+            "realKnownCause": {
+              "windowRecall": 0.5263157894736842,
+              "eventPrecision": 0.3181818181818182,
+              "f1": 0.3966005665722379,
+              "windowsHit": 10.0,
+              "windows": 19,
+              "alertEvents": 44,
+              "alertEventsInWindows": 14
+            },
+            "realTraffic": {
+              "windowRecall": 0.8571428571428571,
+              "eventPrecision": 0.23076923076923078,
+              "f1": 0.36363636363636365,
+              "windowsHit": 12.0,
+              "windows": 14,
+              "alertEvents": 104,
+              "alertEventsInWindows": 24
+            },
+            "realTweets": {
+              "windowRecall": 0.9090909090909091,
+              "eventPrecision": 0.22580645161290322,
+              "f1": 0.36175710594315247,
+              "windowsHit": 30.0,
+              "windows": 33,
+              "alertEvents": 279,
+              "alertEventsInWindows": 63
+            }
+          }
+        },
+        "5": {
+          "overall": {
+            "windowRecall": 0.7586206896551724,
+            "eventPrecision": 0.20094562647754138,
+            "f1": 0.3177300144422734,
+            "windowsHit": 88.0,
+            "windows": 116,
+            "alertEvents": 846,
+            "alertEventsInWindows": 170
+          },
+          "byCategory": {
+            "artificialNoAnomaly": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0,
+              "windows": 0,
+              "alertEvents": 28,
+              "alertEventsInWindows": 0
+            },
+            "artificialWithAnomaly": {
+              "windowRecall": 1.0,
+              "eventPrecision": 0.20652173913043478,
+              "f1": 0.34234234234234234,
+              "windowsHit": 6.0,
+              "windows": 6,
+              "alertEvents": 92,
+              "alertEventsInWindows": 19
+            },
+            "realAWSCloudwatch": {
+              "windowRecall": 0.7666666666666667,
+              "eventPrecision": 0.11635220125786164,
+              "f1": 0.20204178537511872,
+              "windowsHit": 23.0,
+              "windows": 30,
+              "alertEvents": 318,
+              "alertEventsInWindows": 37
+            },
+            "realAdExchange": {
+              "windowRecall": 0.7142857142857143,
+              "eventPrecision": 0.23376623376623376,
+              "f1": 0.3522504892367906,
+              "windowsHit": 10.0,
+              "windows": 14,
+              "alertEvents": 77,
+              "alertEventsInWindows": 18
+            },
+            "realKnownCause": {
+              "windowRecall": 0.42105263157894735,
+              "eventPrecision": 0.475,
+              "f1": 0.4464023494860499,
+              "windowsHit": 8.0,
+              "windows": 19,
+              "alertEvents": 40,
+              "alertEventsInWindows": 19
+            },
+            "realTraffic": {
+              "windowRecall": 0.8571428571428571,
+              "eventPrecision": 0.25609756097560976,
+              "f1": 0.3943661971830986,
+              "windowsHit": 12.0,
+              "windows": 14,
+              "alertEvents": 82,
+              "alertEventsInWindows": 21
+            },
+            "realTweets": {
+              "windowRecall": 0.8787878787878788,
+              "eventPrecision": 0.2679425837320574,
+              "f1": 0.4106713870274371,
+              "windowsHit": 29.0,
+              "windows": 33,
+              "alertEvents": 209,
+              "alertEventsInWindows": 56
+            }
+          }
+        },
+        "6": {
+          "overall": {
+            "windowRecall": 0.6896551724137931,
+            "eventPrecision": 0.2110215053763441,
+            "f1": 0.3231616322749961,
+            "windowsHit": 80.0,
+            "windows": 116,
+            "alertEvents": 744,
+            "alertEventsInWindows": 157
+          },
+          "byCategory": {
+            "artificialNoAnomaly": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0,
+              "windows": 0,
+              "alertEvents": 28,
+              "alertEventsInWindows": 0
+            },
+            "artificialWithAnomaly": {
+              "windowRecall": 1.0,
+              "eventPrecision": 0.21505376344086022,
+              "f1": 0.35398230088495575,
+              "windowsHit": 6.0,
+              "windows": 6,
+              "alertEvents": 93,
+              "alertEventsInWindows": 20
+            },
+            "realAWSCloudwatch": {
+              "windowRecall": 0.7,
+              "eventPrecision": 0.11295681063122924,
+              "f1": 0.1945239068246833,
+              "windowsHit": 21.0,
+              "windows": 30,
+              "alertEvents": 301,
+              "alertEventsInWindows": 34
+            },
+            "realAdExchange": {
+              "windowRecall": 0.7142857142857143,
+              "eventPrecision": 0.29310344827586204,
+              "f1": 0.4156479217603912,
+              "windowsHit": 10.0,
+              "windows": 14,
+              "alertEvents": 58,
+              "alertEventsInWindows": 17
+            },
+            "realKnownCause": {
+              "windowRecall": 0.3684210526315789,
+              "eventPrecision": 0.5882352941176471,
+              "f1": 0.453074433656958,
+              "windowsHit": 7.0,
+              "windows": 19,
+              "alertEvents": 34,
+              "alertEventsInWindows": 20
+            },
+            "realTraffic": {
+              "windowRecall": 0.6428571428571429,
+              "eventPrecision": 0.2537313432835821,
+              "f1": 0.36385255648038056,
+              "windowsHit": 9.0,
+              "windows": 14,
+              "alertEvents": 67,
+              "alertEventsInWindows": 17
+            },
+            "realTweets": {
+              "windowRecall": 0.8181818181818182,
+              "eventPrecision": 0.3006134969325153,
+              "f1": 0.43968095712861416,
+              "windowsHit": 27.0,
+              "windows": 33,
+              "alertEvents": 163,
+              "alertEventsInWindows": 49
+            }
+          }
+        },
+        "8": {
+          "overall": {
+            "windowRecall": 0.603448275862069,
+            "eventPrecision": 0.25,
+            "f1": 0.35353535353535354,
+            "windowsHit": 70.0,
+            "windows": 116,
+            "alertEvents": 568,
+            "alertEventsInWindows": 142
+          },
+          "byCategory": {
+            "artificialNoAnomaly": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0,
+              "windows": 0,
+              "alertEvents": 28,
+              "alertEventsInWindows": 0
+            },
+            "artificialWithAnomaly": {
+              "windowRecall": 1.0,
+              "eventPrecision": 0.22580645161290322,
+              "f1": 0.3684210526315789,
+              "windowsHit": 6.0,
+              "windows": 6,
+              "alertEvents": 62,
+              "alertEventsInWindows": 14
+            },
+            "realAWSCloudwatch": {
+              "windowRecall": 0.6,
+              "eventPrecision": 0.14096916299559473,
+              "f1": 0.2282996432818074,
+              "windowsHit": 18.0,
+              "windows": 30,
+              "alertEvents": 227,
+              "alertEventsInWindows": 32
+            },
+            "realAdExchange": {
+              "windowRecall": 0.7142857142857143,
+              "eventPrecision": 0.41025641025641024,
+              "f1": 0.5211726384364821,
+              "windowsHit": 10.0,
+              "windows": 14,
+              "alertEvents": 39,
+              "alertEventsInWindows": 16
+            },
+            "realKnownCause": {
+              "windowRecall": 0.3157894736842105,
+              "eventPrecision": 0.6923076923076923,
+              "f1": 0.43373493975903615,
+              "windowsHit": 6.0,
+              "windows": 19,
+              "alertEvents": 26,
+              "alertEventsInWindows": 18
+            },
+            "realTraffic": {
+              "windowRecall": 0.5,
+              "eventPrecision": 0.2727272727272727,
+              "f1": 0.3529411764705882,
+              "windowsHit": 7.0,
+              "windows": 14,
+              "alertEvents": 55,
+              "alertEventsInWindows": 15
+            },
+            "realTweets": {
+              "windowRecall": 0.696969696969697,
+              "eventPrecision": 0.35877862595419846,
+              "f1": 0.47370727432077125,
+              "windowsHit": 23.0,
+              "windows": 33,
+              "alertEvents": 131,
+              "alertEventsInWindows": 47
+            }
+          }
+        }
+      },
+      "iqr": {
+        "3": {
+          "overall": {
+            "windowRecall": 0.8017241379310345,
+            "eventPrecision": 0.18828828828828828,
+            "f1": 0.30495630481509955,
+            "windowsHit": 93.0,
+            "windows": 116,
+            "alertEvents": 1110,
+            "alertEventsInWindows": 209
+          },
+          "byCategory": {
+            "artificialNoAnomaly": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0,
+              "windows": 0,
+              "alertEvents": 1,
+              "alertEventsInWindows": 0
+            },
+            "artificialWithAnomaly": {
+              "windowRecall": 0.3333333333333333,
+              "eventPrecision": 0.14814814814814814,
+              "f1": 0.20512820512820512,
+              "windowsHit": 2.0,
+              "windows": 6,
+              "alertEvents": 81,
+              "alertEventsInWindows": 12
+            },
+            "realAWSCloudwatch": {
+              "windowRecall": 0.7,
+              "eventPrecision": 0.1522633744855967,
+              "f1": 0.25012071463061325,
+              "windowsHit": 21.0,
+              "windows": 30,
+              "alertEvents": 243,
+              "alertEventsInWindows": 37
+            },
+            "realAdExchange": {
+              "windowRecall": 0.7857142857142857,
+              "eventPrecision": 0.1592356687898089,
+              "f1": 0.2648050072219547,
+              "windowsHit": 11.0,
+              "windows": 14,
+              "alertEvents": 157,
+              "alertEventsInWindows": 25
+            },
+            "realKnownCause": {
+              "windowRecall": 0.7368421052631579,
+              "eventPrecision": 0.31521739130434784,
+              "f1": 0.44154431756389345,
+              "windowsHit": 14.0,
+              "windows": 19,
+              "alertEvents": 92,
+              "alertEventsInWindows": 29
+            },
+            "realTraffic": {
+              "windowRecall": 0.9285714285714286,
+              "eventPrecision": 0.21212121212121213,
+              "f1": 0.34535104364326374,
+              "windowsHit": 13.0,
+              "windows": 14,
+              "alertEvents": 132,
+              "alertEventsInWindows": 28
+            },
+            "realTweets": {
+              "windowRecall": 0.9696969696969697,
+              "eventPrecision": 0.19306930693069307,
+              "f1": 0.3220229647787382,
+              "windowsHit": 32.0,
+              "windows": 33,
+              "alertEvents": 404,
+              "alertEventsInWindows": 78
+            }
+          }
+        },
+        "4": {
+          "overall": {
+            "windowRecall": 0.7586206896551724,
+            "eventPrecision": 0.2049469964664311,
+            "f1": 0.3227111785533637,
+            "windowsHit": 88.0,
+            "windows": 116,
+            "alertEvents": 849,
+            "alertEventsInWindows": 174
+          },
+          "byCategory": {
+            "artificialNoAnomaly": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0,
+              "windows": 0,
+              "alertEvents": 0,
+              "alertEventsInWindows": 0
+            },
+            "artificialWithAnomaly": {
+              "windowRecall": 0.3333333333333333,
+              "eventPrecision": 0.17647058823529413,
+              "f1": 0.23076923076923078,
+              "windowsHit": 2.0,
+              "windows": 6,
+              "alertEvents": 68,
+              "alertEventsInWindows": 12
+            },
+            "realAWSCloudwatch": {
+              "windowRecall": 0.7,
+              "eventPrecision": 0.15454545454545454,
+              "f1": 0.2531914893617021,
+              "windowsHit": 21.0,
+              "windows": 30,
+              "alertEvents": 220,
+              "alertEventsInWindows": 34
+            },
+            "realAdExchange": {
+              "windowRecall": 0.7857142857142857,
+              "eventPrecision": 0.1891891891891892,
+              "f1": 0.304950495049505,
+              "windowsHit": 11.0,
+              "windows": 14,
+              "alertEvents": 111,
+              "alertEventsInWindows": 21
+            },
+            "realKnownCause": {
+              "windowRecall": 0.5789473684210527,
+              "eventPrecision": 0.32142857142857145,
+              "f1": 0.41336116910229653,
+              "windowsHit": 11.0,
+              "windows": 19,
+              "alertEvents": 56,
+              "alertEventsInWindows": 18
+            },
+            "realTraffic": {
+              "windowRecall": 0.8571428571428571,
+              "eventPrecision": 0.22857142857142856,
+              "f1": 0.3609022556390978,
+              "windowsHit": 12.0,
+              "windows": 14,
+              "alertEvents": 105,
+              "alertEventsInWindows": 24
+            },
+            "realTweets": {
+              "windowRecall": 0.9393939393939394,
+              "eventPrecision": 0.22491349480968859,
+              "f1": 0.3629322766570605,
+              "windowsHit": 31.0,
+              "windows": 33,
+              "alertEvents": 289,
+              "alertEventsInWindows": 65
+            }
+          }
+        },
+        "5": {
+          "overall": {
+            "windowRecall": 0.7068965517241379,
+            "eventPrecision": 0.22033898305084745,
+            "f1": 0.3359596596281122,
+            "windowsHit": 82.0,
+            "windows": 116,
+            "alertEvents": 708,
+            "alertEventsInWindows": 156
+          },
+          "byCategory": {
+            "artificialNoAnomaly": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0,
+              "windows": 0,
+              "alertEvents": 0,
+              "alertEventsInWindows": 0
+            },
+            "artificialWithAnomaly": {
+              "windowRecall": 0.3333333333333333,
+              "eventPrecision": 0.1791044776119403,
+              "f1": 0.23300970873786406,
+              "windowsHit": 2.0,
+              "windows": 6,
+              "alertEvents": 67,
+              "alertEventsInWindows": 12
+            },
+            "realAWSCloudwatch": {
+              "windowRecall": 0.6666666666666666,
+              "eventPrecision": 0.1553398058252427,
+              "f1": 0.25196850393700787,
+              "windowsHit": 20.0,
+              "windows": 30,
+              "alertEvents": 206,
+              "alertEventsInWindows": 32
+            },
+            "realAdExchange": {
+              "windowRecall": 0.7142857142857143,
+              "eventPrecision": 0.23170731707317074,
+              "f1": 0.34990791896869244,
+              "windowsHit": 10.0,
+              "windows": 14,
+              "alertEvents": 82,
+              "alertEventsInWindows": 19
+            },
+            "realKnownCause": {
+              "windowRecall": 0.47368421052631576,
+              "eventPrecision": 0.35135135135135137,
+              "f1": 0.40344827586206894,
+              "windowsHit": 9.0,
+              "windows": 19,
+              "alertEvents": 37,
+              "alertEventsInWindows": 13
+            },
+            "realTraffic": {
+              "windowRecall": 0.8571428571428571,
+              "eventPrecision": 0.25301204819277107,
+              "f1": 0.39069767441860465,
+              "windowsHit": 12.0,
+              "windows": 14,
+              "alertEvents": 83,
+              "alertEventsInWindows": 21
+            },
+            "realTweets": {
+              "windowRecall": 0.8787878787878788,
+              "eventPrecision": 0.2532188841201717,
+              "f1": 0.39315257352941174,
+              "windowsHit": 29.0,
+              "windows": 33,
+              "alertEvents": 233,
+              "alertEventsInWindows": 59
+            }
+          }
+        },
+        "6": {
+          "overall": {
+            "windowRecall": 0.6982758620689655,
+            "eventPrecision": 0.23734177215189872,
+            "f1": 0.35426871938418475,
+            "windowsHit": 81.0,
+            "windows": 116,
+            "alertEvents": 632,
+            "alertEventsInWindows": 150
+          },
+          "byCategory": {
+            "artificialNoAnomaly": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0,
+              "windows": 0,
+              "alertEvents": 0,
+              "alertEventsInWindows": 0
+            },
+            "artificialWithAnomaly": {
+              "windowRecall": 0.3333333333333333,
+              "eventPrecision": 0.1791044776119403,
+              "f1": 0.23300970873786406,
+              "windowsHit": 2.0,
+              "windows": 6,
+              "alertEvents": 67,
+              "alertEventsInWindows": 12
+            },
+            "realAWSCloudwatch": {
+              "windowRecall": 0.6666666666666666,
+              "eventPrecision": 0.16161616161616163,
+              "f1": 0.2601626016260163,
+              "windowsHit": 20.0,
+              "windows": 30,
+              "alertEvents": 198,
+              "alertEventsInWindows": 32
+            },
+            "realAdExchange": {
+              "windowRecall": 0.7142857142857143,
+              "eventPrecision": 0.25,
+              "f1": 0.37037037037037035,
+              "windowsHit": 10.0,
+              "windows": 14,
+              "alertEvents": 72,
+              "alertEventsInWindows": 18
+            },
+            "realKnownCause": {
+              "windowRecall": 0.42105263157894735,
+              "eventPrecision": 0.4,
+              "f1": 0.41025641025641024,
+              "windowsHit": 8.0,
+              "windows": 19,
+              "alertEvents": 35,
+              "alertEventsInWindows": 14
+            },
+            "realTraffic": {
+              "windowRecall": 0.8571428571428571,
+              "eventPrecision": 0.2702702702702703,
+              "f1": 0.4109589041095891,
+              "windowsHit": 12.0,
+              "windows": 14,
+              "alertEvents": 74,
+              "alertEventsInWindows": 20
+            },
+            "realTweets": {
+              "windowRecall": 0.8787878787878788,
+              "eventPrecision": 0.2903225806451613,
+              "f1": 0.43645484949832775,
+              "windowsHit": 29.0,
+              "windows": 33,
+              "alertEvents": 186,
+              "alertEventsInWindows": 54
+            }
+          }
+        },
+        "8": {
+          "overall": {
+            "windowRecall": 0.603448275862069,
+            "eventPrecision": 0.2767676767676768,
+            "f1": 0.37948636777333705,
+            "windowsHit": 70.0,
+            "windows": 116,
+            "alertEvents": 495,
+            "alertEventsInWindows": 137
+          },
+          "byCategory": {
+            "artificialNoAnomaly": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0,
+              "windows": 0,
+              "alertEvents": 0,
+              "alertEventsInWindows": 0
+            },
+            "artificialWithAnomaly": {
+              "windowRecall": 0.3333333333333333,
+              "eventPrecision": 0.22857142857142856,
+              "f1": 0.2711864406779661,
+              "windowsHit": 2.0,
+              "windows": 6,
+              "alertEvents": 35,
+              "alertEventsInWindows": 8
+            },
+            "realAWSCloudwatch": {
+              "windowRecall": 0.5666666666666667,
+              "eventPrecision": 0.15730337078651685,
+              "f1": 0.24624935333678222,
+              "windowsHit": 17.0,
+              "windows": 30,
+              "alertEvents": 178,
+              "alertEventsInWindows": 28
+            },
+            "realAdExchange": {
+              "windowRecall": 0.7142857142857143,
+              "eventPrecision": 0.34,
+              "f1": 0.4607046070460705,
+              "windowsHit": 10.0,
+              "windows": 14,
+              "alertEvents": 50,
+              "alertEventsInWindows": 17
+            },
+            "realKnownCause": {
+              "windowRecall": 0.3157894736842105,
+              "eventPrecision": 0.6785714285714286,
+              "f1": 0.4310018903591682,
+              "windowsHit": 6.0,
+              "windows": 19,
+              "alertEvents": 28,
+              "alertEventsInWindows": 19
+            },
+            "realTraffic": {
+              "windowRecall": 0.6428571428571429,
+              "eventPrecision": 0.2982456140350877,
+              "f1": 0.40745672436751,
+              "windowsHit": 9.0,
+              "windows": 14,
+              "alertEvents": 57,
+              "alertEventsInWindows": 17
+            },
+            "realTweets": {
+              "windowRecall": 0.7878787878787878,
+              "eventPrecision": 0.32653061224489793,
+              "f1": 0.46170921198668147,
+              "windowsHit": 26.0,
+              "windows": 33,
+              "alertEvents": 147,
+              "alertEventsInWindows": 48
+            }
+          }
+        }
+      },
+      "rolling": {
+        "3": {
+          "overall": {
+            "windowRecall": 0.7758620689655172,
+            "eventPrecision": 0.29944547134935307,
+            "f1": 0.43211523072819424,
+            "windowsHit": 90.0,
+            "windows": 116,
+            "alertEvents": 541,
+            "alertEventsInWindows": 162
+          },
+          "byCategory": {
+            "artificialNoAnomaly": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0,
+              "windows": 0,
+              "alertEvents": 1,
+              "alertEventsInWindows": 0
+            },
+            "artificialWithAnomaly": {
+              "windowRecall": 0.5,
+              "eventPrecision": 0.6666666666666666,
+              "f1": 0.5714285714285715,
+              "windowsHit": 3.0,
+              "windows": 6,
+              "alertEvents": 15,
+              "alertEventsInWindows": 10
+            },
+            "realAWSCloudwatch": {
+              "windowRecall": 0.7333333333333333,
+              "eventPrecision": 0.3404255319148936,
+              "f1": 0.46499339498018494,
+              "windowsHit": 22.0,
+              "windows": 30,
+              "alertEvents": 94,
+              "alertEventsInWindows": 32
+            },
+            "realAdExchange": {
+              "windowRecall": 0.9285714285714286,
+              "eventPrecision": 0.22,
+              "f1": 0.35572139303482586,
+              "windowsHit": 13.0,
+              "windows": 14,
+              "alertEvents": 100,
+              "alertEventsInWindows": 22
+            },
+            "realKnownCause": {
+              "windowRecall": 0.47368421052631576,
+              "eventPrecision": 0.2755102040816326,
+              "f1": 0.34838709677419355,
+              "windowsHit": 9.0,
+              "windows": 19,
+              "alertEvents": 98,
+              "alertEventsInWindows": 27
+            },
+            "realTraffic": {
+              "windowRecall": 0.8571428571428571,
+              "eventPrecision": 0.2807017543859649,
+              "f1": 0.4229074889867841,
+              "windowsHit": 12.0,
+              "windows": 14,
+              "alertEvents": 57,
+              "alertEventsInWindows": 16
+            },
+            "realTweets": {
+              "windowRecall": 0.9393939393939394,
+              "eventPrecision": 0.3125,
+              "f1": 0.46898638426626327,
+              "windowsHit": 31.0,
+              "windows": 33,
+              "alertEvents": 176,
+              "alertEventsInWindows": 55
+            }
+          }
+        },
+        "4": {
+          "overall": {
+            "windowRecall": 0.6637931034482759,
+            "eventPrecision": 0.3887147335423197,
+            "f1": 0.49030734074511517,
+            "windowsHit": 77.0,
+            "windows": 116,
+            "alertEvents": 319,
+            "alertEventsInWindows": 124
+          },
+          "byCategory": {
+            "artificialNoAnomaly": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0,
+              "windows": 0,
+              "alertEvents": 0,
+              "alertEventsInWindows": 0
+            },
+            "artificialWithAnomaly": {
+              "windowRecall": 0.3333333333333333,
+              "eventPrecision": 0.7272727272727273,
+              "f1": 0.4571428571428572,
+              "windowsHit": 2.0,
+              "windows": 6,
+              "alertEvents": 11,
+              "alertEventsInWindows": 8
+            },
+            "realAWSCloudwatch": {
+              "windowRecall": 0.6666666666666666,
+              "eventPrecision": 0.36923076923076925,
+              "f1": 0.47524752475247534,
+              "windowsHit": 20.0,
+              "windows": 30,
+              "alertEvents": 65,
+              "alertEventsInWindows": 24
+            },
+            "realAdExchange": {
+              "windowRecall": 0.7857142857142857,
+              "eventPrecision": 0.36538461538461536,
+              "f1": 0.49880668257756566,
+              "windowsHit": 11.0,
+              "windows": 14,
+              "alertEvents": 52,
+              "alertEventsInWindows": 19
+            },
+            "realKnownCause": {
+              "windowRecall": 0.3684210526315789,
+              "eventPrecision": 0.2553191489361702,
+              "f1": 0.30161579892280066,
+              "windowsHit": 7.0,
+              "windows": 19,
+              "alertEvents": 47,
+              "alertEventsInWindows": 12
+            },
+            "realTraffic": {
+              "windowRecall": 0.6428571428571429,
+              "eventPrecision": 0.34285714285714286,
+              "f1": 0.4472049689440994,
+              "windowsHit": 9.0,
+              "windows": 14,
+              "alertEvents": 35,
+              "alertEventsInWindows": 12
+            },
+            "realTweets": {
+              "windowRecall": 0.8484848484848485,
+              "eventPrecision": 0.44954128440366975,
+              "f1": 0.5877061469265368,
+              "windowsHit": 28.0,
+              "windows": 33,
+              "alertEvents": 109,
+              "alertEventsInWindows": 49
+            }
+          }
+        },
+        "5": {
+          "overall": {
+            "windowRecall": 0.5689655172413793,
+            "eventPrecision": 0.4603960396039604,
+            "f1": 0.5089552238805971,
+            "windowsHit": 66.0,
+            "windows": 116,
+            "alertEvents": 202,
+            "alertEventsInWindows": 93
+          },
+          "byCategory": {
+            "artificialNoAnomaly": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0,
+              "windows": 0,
+              "alertEvents": 0,
+              "alertEventsInWindows": 0
+            },
+            "artificialWithAnomaly": {
+              "windowRecall": 0.3333333333333333,
+              "eventPrecision": 0.8333333333333334,
+              "f1": 0.47619047619047616,
+              "windowsHit": 2.0,
+              "windows": 6,
+              "alertEvents": 6,
+              "alertEventsInWindows": 5
+            },
+            "realAWSCloudwatch": {
+              "windowRecall": 0.5333333333333333,
+              "eventPrecision": 0.46153846153846156,
+              "f1": 0.4948453608247423,
+              "windowsHit": 16.0,
+              "windows": 30,
+              "alertEvents": 39,
+              "alertEventsInWindows": 18
+            },
+            "realAdExchange": {
+              "windowRecall": 0.7142857142857143,
+              "eventPrecision": 0.45454545454545453,
+              "f1": 0.5555555555555556,
+              "windowsHit": 10.0,
+              "windows": 14,
+              "alertEvents": 33,
+              "alertEventsInWindows": 15
+            },
+            "realKnownCause": {
+              "windowRecall": 0.2631578947368421,
+              "eventPrecision": 0.2962962962962963,
+              "f1": 0.2787456445993032,
+              "windowsHit": 5.0,
+              "windows": 19,
+              "alertEvents": 27,
+              "alertEventsInWindows": 8
+            },
+            "realTraffic": {
+              "windowRecall": 0.5714285714285714,
+              "eventPrecision": 0.5555555555555556,
+              "f1": 0.5633802816901409,
+              "windowsHit": 8.0,
+              "windows": 14,
+              "alertEvents": 18,
+              "alertEventsInWindows": 10
+            },
+            "realTweets": {
+              "windowRecall": 0.7575757575757576,
+              "eventPrecision": 0.46835443037974683,
+              "f1": 0.5788485607008761,
+              "windowsHit": 25.0,
+              "windows": 33,
+              "alertEvents": 79,
+              "alertEventsInWindows": 37
+            }
+          }
+        },
+        "6": {
+          "overall": {
+            "windowRecall": 0.5086206896551724,
+            "eventPrecision": 0.5,
+            "f1": 0.5042735042735043,
+            "windowsHit": 59.0,
+            "windows": 116,
+            "alertEvents": 150,
+            "alertEventsInWindows": 75
+          },
+          "byCategory": {
+            "artificialNoAnomaly": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0,
+              "windows": 0,
+              "alertEvents": 0,
+              "alertEventsInWindows": 0
+            },
+            "artificialWithAnomaly": {
+              "windowRecall": 0.3333333333333333,
+              "eventPrecision": 0.8,
+              "f1": 0.47058823529411764,
+              "windowsHit": 2.0,
+              "windows": 6,
+              "alertEvents": 5,
+              "alertEventsInWindows": 4
+            },
+            "realAWSCloudwatch": {
+              "windowRecall": 0.43333333333333335,
+              "eventPrecision": 0.6521739130434783,
+              "f1": 0.520694259012016,
+              "windowsHit": 13.0,
+              "windows": 30,
+              "alertEvents": 23,
+              "alertEventsInWindows": 15
+            },
+            "realAdExchange": {
+              "windowRecall": 0.7142857142857143,
+              "eventPrecision": 0.48148148148148145,
+              "f1": 0.575221238938053,
+              "windowsHit": 10.0,
+              "windows": 14,
+              "alertEvents": 27,
+              "alertEventsInWindows": 13
+            },
+            "realKnownCause": {
+              "windowRecall": 0.21052631578947367,
+              "eventPrecision": 0.2631578947368421,
+              "f1": 0.23391812865497075,
+              "windowsHit": 4.0,
+              "windows": 19,
+              "alertEvents": 19,
+              "alertEventsInWindows": 5
+            },
+            "realTraffic": {
+              "windowRecall": 0.42857142857142855,
+              "eventPrecision": 0.5384615384615384,
+              "f1": 0.4772727272727273,
+              "windowsHit": 6.0,
+              "windows": 14,
+              "alertEvents": 13,
+              "alertEventsInWindows": 7
+            },
+            "realTweets": {
+              "windowRecall": 0.7272727272727273,
+              "eventPrecision": 0.49206349206349204,
+              "f1": 0.58698224852071,
+              "windowsHit": 24.0,
+              "windows": 33,
+              "alertEvents": 63,
+              "alertEventsInWindows": 31
+            }
+          }
+        },
+        "8": {
+          "overall": {
+            "windowRecall": 0.3448275862068966,
+            "eventPrecision": 0.5268817204301075,
+            "f1": 0.4168438962143769,
+            "windowsHit": 40.0,
+            "windows": 116,
+            "alertEvents": 93,
+            "alertEventsInWindows": 49
+          },
+          "byCategory": {
+            "artificialNoAnomaly": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0,
+              "windows": 0,
+              "alertEvents": 0,
+              "alertEventsInWindows": 0
+            },
+            "artificialWithAnomaly": {
+              "windowRecall": 0.16666666666666666,
+              "eventPrecision": 0.5,
+              "f1": 0.25,
+              "windowsHit": 1.0,
+              "windows": 6,
+              "alertEvents": 2,
+              "alertEventsInWindows": 1
+            },
+            "realAWSCloudwatch": {
+              "windowRecall": 0.26666666666666666,
+              "eventPrecision": 0.5714285714285714,
+              "f1": 0.36363636363636365,
+              "windowsHit": 8.0,
+              "windows": 30,
+              "alertEvents": 14,
+              "alertEventsInWindows": 8
+            },
+            "realAdExchange": {
+              "windowRecall": 0.6428571428571429,
+              "eventPrecision": 0.5714285714285714,
+              "f1": 0.6050420168067226,
+              "windowsHit": 9.0,
+              "windows": 14,
+              "alertEvents": 21,
+              "alertEventsInWindows": 12
+            },
+            "realKnownCause": {
+              "windowRecall": 0.15789473684210525,
+              "eventPrecision": 0.2727272727272727,
+              "f1": 0.19999999999999998,
+              "windowsHit": 3.0,
+              "windows": 19,
+              "alertEvents": 11,
+              "alertEventsInWindows": 3
+            },
+            "realTraffic": {
+              "windowRecall": 0.21428571428571427,
+              "eventPrecision": 0.5,
+              "f1": 0.3,
+              "windowsHit": 3.0,
+              "windows": 14,
+              "alertEvents": 6,
+              "alertEventsInWindows": 3
+            },
+            "realTweets": {
+              "windowRecall": 0.48484848484848486,
+              "eventPrecision": 0.5641025641025641,
+              "f1": 0.5214814814814815,
+              "windowsHit": 16.0,
+              "windows": 33,
+              "alertEvents": 39,
+              "alertEventsInWindows": 22
+            }
+          }
+        }
+      }
+    }
+  },
+  "nabDaily": {
+    "series": 11,
+    "windows": 29,
+    "days": 1171,
+    "methods": {
+      "helix": {
+        "3": {
+          "overall": {
+            "windowRecall": 0.6551724137931034,
+            "eventPrecision": 0.5128205128205128,
+            "f1": 0.5753217259651778,
+            "windowsHit": 19.0,
+            "windows": 29,
+            "alertEvents": 39,
+            "alertEventsInWindows": 20
+          },
+          "byCategory": {
+            "realAdExchange": {
+              "windowRecall": 0.42857142857142855,
+              "eventPrecision": 0.6666666666666666,
+              "f1": 0.5217391304347826,
+              "windowsHit": 6.0,
+              "windows": 14,
+              "alertEvents": 9,
+              "alertEventsInWindows": 6
+            },
+            "realKnownCause": {
+              "windowRecall": 1.0,
+              "eventPrecision": 0.52,
+              "f1": 0.6842105263157895,
+              "windowsHit": 12.0,
+              "windows": 12,
+              "alertEvents": 25,
+              "alertEventsInWindows": 13
+            },
+            "realTraffic": {
+              "windowRecall": 0.3333333333333333,
+              "eventPrecision": 0.2,
+              "f1": 0.25,
+              "windowsHit": 1.0,
+              "windows": 3,
+              "alertEvents": 5,
+              "alertEventsInWindows": 1
+            }
+          }
+        },
+        "4": {
+          "overall": {
+            "windowRecall": 0.5517241379310345,
+            "eventPrecision": 0.68,
+            "f1": 0.6091825307950728,
+            "windowsHit": 16.0,
+            "windows": 29,
+            "alertEvents": 25,
+            "alertEventsInWindows": 17
+          },
+          "byCategory": {
+            "realAdExchange": {
+              "windowRecall": 0.42857142857142855,
+              "eventPrecision": 0.75,
+              "f1": 0.5454545454545454,
+              "windowsHit": 6.0,
+              "windows": 14,
+              "alertEvents": 8,
+              "alertEventsInWindows": 6
+            },
+            "realKnownCause": {
+              "windowRecall": 0.75,
+              "eventPrecision": 0.6666666666666666,
+              "f1": 0.7058823529411765,
+              "windowsHit": 9.0,
+              "windows": 12,
+              "alertEvents": 15,
+              "alertEventsInWindows": 10
+            },
+            "realTraffic": {
+              "windowRecall": 0.3333333333333333,
+              "eventPrecision": 0.5,
+              "f1": 0.4,
+              "windowsHit": 1.0,
+              "windows": 3,
+              "alertEvents": 2,
+              "alertEventsInWindows": 1
+            }
+          }
+        },
+        "5": {
+          "overall": {
+            "windowRecall": 0.4827586206896552,
+            "eventPrecision": 0.7777777777777778,
+            "f1": 0.5957446808510638,
+            "windowsHit": 14.0,
+            "windows": 29,
+            "alertEvents": 18,
+            "alertEventsInWindows": 14
+          },
+          "byCategory": {
+            "realAdExchange": {
+              "windowRecall": 0.35714285714285715,
+              "eventPrecision": 0.7142857142857143,
+              "f1": 0.4761904761904762,
+              "windowsHit": 5.0,
+              "windows": 14,
+              "alertEvents": 7,
+              "alertEventsInWindows": 5
+            },
+            "realKnownCause": {
+              "windowRecall": 0.6666666666666666,
+              "eventPrecision": 0.8,
+              "f1": 0.7272727272727272,
+              "windowsHit": 8.0,
+              "windows": 12,
+              "alertEvents": 10,
+              "alertEventsInWindows": 8
+            },
+            "realTraffic": {
+              "windowRecall": 0.3333333333333333,
+              "eventPrecision": 1.0,
+              "f1": 0.5,
+              "windowsHit": 1.0,
+              "windows": 3,
+              "alertEvents": 1,
+              "alertEventsInWindows": 1
+            }
+          }
+        },
+        "6": {
+          "overall": {
+            "windowRecall": 0.3448275862068966,
+            "eventPrecision": 0.8461538461538461,
+            "f1": 0.489977728285078,
+            "windowsHit": 10.0,
+            "windows": 29,
+            "alertEvents": 13,
+            "alertEventsInWindows": 11
+          },
+          "byCategory": {
+            "realAdExchange": {
+              "windowRecall": 0.21428571428571427,
+              "eventPrecision": 1.0,
+              "f1": 0.35294117647058826,
+              "windowsHit": 3.0,
+              "windows": 14,
+              "alertEvents": 3,
+              "alertEventsInWindows": 3
+            },
+            "realKnownCause": {
+              "windowRecall": 0.5833333333333334,
+              "eventPrecision": 0.8,
+              "f1": 0.674698795180723,
+              "windowsHit": 7.0,
+              "windows": 12,
+              "alertEvents": 10,
+              "alertEventsInWindows": 8
+            },
+            "realTraffic": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0.0,
+              "windows": 3,
+              "alertEvents": 0,
+              "alertEventsInWindows": 0
+            }
+          }
+        },
+        "8": {
+          "overall": {
+            "windowRecall": 0.1724137931034483,
+            "eventPrecision": 0.8571428571428571,
+            "f1": 0.2870813397129187,
+            "windowsHit": 5.0,
+            "windows": 29,
+            "alertEvents": 7,
+            "alertEventsInWindows": 6
+          },
+          "byCategory": {
+            "realAdExchange": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0.0,
+              "windows": 14,
+              "alertEvents": 0,
+              "alertEventsInWindows": 0
+            },
+            "realKnownCause": {
+              "windowRecall": 0.4166666666666667,
+              "eventPrecision": 0.8571428571428571,
+              "f1": 0.5607476635514019,
+              "windowsHit": 5.0,
+              "windows": 12,
+              "alertEvents": 7,
+              "alertEventsInWindows": 6
+            },
+            "realTraffic": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0.0,
+              "windows": 3,
+              "alertEvents": 0,
+              "alertEventsInWindows": 0
+            }
+          }
+        }
+      },
+      "zscore": {
+        "3": {
+          "overall": {
+            "windowRecall": 0.5517241379310345,
+            "eventPrecision": 0.6956521739130435,
+            "f1": 0.6153846153846154,
+            "windowsHit": 16.0,
+            "windows": 29,
+            "alertEvents": 23,
+            "alertEventsInWindows": 16
+          },
+          "byCategory": {
+            "realAdExchange": {
+              "windowRecall": 0.42857142857142855,
+              "eventPrecision": 0.6666666666666666,
+              "f1": 0.5217391304347826,
+              "windowsHit": 6.0,
+              "windows": 14,
+              "alertEvents": 9,
+              "alertEventsInWindows": 6
+            },
+            "realKnownCause": {
+              "windowRecall": 0.75,
+              "eventPrecision": 1.0,
+              "f1": 0.8571428571428571,
+              "windowsHit": 9.0,
+              "windows": 12,
+              "alertEvents": 9,
+              "alertEventsInWindows": 9
+            },
+            "realTraffic": {
+              "windowRecall": 0.3333333333333333,
+              "eventPrecision": 0.2,
+              "f1": 0.25,
+              "windowsHit": 1.0,
+              "windows": 3,
+              "alertEvents": 5,
+              "alertEventsInWindows": 1
+            }
+          }
+        },
+        "4": {
+          "overall": {
+            "windowRecall": 0.3793103448275862,
+            "eventPrecision": 0.7857142857142857,
+            "f1": 0.5116279069767441,
+            "windowsHit": 11.0,
+            "windows": 29,
+            "alertEvents": 14,
+            "alertEventsInWindows": 11
+          },
+          "byCategory": {
+            "realAdExchange": {
+              "windowRecall": 0.42857142857142855,
+              "eventPrecision": 0.75,
+              "f1": 0.5454545454545454,
+              "windowsHit": 6.0,
+              "windows": 14,
+              "alertEvents": 8,
+              "alertEventsInWindows": 6
+            },
+            "realKnownCause": {
+              "windowRecall": 0.3333333333333333,
+              "eventPrecision": 1.0,
+              "f1": 0.5,
+              "windowsHit": 4.0,
+              "windows": 12,
+              "alertEvents": 4,
+              "alertEventsInWindows": 4
+            },
+            "realTraffic": {
+              "windowRecall": 0.3333333333333333,
+              "eventPrecision": 0.5,
+              "f1": 0.4,
+              "windowsHit": 1.0,
+              "windows": 3,
+              "alertEvents": 2,
+              "alertEventsInWindows": 1
+            }
+          }
+        },
+        "5": {
+          "overall": {
+            "windowRecall": 0.3448275862068966,
+            "eventPrecision": 0.8333333333333334,
+            "f1": 0.4878048780487806,
+            "windowsHit": 10.0,
+            "windows": 29,
+            "alertEvents": 12,
+            "alertEventsInWindows": 10
+          },
+          "byCategory": {
+            "realAdExchange": {
+              "windowRecall": 0.35714285714285715,
+              "eventPrecision": 0.7142857142857143,
+              "f1": 0.4761904761904762,
+              "windowsHit": 5.0,
+              "windows": 14,
+              "alertEvents": 7,
+              "alertEventsInWindows": 5
+            },
+            "realKnownCause": {
+              "windowRecall": 0.3333333333333333,
+              "eventPrecision": 1.0,
+              "f1": 0.5,
+              "windowsHit": 4.0,
+              "windows": 12,
+              "alertEvents": 4,
+              "alertEventsInWindows": 4
+            },
+            "realTraffic": {
+              "windowRecall": 0.3333333333333333,
+              "eventPrecision": 1.0,
+              "f1": 0.5,
+              "windowsHit": 1.0,
+              "windows": 3,
+              "alertEvents": 1,
+              "alertEventsInWindows": 1
+            }
+          }
+        },
+        "6": {
+          "overall": {
+            "windowRecall": 0.20689655172413793,
+            "eventPrecision": 1.0,
+            "f1": 0.34285714285714286,
+            "windowsHit": 6.0,
+            "windows": 29,
+            "alertEvents": 7,
+            "alertEventsInWindows": 7
+          },
+          "byCategory": {
+            "realAdExchange": {
+              "windowRecall": 0.21428571428571427,
+              "eventPrecision": 1.0,
+              "f1": 0.35294117647058826,
+              "windowsHit": 3.0,
+              "windows": 14,
+              "alertEvents": 3,
+              "alertEventsInWindows": 3
+            },
+            "realKnownCause": {
+              "windowRecall": 0.25,
+              "eventPrecision": 1.0,
+              "f1": 0.4,
+              "windowsHit": 3.0,
+              "windows": 12,
+              "alertEvents": 4,
+              "alertEventsInWindows": 4
+            },
+            "realTraffic": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0.0,
+              "windows": 3,
+              "alertEvents": 0,
+              "alertEventsInWindows": 0
+            }
+          }
+        },
+        "8": {
+          "overall": {
+            "windowRecall": 0.034482758620689655,
+            "eventPrecision": 1.0,
+            "f1": 0.06666666666666667,
+            "windowsHit": 1.0,
+            "windows": 29,
+            "alertEvents": 1,
+            "alertEventsInWindows": 1
+          },
+          "byCategory": {
+            "realAdExchange": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0.0,
+              "windows": 14,
+              "alertEvents": 0,
+              "alertEventsInWindows": 0
+            },
+            "realKnownCause": {
+              "windowRecall": 0.08333333333333333,
+              "eventPrecision": 1.0,
+              "f1": 0.15384615384615385,
+              "windowsHit": 1.0,
+              "windows": 12,
+              "alertEvents": 1,
+              "alertEventsInWindows": 1
+            },
+            "realTraffic": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0.0,
+              "windows": 3,
+              "alertEvents": 0,
+              "alertEventsInWindows": 0
+            }
+          }
+        }
+      },
+      "iqr": {
+        "3": {
+          "overall": {
+            "windowRecall": 0.6206896551724138,
+            "eventPrecision": 0.782608695652174,
+            "f1": 0.6923076923076923,
+            "windowsHit": 18.0,
+            "windows": 29,
+            "alertEvents": 23,
+            "alertEventsInWindows": 18
+          },
+          "byCategory": {
+            "realAdExchange": {
+              "windowRecall": 0.42857142857142855,
+              "eventPrecision": 0.6666666666666666,
+              "f1": 0.5217391304347826,
+              "windowsHit": 6.0,
+              "windows": 14,
+              "alertEvents": 9,
+              "alertEventsInWindows": 6
+            },
+            "realKnownCause": {
+              "windowRecall": 0.9166666666666666,
+              "eventPrecision": 0.9166666666666666,
+              "f1": 0.9166666666666666,
+              "windowsHit": 11.0,
+              "windows": 12,
+              "alertEvents": 12,
+              "alertEventsInWindows": 11
+            },
+            "realTraffic": {
+              "windowRecall": 0.3333333333333333,
+              "eventPrecision": 0.5,
+              "f1": 0.4,
+              "windowsHit": 1.0,
+              "windows": 3,
+              "alertEvents": 2,
+              "alertEventsInWindows": 1
+            }
+          }
+        },
+        "4": {
+          "overall": {
+            "windowRecall": 0.41379310344827586,
+            "eventPrecision": 0.8571428571428571,
+            "f1": 0.5581395348837208,
+            "windowsHit": 12.0,
+            "windows": 29,
+            "alertEvents": 14,
+            "alertEventsInWindows": 12
+          },
+          "byCategory": {
+            "realAdExchange": {
+              "windowRecall": 0.42857142857142855,
+              "eventPrecision": 0.75,
+              "f1": 0.5454545454545454,
+              "windowsHit": 6.0,
+              "windows": 14,
+              "alertEvents": 8,
+              "alertEventsInWindows": 6
+            },
+            "realKnownCause": {
+              "windowRecall": 0.4166666666666667,
+              "eventPrecision": 1.0,
+              "f1": 0.5882352941176471,
+              "windowsHit": 5.0,
+              "windows": 12,
+              "alertEvents": 5,
+              "alertEventsInWindows": 5
+            },
+            "realTraffic": {
+              "windowRecall": 0.3333333333333333,
+              "eventPrecision": 1.0,
+              "f1": 0.5,
+              "windowsHit": 1.0,
+              "windows": 3,
+              "alertEvents": 1,
+              "alertEventsInWindows": 1
+            }
+          }
+        },
+        "5": {
+          "overall": {
+            "windowRecall": 0.3103448275862069,
+            "eventPrecision": 0.8181818181818182,
+            "f1": 0.45000000000000007,
+            "windowsHit": 9.0,
+            "windows": 29,
+            "alertEvents": 11,
+            "alertEventsInWindows": 9
+          },
+          "byCategory": {
+            "realAdExchange": {
+              "windowRecall": 0.35714285714285715,
+              "eventPrecision": 0.7142857142857143,
+              "f1": 0.4761904761904762,
+              "windowsHit": 5.0,
+              "windows": 14,
+              "alertEvents": 7,
+              "alertEventsInWindows": 5
+            },
+            "realKnownCause": {
+              "windowRecall": 0.3333333333333333,
+              "eventPrecision": 1.0,
+              "f1": 0.5,
+              "windowsHit": 4.0,
+              "windows": 12,
+              "alertEvents": 4,
+              "alertEventsInWindows": 4
+            },
+            "realTraffic": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0.0,
+              "windows": 3,
+              "alertEvents": 0,
+              "alertEventsInWindows": 0
+            }
+          }
+        },
+        "6": {
+          "overall": {
+            "windowRecall": 0.3103448275862069,
+            "eventPrecision": 0.9,
+            "f1": 0.4615384615384615,
+            "windowsHit": 9.0,
+            "windows": 29,
+            "alertEvents": 10,
+            "alertEventsInWindows": 9
+          },
+          "byCategory": {
+            "realAdExchange": {
+              "windowRecall": 0.35714285714285715,
+              "eventPrecision": 0.8333333333333334,
+              "f1": 0.5,
+              "windowsHit": 5.0,
+              "windows": 14,
+              "alertEvents": 6,
+              "alertEventsInWindows": 5
+            },
+            "realKnownCause": {
+              "windowRecall": 0.3333333333333333,
+              "eventPrecision": 1.0,
+              "f1": 0.5,
+              "windowsHit": 4.0,
+              "windows": 12,
+              "alertEvents": 4,
+              "alertEventsInWindows": 4
+            },
+            "realTraffic": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0.0,
+              "windows": 3,
+              "alertEvents": 0,
+              "alertEventsInWindows": 0
+            }
+          }
+        },
+        "8": {
+          "overall": {
+            "windowRecall": 0.13793103448275862,
+            "eventPrecision": 0.8333333333333334,
+            "f1": 0.2366863905325444,
+            "windowsHit": 4.0,
+            "windows": 29,
+            "alertEvents": 6,
+            "alertEventsInWindows": 5
+          },
+          "byCategory": {
+            "realAdExchange": {
+              "windowRecall": 0.14285714285714285,
+              "eventPrecision": 0.6666666666666666,
+              "f1": 0.23529411764705882,
+              "windowsHit": 2.0,
+              "windows": 14,
+              "alertEvents": 3,
+              "alertEventsInWindows": 2
+            },
+            "realKnownCause": {
+              "windowRecall": 0.16666666666666666,
+              "eventPrecision": 1.0,
+              "f1": 0.2857142857142857,
+              "windowsHit": 2.0,
+              "windows": 12,
+              "alertEvents": 3,
+              "alertEventsInWindows": 3
+            },
+            "realTraffic": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0.0,
+              "windows": 3,
+              "alertEvents": 0,
+              "alertEventsInWindows": 0
+            }
+          }
+        }
+      },
+      "rolling": {
+        "3": {
+          "overall": {
+            "windowRecall": 0.5862068965517241,
+            "eventPrecision": 0.68,
+            "f1": 0.6296296296296295,
+            "windowsHit": 17.0,
+            "windows": 29,
+            "alertEvents": 25,
+            "alertEventsInWindows": 17
+          },
+          "byCategory": {
+            "realAdExchange": {
+              "windowRecall": 0.42857142857142855,
+              "eventPrecision": 0.6,
+              "f1": 0.5,
+              "windowsHit": 6.0,
+              "windows": 14,
+              "alertEvents": 10,
+              "alertEventsInWindows": 6
+            },
+            "realKnownCause": {
+              "windowRecall": 0.8333333333333334,
+              "eventPrecision": 0.7142857142857143,
+              "f1": 0.7692307692307692,
+              "windowsHit": 10.0,
+              "windows": 12,
+              "alertEvents": 14,
+              "alertEventsInWindows": 10
+            },
+            "realTraffic": {
+              "windowRecall": 0.3333333333333333,
+              "eventPrecision": 1.0,
+              "f1": 0.5,
+              "windowsHit": 1.0,
+              "windows": 3,
+              "alertEvents": 1,
+              "alertEventsInWindows": 1
+            }
+          }
+        },
+        "4": {
+          "overall": {
+            "windowRecall": 0.3103448275862069,
+            "eventPrecision": 0.9090909090909091,
+            "f1": 0.4627249357326478,
+            "windowsHit": 9.0,
+            "windows": 29,
+            "alertEvents": 11,
+            "alertEventsInWindows": 10
+          },
+          "byCategory": {
+            "realAdExchange": {
+              "windowRecall": 0.21428571428571427,
+              "eventPrecision": 0.75,
+              "f1": 0.3333333333333333,
+              "windowsHit": 3.0,
+              "windows": 14,
+              "alertEvents": 4,
+              "alertEventsInWindows": 3
+            },
+            "realKnownCause": {
+              "windowRecall": 0.5,
+              "eventPrecision": 1.0,
+              "f1": 0.6666666666666666,
+              "windowsHit": 6.0,
+              "windows": 12,
+              "alertEvents": 7,
+              "alertEventsInWindows": 7
+            },
+            "realTraffic": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0.0,
+              "windows": 3,
+              "alertEvents": 0,
+              "alertEventsInWindows": 0
+            }
+          }
+        },
+        "5": {
+          "overall": {
+            "windowRecall": 0.1724137931034483,
+            "eventPrecision": 1.0,
+            "f1": 0.29411764705882354,
+            "windowsHit": 5.0,
+            "windows": 29,
+            "alertEvents": 6,
+            "alertEventsInWindows": 6
+          },
+          "byCategory": {
+            "realAdExchange": {
+              "windowRecall": 0.14285714285714285,
+              "eventPrecision": 1.0,
+              "f1": 0.25,
+              "windowsHit": 2.0,
+              "windows": 14,
+              "alertEvents": 2,
+              "alertEventsInWindows": 2
+            },
+            "realKnownCause": {
+              "windowRecall": 0.25,
+              "eventPrecision": 1.0,
+              "f1": 0.4,
+              "windowsHit": 3.0,
+              "windows": 12,
+              "alertEvents": 4,
+              "alertEventsInWindows": 4
+            },
+            "realTraffic": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0.0,
+              "windows": 3,
+              "alertEvents": 0,
+              "alertEventsInWindows": 0
+            }
+          }
+        },
+        "6": {
+          "overall": {
+            "windowRecall": 0.13793103448275862,
+            "eventPrecision": 1.0,
+            "f1": 0.2424242424242424,
+            "windowsHit": 4.0,
+            "windows": 29,
+            "alertEvents": 4,
+            "alertEventsInWindows": 4
+          },
+          "byCategory": {
+            "realAdExchange": {
+              "windowRecall": 0.14285714285714285,
+              "eventPrecision": 1.0,
+              "f1": 0.25,
+              "windowsHit": 2.0,
+              "windows": 14,
+              "alertEvents": 2,
+              "alertEventsInWindows": 2
+            },
+            "realKnownCause": {
+              "windowRecall": 0.16666666666666666,
+              "eventPrecision": 1.0,
+              "f1": 0.2857142857142857,
+              "windowsHit": 2.0,
+              "windows": 12,
+              "alertEvents": 2,
+              "alertEventsInWindows": 2
+            },
+            "realTraffic": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0.0,
+              "windows": 3,
+              "alertEvents": 0,
+              "alertEventsInWindows": 0
+            }
+          }
+        },
+        "8": {
+          "overall": {
+            "windowRecall": 0.10344827586206896,
+            "eventPrecision": 1.0,
+            "f1": 0.1875,
+            "windowsHit": 3.0,
+            "windows": 29,
+            "alertEvents": 3,
+            "alertEventsInWindows": 3
+          },
+          "byCategory": {
+            "realAdExchange": {
+              "windowRecall": 0.14285714285714285,
+              "eventPrecision": 1.0,
+              "f1": 0.25,
+              "windowsHit": 2.0,
+              "windows": 14,
+              "alertEvents": 2,
+              "alertEventsInWindows": 2
+            },
+            "realKnownCause": {
+              "windowRecall": 0.08333333333333333,
+              "eventPrecision": 1.0,
+              "f1": 0.15384615384615385,
+              "windowsHit": 1.0,
+              "windows": 12,
+              "alertEvents": 1,
+              "alertEventsInWindows": 1
+            },
+            "realTraffic": {
+              "windowRecall": 0.0,
+              "eventPrecision": 0.0,
+              "f1": 0.0,
+              "windowsHit": 0.0,
+              "windows": 3,
+              "alertEvents": 0,
+              "alertEventsInWindows": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "daily": {
+    "series": 300,
+    "injected": 406,
+    "days": 36000,
+    "methods": {
+      "helix": {
+        "3": {
+          "precision": 0.3622222222222222,
+          "recall": 0.8029556650246306,
+          "f1": 0.49923430321592643,
+          "tp": 326,
+          "fp": 574,
+          "fn": 80,
+          "recallBySize": {
+            "3 sigma": 0.5575221238938053,
+            "4 sigma": 0.75,
+            "6 sigma": 0.970873786407767,
+            "8 sigma": 0.9777777777777777
+          },
+          "cleanSeriesWithAnyAlert": 0.7454545454545455,
+          "falseAlertsPer100Days": 1.5944444444444446
+        },
+        "4": {
+          "precision": 0.6155660377358491,
+          "recall": 0.6428571428571429,
+          "f1": 0.6289156626506025,
+          "tp": 261,
+          "fp": 163,
+          "fn": 145,
+          "recallBySize": {
+            "3 sigma": 0.2743362831858407,
+            "4 sigma": 0.56,
+            "6 sigma": 0.8446601941747572,
+            "8 sigma": 0.9666666666666667
+          },
+          "cleanSeriesWithAnyAlert": 0.38181818181818183,
+          "falseAlertsPer100Days": 0.4527777777777778
+        },
+        "5": {
+          "precision": 0.8185654008438819,
+          "recall": 0.47783251231527096,
+          "f1": 0.6034214618973561,
+          "tp": 194,
+          "fp": 43,
+          "fn": 212,
+          "recallBySize": {
+            "3 sigma": 0.07079646017699115,
+            "4 sigma": 0.33,
+            "6 sigma": 0.7184466019417476,
+            "8 sigma": 0.8777777777777778
+          },
+          "cleanSeriesWithAnyAlert": 0.14545454545454545,
+          "falseAlertsPer100Days": 0.11944444444444445
+        },
+        "6": {
+          "precision": 0.935064935064935,
+          "recall": 0.35467980295566504,
+          "f1": 0.5142857142857143,
+          "tp": 144,
+          "fp": 10,
+          "fn": 262,
+          "recallBySize": {
+            "3 sigma": 0.017699115044247787,
+            "4 sigma": 0.18,
+            "6 sigma": 0.5339805825242718,
+            "8 sigma": 0.7666666666666667
+          },
+          "cleanSeriesWithAnyAlert": 0.05454545454545454,
+          "falseAlertsPer100Days": 0.027777777777777776
+        },
+        "8": {
+          "precision": 1.0,
+          "recall": 0.17733990147783252,
+          "f1": 0.301255230125523,
+          "tp": 72,
+          "fp": 0,
+          "fn": 334,
+          "recallBySize": {
+            "3 sigma": 0.0,
+            "4 sigma": 0.03,
+            "6 sigma": 0.2815533980582524,
+            "8 sigma": 0.4444444444444444
+          },
+          "cleanSeriesWithAnyAlert": 0.0,
+          "falseAlertsPer100Days": 0.0
+        }
+      },
+      "zscore": {
+        "3": {
+          "precision": 0.2783687943262411,
+          "recall": 0.3866995073891626,
+          "f1": 0.3237113402061855,
+          "tp": 157,
+          "fp": 407,
+          "fn": 249,
+          "recallBySize": {
+            "3 sigma": 0.10619469026548672,
+            "4 sigma": 0.27,
+            "6 sigma": 0.5533980582524272,
+            "8 sigma": 0.6777777777777778
+          },
+          "cleanSeriesWithAnyAlert": 0.21818181818181817,
+          "falseAlertsPer100Days": 1.1305555555555555
+        },
+        "4": {
+          "precision": 0.5782312925170068,
+          "recall": 0.20935960591133004,
+          "f1": 0.3074141048824593,
+          "tp": 85,
+          "fp": 62,
+          "fn": 321,
+          "recallBySize": {
+            "3 sigma": 0.0,
+            "4 sigma": 0.11,
+            "6 sigma": 0.2815533980582524,
+            "8 sigma": 0.5
+          },
+          "cleanSeriesWithAnyAlert": 0.01818181818181818,
+          "falseAlertsPer100Days": 0.17222222222222222
+        },
+        "5": {
+          "precision": 0.9285714285714286,
+          "recall": 0.12807881773399016,
+          "f1": 0.22510822510822512,
+          "tp": 52,
+          "fp": 4,
+          "fn": 354,
+          "recallBySize": {
+            "3 sigma": 0.0,
+            "4 sigma": 0.02,
+            "6 sigma": 0.1941747572815534,
+            "8 sigma": 0.3333333333333333
+          },
+          "cleanSeriesWithAnyAlert": 0.0,
+          "falseAlertsPer100Days": 0.011111111111111112
+        },
+        "6": {
+          "precision": 1.0,
+          "recall": 0.07635467980295567,
+          "f1": 0.14187643020594964,
+          "tp": 31,
+          "fp": 0,
+          "fn": 375,
+          "recallBySize": {
+            "3 sigma": 0.0,
+            "4 sigma": 0.0,
+            "6 sigma": 0.0970873786407767,
+            "8 sigma": 0.23333333333333334
+          },
+          "cleanSeriesWithAnyAlert": 0.0,
+          "falseAlertsPer100Days": 0.0
+        },
+        "8": {
+          "precision": 1.0,
+          "recall": 0.024630541871921183,
+          "f1": 0.04807692307692307,
+          "tp": 10,
+          "fp": 0,
+          "fn": 396,
+          "recallBySize": {
+            "3 sigma": 0.0,
+            "4 sigma": 0.0,
+            "6 sigma": 0.009708737864077669,
+            "8 sigma": 0.1
+          },
+          "cleanSeriesWithAnyAlert": 0.0,
+          "falseAlertsPer100Days": 0.0
+        }
+      },
+      "iqr": {
+        "3": {
+          "precision": 0.5650557620817844,
+          "recall": 0.37438423645320196,
+          "f1": 0.45037037037037037,
+          "tp": 152,
+          "fp": 117,
+          "fn": 254,
+          "recallBySize": {
+            "3 sigma": 0.10619469026548672,
+            "4 sigma": 0.26,
+            "6 sigma": 0.5242718446601942,
+            "8 sigma": 0.6666666666666666
+          },
+          "cleanSeriesWithAnyAlert": 0.23636363636363636,
+          "falseAlertsPer100Days": 0.325
+        },
+        "4": {
+          "precision": 0.890625,
+          "recall": 0.28078817733990147,
+          "f1": 0.42696629213483145,
+          "tp": 114,
+          "fp": 14,
+          "fn": 292,
+          "recallBySize": {
+            "3 sigma": 0.035398230088495575,
+            "4 sigma": 0.18,
+            "6 sigma": 0.4368932038834951,
+            "8 sigma": 0.5222222222222223
+          },
+          "cleanSeriesWithAnyAlert": 0.03636363636363636,
+          "falseAlertsPer100Days": 0.03888888888888889
+        },
+        "5": {
+          "precision": 0.9166666666666666,
+          "recall": 0.1625615763546798,
+          "f1": 0.27615062761506276,
+          "tp": 66,
+          "fp": 6,
+          "fn": 340,
+          "recallBySize": {
+            "3 sigma": 0.0,
+            "4 sigma": 0.1,
+            "6 sigma": 0.22330097087378642,
+            "8 sigma": 0.36666666666666664
+          },
+          "cleanSeriesWithAnyAlert": 0.0,
+          "falseAlertsPer100Days": 0.016666666666666666
+        },
+        "6": {
+          "precision": 0.9565217391304348,
+          "recall": 0.10837438423645321,
+          "f1": 0.19469026548672566,
+          "tp": 44,
+          "fp": 2,
+          "fn": 362,
+          "recallBySize": {
+            "3 sigma": 0.0,
+            "4 sigma": 0.03,
+            "6 sigma": 0.17475728155339806,
+            "8 sigma": 0.25555555555555554
+          },
+          "cleanSeriesWithAnyAlert": 0.0,
+          "falseAlertsPer100Days": 0.005555555555555556
+        },
+        "8": {
+          "precision": 1.0,
+          "recall": 0.06403940886699508,
+          "f1": 0.12037037037037038,
+          "tp": 26,
+          "fp": 0,
+          "fn": 380,
+          "recallBySize": {
+            "3 sigma": 0.0,
+            "4 sigma": 0.0,
+            "6 sigma": 0.08737864077669903,
+            "8 sigma": 0.18888888888888888
+          },
+          "cleanSeriesWithAnyAlert": 0.0,
+          "falseAlertsPer100Days": 0.0
+        }
+      },
+      "rolling": {
+        "3": {
+          "precision": 0.6129032258064516,
+          "recall": 0.4211822660098522,
+          "f1": 0.4992700729927007,
+          "tp": 171,
+          "fp": 108,
+          "fn": 235,
+          "recallBySize": {
+            "3 sigma": 0.1504424778761062,
+            "4 sigma": 0.29,
+            "6 sigma": 0.6019417475728155,
+            "8 sigma": 0.7
+          },
+          "cleanSeriesWithAnyAlert": 0.2545454545454545,
+          "falseAlertsPer100Days": 0.3
+        },
+        "4": {
+          "precision": 0.8898305084745762,
+          "recall": 0.25862068965517243,
+          "f1": 0.40076335877862596,
+          "tp": 105,
+          "fp": 13,
+          "fn": 301,
+          "recallBySize": {
+            "3 sigma": 0.02654867256637168,
+            "4 sigma": 0.16,
+            "6 sigma": 0.4174757281553398,
+            "8 sigma": 0.4777777777777778
+          },
+          "cleanSeriesWithAnyAlert": 0.0,
+          "falseAlertsPer100Days": 0.03611111111111111
+        },
+        "5": {
+          "precision": 0.95,
+          "recall": 0.14039408866995073,
+          "f1": 0.24463519313304719,
+          "tp": 57,
+          "fp": 3,
+          "fn": 349,
+          "recallBySize": {
+            "3 sigma": 0.0,
+            "4 sigma": 0.03,
+            "6 sigma": 0.2621359223300971,
+            "8 sigma": 0.3
+          },
+          "cleanSeriesWithAnyAlert": 0.0,
+          "falseAlertsPer100Days": 0.008333333333333333
+        },
+        "6": {
+          "precision": 0.9534883720930233,
+          "recall": 0.10098522167487685,
+          "f1": 0.18262806236080179,
+          "tp": 41,
+          "fp": 2,
+          "fn": 365,
+          "recallBySize": {
+            "3 sigma": 0.0,
+            "4 sigma": 0.01,
+            "6 sigma": 0.17475728155339806,
+            "8 sigma": 0.24444444444444444
+          },
+          "cleanSeriesWithAnyAlert": 0.0,
+          "falseAlertsPer100Days": 0.005555555555555556
+        },
+        "8": {
+          "precision": 0.9411764705882353,
+          "recall": 0.03940886699507389,
+          "f1": 0.0756501182033097,
+          "tp": 16,
+          "fp": 1,
+          "fn": 390,
+          "recallBySize": {
+            "3 sigma": 0.0,
+            "4 sigma": 0.0,
+            "6 sigma": 0.05825242718446602,
+            "8 sigma": 0.1111111111111111
+          },
+          "cleanSeriesWithAnyAlert": 0.0,
+          "falseAlertsPer100Days": 0.002777777777777778
+        }
+      }
+    }
+  },
+  "seconds": 42.0
+}

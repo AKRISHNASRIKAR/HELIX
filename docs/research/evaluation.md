@@ -9,6 +9,11 @@ tests check the analytics, and `tests/evaluation/` runs the full end-to-end
 evaluation against a live local stack. This document records the approach;
 the latest numbers are in [evaluation-results.md](./evaluation-results.md).
 
+That harness proves the pipeline works on a scenario we designed. Accuracy on
+data we did not design (public datasets, baselines, a held-out test set) is
+measured by `tests/benchmarks`; results in
+[benchmark-results.md](./benchmark-results.md).
+
 ## The harness (`tests/evaluation`)
 
 `run_eval.py` signs up a throwaway user, uploads `orders.csv`, connects the
