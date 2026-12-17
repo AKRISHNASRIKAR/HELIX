@@ -52,6 +52,12 @@ Injected ground truth (all dates are UTC days of `created_at`):
    Thursday; completed-only revenue drops further (~50%) because of (2).
 2. **2026-10-08 and 2026-10-09: refund spike.** The refund rate jumps from
    ~3% to ~18% (realised 21% and 18%).
+3. **2026-09-18: a second, unrelated revenue drop.** Only 10% of that day's
+   `enterprise` orders exist; other segments are untouched. Revenue lands
+   ~25% below a normal Friday. No deploy falls within three days and no
+   incident ticket was opened that day, so the expected answer names the
+   enterprise segment and no deploy. It uses its own random stream, so every
+   other day is unchanged.
 
 Intended root cause for investigations: a web checkout incident on
 2026-10-08, visible as the revenue drop concentrated in `channel = web`, with
