@@ -6,6 +6,7 @@ import { Panel } from '../../../components/panel';
 import { EmptyState, Notice, PageHeader, buttonClass } from '../../../components/ui';
 import { CountUp, SpotlightCard, Stagger } from '../../../components/motion';
 import { SOURCE_LABEL, SourceIcon, SourceTile } from '../../../components/brand/source-icon';
+import { RESULTS } from '../../../lib/evaluation';
 
 export const metadata = { title: 'Data sources · HELIX' };
 
@@ -66,7 +67,58 @@ export default async function DataSourcesPage() {
           </Stagger>
         </>
       )}
+
+      <PublicDatasets />
     </main>
+  );
+}
+
+/** The public datasets HELIX was measured on (from the benchmark results). */
+function PublicDatasets() {
+  const datasets = RESULTS.datasets;
+  return (
+    <Panel
+      title="Public datasets"
+      subtitle="Real, citable data HELIX is measured on. The Demo store data is generated."
+      action={
+        <Link href="/evaluation" className="whitespace-nowrap text-xs text-[var(--text-secondary)] underline-offset-2 hover:text-[var(--text-primary)] hover:underline">
+          See accuracy
+        </Link>
+      }
+    >
+      <ul className="divide-y divide-[var(--grid)]">
+        {datasets.map((d) => (
+          <li key={d.name} className="grid gap-1 py-3 sm:grid-cols-[1.4fr_1fr_1fr] sm:items-baseline sm:gap-4">
+            <div>
+              <p className="text-sm font-medium">
+                {d.name}
+                <span
+                  className={`ml-2 rounded-full border px-1.5 py-px text-[10px] font-medium ${
+                    d.kind === 'Real'
+                      ? 'border-[var(--border-strong)] text-[var(--text-primary)]'
+                      : 'border-[var(--border)] text-[var(--text-muted)]'
+                  }`}
+                >
+                  {d.kind}
+                </span>
+              </p>
+              <p className="mt-0.5 text-xs text-[var(--text-muted)]">{d.size}</p>
+            </div>
+            <p className="text-xs text-[var(--text-secondary)]">{d.usedFor}</p>
+            <p className="font-mono text-[11px] text-[var(--text-muted)] sm:text-right">
+              {d.url ? (
+                <a href={d.url} target="_blank" rel="noreferrer" className="underline decoration-[var(--border-strong)] underline-offset-2 hover:text-[var(--text-primary)]">
+                  {d.source}
+                </a>
+              ) : (
+                d.source
+              )}
+              <span className="ml-2 font-sans">{d.licence}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </Panel>
   );
 }
 
