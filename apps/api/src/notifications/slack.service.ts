@@ -12,6 +12,17 @@ export interface SlackNotice {
 
 export type SlackScope = 'all' | 'autonomous' | 'off';
 
+/** What the app may show about the Slack connection. Never includes the webhook URL. */
+export interface SlackStatus {
+  /** A webhook URL is set. */
+  configured: boolean;
+  /** Configured and SLACK_NOTIFY is not off. */
+  enabled: boolean;
+  scope: SlackScope;
+  /** The most recent delivery attempt since the API started, if any. */
+  lastDelivery: { ok: boolean; at: string; status: number | null } | null;
+}
+
 const SLACK_TIMEOUT_MS = 5_000;
 
 /** Which notice types reach Slack: monitor-opened runs only, or every run outcome. */
@@ -57,6 +68,7 @@ export class SlackService {
   private readonly webhookUrl: string | null;
   private readonly scope: SlackScope;
   private readonly webAppUrl: string;
+  private lastDelivery: SlackStatus['lastDelivery'] = null;
 
   constructor(@Optional() config?: ConfigService<ApiEnv, true>) {
     this.webhookUrl = config?.get('SLACK_WEBHOOK_URL', { infer: true }) || null;
@@ -66,6 +78,35 @@ export class SlackService {
 
   get enabled(): boolean {
     return this.webhookUrl !== null && this.scope !== 'off';
+  }
+
+  status(): SlackStatus {
+    return {
+      configured: this.webhookUrl !== null,
+      enabled: this.enabled,
+      scope: this.scope,
+      lastDelivery: this.lastDelivery,
+    };
+  }
+
+  /**
+   * Posts a one-off test message, whatever the notice scope, so a person can
+   * see the channel receive it. False when no webhook is configured.
+   */
+  sendTest(): Promise<boolean> {
+    if (!this.webhookUrl) return Promise.resolve(false);
+    return this.send(
+      this.webhookUrl,
+      slackPayload(
+        {
+          type: 'slack.test',
+          title: 'Test alert',
+          body: 'Slack alerts from HELIX are connected. Sent from the Data sources page.',
+          link: '/data-sources',
+        },
+        this.webAppUrl,
+      ),
+    );
   }
 
   /** Fire and forget. Returns the send promise so tests can await it. */
@@ -84,6 +125,7 @@ export class SlackService {
         body: JSON.stringify(payload),
         signal: AbortSignal.timeout(SLACK_TIMEOUT_MS),
       });
+      this.lastDelivery = { ok: res.ok, at: new Date().toISOString(), status: res.status };
       if (!res.ok) {
         // The webhook URL is a secret: log the status only.
         this.logger.warn(`Slack webhook answered ${res.status}; alert not delivered.`);
@@ -92,6 +134,7 @@ export class SlackService {
       return true;
     } catch (err) {
       const e = err as Error;
+      this.lastDelivery = { ok: false, at: new Date().toISOString(), status: null };
       const reason = e.name === 'TimeoutError' ? `timed out after ${SLACK_TIMEOUT_MS}ms` : e.name;
       this.logger.warn(`Slack webhook unreachable (${reason}); alert not delivered.`);
       return false;

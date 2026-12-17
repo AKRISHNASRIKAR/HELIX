@@ -30,6 +30,19 @@ const KNOWN_AGENTS: RuntimeAgent[] = [
   { type: AgentType.PRODUCT, name: 'Product', status: 'UNAVAILABLE', capabilities: [] },
 ];
 
+/**
+ * How an agent says a question is out of scope for the connected data (see
+ * helix_agent_analytics.planner). Declining such a question is the right
+ * outcome, so it counts as a success in the agent's success rate.
+ */
+export const DECLINED_PREFIX = "HELIX can't answer this from the connected data";
+
+/** A finished task that did its job: it succeeded, or it correctly declined. */
+export function taskSucceeded(t: { status: AgentTaskStatus; error?: string | null }): boolean {
+  if (t.status === AgentTaskStatus.SUCCEEDED) return true;
+  return t.status === AgentTaskStatus.FAILED && (t.error ?? '').startsWith(DECLINED_PREFIX);
+}
+
 const FINISHED: AgentTaskStatus[] = [
   AgentTaskStatus.SUCCEEDED,
   AgentTaskStatus.FAILED,
@@ -57,7 +70,7 @@ export class AgentsService {
 
     const tasks = await this.prisma.agentTask.findMany({
       where: { investigation: { organizationId } },
-      select: { agentType: true, status: true, startedAt: true, completedAt: true },
+      select: { agentType: true, status: true, error: true, startedAt: true, completedAt: true },
     });
     const stats = new Map<
       string,
@@ -67,7 +80,7 @@ export class AgentsService {
       const s = stats.get(t.agentType) ?? { tasks: 0, finished: 0, ok: 0, totalMs: 0, timed: 0 };
       s.tasks++;
       if (FINISHED.includes(t.status)) s.finished++;
-      if (t.status === AgentTaskStatus.SUCCEEDED) s.ok++;
+      if (taskSucceeded(t)) s.ok++;
       if (t.startedAt && t.completedAt) {
         s.totalMs += t.completedAt.getTime() - t.startedAt.getTime();
         s.timed++;

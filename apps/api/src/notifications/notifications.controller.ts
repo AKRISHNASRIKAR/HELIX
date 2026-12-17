@@ -7,6 +7,7 @@ import { ApiQueries, CurrentUser, ZodQuery } from '../common/decorators';
 import type { AuthUser } from '../common/types';
 import { UuidPipe } from '../common/uuid-param.pipe';
 import { NotificationsService } from './notifications.service';
+import { SlackService, type SlackStatus } from './slack.service';
 
 const ListQuerySchema = z.object({
   unread: z
@@ -19,7 +20,10 @@ const ListQuerySchema = z.object({
 @ApiBearerAuth()
 @Controller('notifications')
 export class NotificationsController {
-  constructor(private readonly notifications: NotificationsService) {}
+  constructor(
+    private readonly notifications: NotificationsService,
+    private readonly slack: SlackService,
+  ) {}
 
   @Get()
   @ApiOperation({ summary: "Current user's notifications, newest first (max 100)" })
@@ -35,6 +39,21 @@ export class NotificationsController {
   @ApiOperation({ summary: "Number of the current user's unread notifications (all orgs)" })
   async unreadCount(@CurrentUser() user: AuthUser): Promise<{ count: number }> {
     return { count: await this.notifications.unreadCount(user.id) };
+  }
+
+  @Get('slack')
+  @ApiOperation({ summary: 'Whether Slack alerts are on, which runs they cover and how the last delivery went' })
+  slackStatus(): SlackStatus {
+    return this.slack.status();
+  }
+
+  @Post('slack/test')
+  @HttpCode(200)
+  @ApiOperation({ summary: 'Post a test message to the Slack channel' })
+  @Audit({ action: 'notification.slack_test', resourceType: 'notification', resourceId: () => null })
+  async slackTest(): Promise<{ delivered: boolean; status: SlackStatus }> {
+    const delivered = await this.slack.sendTest();
+    return { delivered, status: this.slack.status() };
   }
 
   @Post('read-all')

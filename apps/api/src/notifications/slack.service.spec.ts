@@ -136,3 +136,34 @@ describe('SlackService', () => {
     ).resolves.toBe(false);
   });
 });
+
+describe('SlackService status and test alert', () => {
+  const makeConfig = (values: Record<string, string | undefined>) =>
+    ({ get: (key: string) => values[key] }) as unknown as ConstructorParameters<typeof SlackService>[0];
+  const realFetch = global.fetch;
+  afterEach(() => {
+    global.fetch = realFetch;
+  });
+
+  it('reports off and never exposes the webhook URL', () => {
+    const status = new SlackService(makeConfig({ SLACK_NOTIFY: 'all' })).status();
+    expect(status).toEqual({ configured: false, enabled: false, scope: 'all', lastDelivery: null });
+  });
+
+  it('records the last delivery of a test alert without leaking the URL', async () => {
+    const url = 'https://hooks.slack.example/services/SECRET';
+    global.fetch = jest.fn().mockResolvedValue({ ok: true, status: 200 }) as unknown as typeof fetch;
+    const slack = new SlackService(makeConfig({ SLACK_WEBHOOK_URL: url, SLACK_NOTIFY: 'autonomous' }));
+    await expect(slack.sendTest()).resolves.toBe(true);
+    const status = slack.status();
+    expect(status).toMatchObject({ configured: true, enabled: true, scope: 'autonomous' });
+    expect(status.lastDelivery).toMatchObject({ ok: true, status: 200 });
+    expect(JSON.stringify(status)).not.toContain('SECRET');
+  });
+
+  it('does not send a test alert when no webhook is set', async () => {
+    global.fetch = jest.fn() as unknown as typeof fetch;
+    await expect(new SlackService(makeConfig({})).sendTest()).resolves.toBe(false);
+    expect(global.fetch).not.toHaveBeenCalled();
+  });
+});
