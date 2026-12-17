@@ -108,7 +108,7 @@ export interface ForecastRequest {
   aggregation: string;
   filter?: EngineFilter | null;
   horizon?: number;
-  method?: 'auto' | 'ets' | 'arima';
+  method?: 'auto' | 'ets' | 'arima' | 'seasonal_mean' | 'combined';
 }
 
 export interface ForecastResponse {

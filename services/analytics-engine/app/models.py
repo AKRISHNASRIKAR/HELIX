@@ -75,7 +75,7 @@ class AnomalyRequest(SeriesSpec):
 
 class ForecastRequest(SeriesSpec):
     horizon: int = Field(14, ge=1, le=365)
-    method: Literal["auto", "ets", "arima"] = "auto"
+    method: Literal["auto", "ets", "arima", "seasonal_mean", "combined"] = "auto"
 
 
 class AggSpec(CamelModel):

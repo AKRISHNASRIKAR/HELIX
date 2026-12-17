@@ -70,3 +70,19 @@ def test_rejects_bad_input():
         forecast(_weekly_series(), method="prophet")
     with pytest.raises(ValueError):
         forecast(_weekly_series(), horizon=0)
+
+
+def test_seasonal_mean_repeats_weekday_profile_and_is_an_auto_candidate():
+    import numpy as np
+    from helix_forecasting import forecast
+
+    week = np.array([100.0, 110, 105, 95, 90, 40, 30])
+    rng = np.random.default_rng(1)
+    y = np.tile(week, 10) + rng.normal(0, 1, 70)
+    result = forecast(y, horizon=14, method="seasonal_mean")
+    assert result.method_used == "seasonal_mean"
+    assert np.allclose(result.mean[:7], result.mean[7:])
+    assert np.all(result.lower < result.mean) and np.all(result.mean < result.upper)
+    assert abs(result.mean[5] - 40) < 2
+    auto = forecast(y, horizon=14)
+    assert "seasonal_mean" in auto.description
