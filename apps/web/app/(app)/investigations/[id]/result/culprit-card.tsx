@@ -3,7 +3,7 @@
 import { CulpritAvatar, FIX_STEP_LABEL, FixStepIcon } from '../../../../../components/culprit';
 import { EASE, Stagger, motion } from '../../../../../components/motion';
 import { useReducedMotion } from 'motion/react';
-import { culpritChange, utcClock, utcShortDay, type Culprit } from '../../../../../lib/trace';
+import { culpritChange, utcClock, utcShortDay, type Culprit, type IncidentTicket } from '../../../../../lib/trace';
 
 interface Mark {
   key: string;
@@ -21,10 +21,13 @@ interface Mark {
 export function CulpritCard({
   culprit,
   broke,
+  tickets = [],
 }: {
   culprit: Culprit;
   /** The metric break from the root cause story, e.g. { label: 'Revenue -39.4%', date: '2026-10-08' }. */
   broke: { label: string; date: string } | null;
+  /** Issue-tracker tickets about this change, opened on the anomaly day. */
+  tickets?: IncidentTicket[];
 }) {
   const reduce = useReducedMotion();
   const who = culprit.author ?? culpritChange(culprit);
@@ -128,6 +131,34 @@ export function CulpritCard({
             )}
             {culprit.environment && <span className="text-[var(--text-muted)]">{culprit.environment}</span>}
           </div>
+          {tickets.length > 0 && (
+            <div className="mt-4">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                Reported in the issue tracker
+              </p>
+              <ul className="mt-2 space-y-1.5">
+                {tickets.map((t) => (
+                  <li key={t.key} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2">
+                    <p className="flex flex-wrap items-center gap-2 text-[11px]">
+                      <span className="font-mono font-medium text-[var(--text-primary)]">{t.key}</span>
+                      {t.priority && (
+                        <span className="rounded-full border border-[var(--border-strong)] px-2 py-0.5 text-[var(--text-secondary)]">
+                          {t.priority}
+                        </span>
+                      )}
+                      <span className="text-[var(--text-muted)]">
+                        opened {[utcShortDay(t.openedAt), utcClock(t.openedAt)].filter(Boolean).join(', ')}
+                        {t.minutesAfterDeploy != null &&
+                          t.minutesAfterDeploy < 120 &&
+                          `, ${t.minutesAfterDeploy} min after this deploy`}
+                      </span>
+                    </p>
+                    {t.summary && <p className="mt-1 text-[12px] leading-snug text-[var(--text-primary)]">{t.summary}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
         {/* How to fix */}

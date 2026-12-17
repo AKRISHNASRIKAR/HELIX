@@ -1711,3 +1711,53 @@ export function parseCausedBy(text: string | null | undefined): CausedByParts | 
     after: (m[2] && tail ? `${tail} (${m[2]})` : tail) + text.slice(end),
   };
 }
+
+/** An issue-tracker ticket (Jira-style) opened on the anomaly day, from `incident_report` evidence. */
+export interface IncidentTicket {
+  key: string;
+  summary: string | null;
+  priority: string | null;
+  component: string | null;
+  openedAt: string | null;
+  resolvedAt: string | null;
+  /** Minutes between the culprit deploy and the ticket, when the agent linked them. */
+  minutesAfterDeploy: number | null;
+  /** The deploy the agent linked it to ("web-checkout v2.14.0"), if any. */
+  deploy: string | null;
+}
+
+/**
+ * Tickets the Product agent recorded as `incident_report` evidence, oldest
+ * first. With a culprit, only tickets about the culprit's service (linked to
+ * its deploy or naming it as the component) are returned.
+ */
+export function readIncidents(trace: InvestigationTrace, culprit: Culprit | null = null): IncidentTicket[] {
+  const out: IncidentTicket[] = [];
+  const seen = new Set<string>();
+  for (const e of trace.evidence ?? []) {
+    if (evidenceKind(e) !== 'incident_report' || !isRecord(e.data)) continue;
+    const data = e.data;
+    const ticket = isRecord(data.ticket) ? data.ticket : {};
+    const labels = isRecord(ticket.labels) ? ticket.labels : {};
+    const deploy = isRecord(data.deploy) ? data.deploy : null;
+    const key = asString(data.key) ?? asString(labels.key);
+    if (!key || seen.has(key)) continue;
+    const component = asString(labels.component);
+    if (culprit?.service) {
+      const linked = deploy && asString(deploy.service) === culprit.service;
+      if (!linked && component !== culprit.service) continue;
+    }
+    seen.add(key);
+    out.push({
+      key,
+      summary: asString(labels.summary) ?? asString(labels.title),
+      priority: asString(labels.priority),
+      component,
+      openedAt: asString(ticket.time),
+      resolvedAt: asString(labels.resolved_at),
+      minutesAfterDeploy: asNumber(data.minutesAfterDeploy),
+      deploy: deploy ? [asString(deploy.service), asString(deploy.version)].filter(Boolean).join(' ') || null : null,
+    });
+  }
+  return out.sort((a, b) => (a.openedAt ?? '').localeCompare(b.openedAt ?? ''));
+}

@@ -36,6 +36,17 @@ export const ApiEnvSchema = BaseEnvSchema.extend({
   HELIX_MONITOR_INTERVAL_MS: z.coerce.number().int().min(0).default(900_000),
   // Cap on monitor-opened (ANOMALY_DETECTED) investigations per org per 24h.
   HELIX_MONITOR_MAX_PER_DAY: z.coerce.number().int().min(0).default(5),
+
+  // Slack alerts: investigation notices mirrored to a channel through an
+  // incoming webhook. Unset = off. SLACK_NOTIFY picks which notices go out.
+  SLACK_WEBHOOK_URL: z
+    .string()
+    .url()
+    .refine((v) => v.startsWith('https://') || /^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(v), {
+      message: 'must be an https URL (http only for localhost)',
+    })
+    .optional(),
+  SLACK_NOTIFY: z.enum(['all', 'autonomous', 'off']).default('all'),
 }).superRefine((env, ctx) => {
   if (env.NODE_ENV !== 'production') return;
   if (env.JWT_SECRET === DEV_JWT_SECRET) {

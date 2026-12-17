@@ -1,6 +1,7 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, Optional } from '@nestjs/common';
 import type { Notification } from '@helix/database';
 import { PrismaService } from '../prisma/prisma.service';
+import { SlackService } from './slack.service';
 
 export interface CreateNotification {
   userId: string;
@@ -14,10 +15,15 @@ export interface CreateNotification {
 /** Per-user in-app notifications. Always filtered by the JWT user, never by input. */
 @Injectable()
 export class NotificationsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Optional() private readonly slack?: SlackService,
+  ) {}
 
-  create(input: CreateNotification): Promise<Notification> {
-    return this.prisma.notification.create({ data: input });
+  async create(input: CreateNotification): Promise<Notification> {
+    const created = await this.prisma.notification.create({ data: input });
+    void this.slack?.post(input);
+    return created;
   }
 
   /** Sends the same notice to every member of the organization (all roles). Returns how many. */
@@ -33,6 +39,8 @@ export class NotificationsService {
     const res = await this.prisma.notification.createMany({
       data: members.map((m) => ({ ...input, userId: m.userId, organizationId })),
     });
+    // One Slack message per notice, not one per member.
+    void this.slack?.post(input);
     return res.count;
   }
 

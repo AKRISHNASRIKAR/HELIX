@@ -31,6 +31,15 @@ class NoUsableDatasetError(Exception):
     """Raised when no connected table can answer the question."""
 
 
+class UnanswerableQuestionError(NoUsableDatasetError):
+    """The question asks for something the connected data cannot answer.
+
+    HELIX says so instead of answering a different question: a user question
+    that names no measurable metric, names one the data does not hold, or names
+    a day outside the data never falls back to the biggest revenue anomaly.
+    """
+
+
 @dataclass(frozen=True)
 class MetricIntent:
     """What the question is about, independent of any concrete table."""
@@ -78,6 +87,31 @@ _KEYWORDS: list[tuple[str, str]] = [
     (r"revenue|sales|\bgmv\b|income|turnover|earnings|bookings", "revenue"),
     (r"\border(s)?\b|order\s+volume|\bvolume\b|transactions?|purchases?", "orders"),
     (r"customers?|buyers?|\busers?\b|clients?", "customers"),
+]
+
+#: Plain-language list of what a question can ask about (shown when it cannot be answered).
+SUPPORTED_METRICS_TEXT = (
+    "revenue, orders, refunds, refund rate, refunded amount, average order value "
+    "or active customers"
+)
+
+#: Business measures HELIX cannot compute from order data. A question whose
+#: subject is one of these is unanswerable, even when it also contains a
+#: supported word ("customer satisfaction" is not "customers").
+_UNSUPPORTED: list[tuple[str, str]] = [
+    (r"(customer\s+)?satisfaction|\bcsat\b|\bnps\b|net\s+promoter|sentiment|\bratings?\b"
+     r"|\breviews?\b", "customer satisfaction or ratings"),
+    (r"\bhead\s*count|\bemployees?\b|\bstaff\b|\bhiring\b|\bhires?\b|\bsalar(y|ies)\b|\bpayroll\b"
+     r"|\battrition\b", "headcount or staff"),
+    (r"\bchurn\w*|\bretention\b", "churn or retention"),
+    (r"\bconversions?\b|\bconversion\s+rate", "conversion rate"),
+    (r"\btraffic\b|\bsessions?\b|\bvisits?\b|\bvisitors?\b|page\s*views?|\bclicks?\b"
+     r"|\bimpressions?\b|\bsign[\s-]?ups?\b", "traffic or sign-ups"),
+    (r"\blatency\b|\buptime\b|\bdowntime\b|response\s+times?|error\s+rates?",
+     "service latency or errors"),
+    (r"\bprofits?\b|\bprofitability\b|\bmargins?\b|\bcosts?\b|\bexpenses?\b|\bspend(ing)?\b|\bcogs\b",
+     "profit, margins or costs"),
+    (r"\binventory\b|\bstock\s+levels?\b|\bout\s+of\s+stock\b", "inventory"),
 ]
 
 _FORECAST_RE = re.compile(
@@ -170,6 +204,9 @@ class AnalysisPlan:
     #: resolved to once the series is known (None when no day was named).
     date_hint: tuple[int | None, int, int] | None = None
     target_date: str | None = None
+    #: A person's question (not a monitor trigger): when it names a day the data
+    #: does not cover, say so instead of explaining another day.
+    strict: bool = False
 
     def summary(self) -> dict[str, Any]:
         """JSON-safe description stored in task.result for auditability."""
@@ -204,6 +241,29 @@ def detect_intent(text: str) -> MetricIntent | None:
         if best is None or candidate < best:
             best = candidate
     return INTENTS[best[2]] if best else None
+
+
+def unsupported_subject(text: str) -> str | None:
+    """What the question asks about when that is a measure HELIX cannot compute.
+
+    Only counts when the unsupported measure comes no later than the first
+    supported metric word, so "revenue fell while costs rose" is still about
+    revenue but "customer satisfaction" is not about customers.
+    """
+    supported = [
+        m.start() for pattern, _ in _KEYWORDS if (m := re.search(pattern, text, re.IGNORECASE))
+    ]
+    first_supported = min(supported) if supported else None
+    best: tuple[int, str] | None = None
+    for pattern, label in _UNSUPPORTED:
+        match = re.search(pattern, text, re.IGNORECASE)
+        if match and (best is None or match.start() < best[0]):
+            best = (match.start(), label)
+    if best is None:
+        return None
+    if first_supported is not None and first_supported < best[0]:
+        return None
+    return best[1]
 
 
 def wants_forecast(text: str) -> bool:
@@ -374,20 +434,50 @@ _FALLBACK_INTENTS = ("revenue", "orders")
 
 
 def plan_analysis(
-    question: str, data_sources: list[DataSourceContext], objective: str = ""
+    question: str,
+    data_sources: list[DataSourceContext],
+    objective: str = "",
+    *,
+    strict: bool = False,
 ) -> AnalysisPlan:
-    """Build the AnalysisPlan for `question`. Raises NoUsableDatasetError."""
+    """Build the AnalysisPlan for `question`. Raises NoUsableDatasetError.
+
+    `strict` is for a person's question (not a monitor trigger). Then a question
+    about a measure HELIX cannot compute, one that names no metric, or one whose
+    metric no connected table holds raises UnanswerableQuestionError instead of
+    falling back to revenue: answering a different question with high
+    confidence is worse than saying it cannot be answered.
+    """
     text = f"{question}\n{objective}"
     reasoning: list[str] = []
 
-    requested = detect_intent(question) or detect_intent(objective)
+    if strict:
+        subject = unsupported_subject(question)
+        if subject is not None:
+            raise UnanswerableQuestionError(
+                f"HELIX can't answer this from the connected data: the question is about "
+                f"{subject}, which these sources do not measure. Ask about "
+                f"{SUPPORTED_METRICS_TEXT}."
+            )
+        requested = detect_intent(question)
+        if requested is None:
+            raise UnanswerableQuestionError(
+                "HELIX can't answer this from the connected data: the question does not name "
+                f"a metric it can measure. Ask about {SUPPORTED_METRICS_TEXT}, for example "
+                "\"Why did revenue drop last week?\"."
+            )
+    else:
+        requested = detect_intent(question) or detect_intent(objective)
     candidates: list[MetricIntent] = []
     if requested is not None:
         reasoning.append(f"Question asks about {requested.label}.")
         candidates.append(requested)
     else:
         reasoning.append("No specific metric named; defaulting to revenue, then order volume.")
-    candidates += [INTENTS[key] for key in _FALLBACK_INTENTS if INTENTS[key] not in candidates]
+    if not strict:
+        candidates += [
+            INTENTS[key] for key in _FALLBACK_INTENTS if INTENTS[key] not in candidates
+        ]
 
     if not data_sources:
         raise NoUsableDatasetError(
@@ -398,6 +488,13 @@ def plan_analysis(
     for intent in candidates:
         dataset = _choose_dataset(intent, data_sources)
         if dataset is None:
+            if strict:
+                raise UnanswerableQuestionError(
+                    f"HELIX can't answer this from the connected data: the question asks about "
+                    f"{intent.label}, but no connected table has the columns needed to "
+                    f"measure it. Ask about {SUPPORTED_METRICS_TEXT}, or connect a source "
+                    f"that records {intent.label}."
+                )
             if intent is requested:
                 reasoning.append(
                     f"No connected table has the columns needed for {intent.label}; falling back."
@@ -410,7 +507,10 @@ def plan_analysis(
             + (f", filter on '{dataset.filter['column']}'" if dataset.filter else "")
             + ")."
         )
-        forecast = wants_forecast(text)
+        # For a person's question only their words count: the Coordinator's step
+        # objective always says "forecast it if the question looks ahead", which
+        # must not make every question forward-looking.
+        forecast = wants_forecast(question if strict else text)
         if forecast:
             reasoning.append("Question is forward-looking, so a forecast is included.")
         return AnalysisPlan(
@@ -422,6 +522,7 @@ def plan_analysis(
             direction_hint=direction_hint(question),
             reasoning=reasoning,
             date_hint=date_hint(question),
+            strict=strict,
         )
 
     tables = sum(len(source.schemas) for source in data_sources)

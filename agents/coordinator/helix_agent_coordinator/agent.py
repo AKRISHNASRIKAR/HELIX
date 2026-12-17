@@ -60,6 +60,8 @@ from .synthesis import (
     RootCauseOutcome,
     build_recommendations,
     build_summary,
+    forecast_note,
+    is_forecast_question,
     overall_confidence,
     run_status,
     summary_inputs,
@@ -356,6 +358,16 @@ class CoordinatorAgent(BaseAgent):
         )
 
     @staticmethod
+    def _analytics_plan(run: _Run) -> dict[str, Any] | None:
+        """The plan the Analytics Agent stored (metric, forecast, directionHint, ...)."""
+        for task in run.tasks.values():
+            if task.agent_type == AgentType.ANALYTICS and isinstance(task.result, dict):
+                plan = task.result.get("plan")
+                if isinstance(plan, dict):
+                    return plan
+        return None
+
+    @staticmethod
     def _question_focus(
         inv: Any, run: _Run
     ) -> tuple[str | None, str | None, str | None, str | None]:
@@ -594,6 +606,16 @@ class CoordinatorAgent(BaseAgent):
             findings, evidence, synthesis_task_id=task_id, metric_key=metric_key,
             direction=direction, min_severity=min_severity, day=day,
         )
+        if inv.trigger_context is None and is_forecast_question(
+            inv.question, self._analytics_plan(run)
+        ):
+            # A look-ahead question is answered with the forecast; the past
+            # anomalies stay as supporting findings, not as "the root cause".
+            outcome.root = None
+            outcome.candidate = None
+            outcome.synthesized = False
+            outcome.note = forecast_note(findings)
+            outcome.method = f"{outcome.method}+forecast_question"
         own_evidence = [outcome.ranking_evidence]
         own_findings = [outcome.root] if outcome.synthesized and outcome.root else []
         run.evidence_by_order[step.order] = own_evidence

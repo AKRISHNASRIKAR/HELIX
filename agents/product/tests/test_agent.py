@@ -9,6 +9,7 @@ from helix_agent_analytics.testing import (
     assembled_context,
     assert_numbers_backed,
     deployments_data_source,
+    incidents_data_source,
     orders_data_source,
 )
 from helix_agent_product import ProductAgent, event_confidence
@@ -68,7 +69,7 @@ def test_metadata():
     assert [c.name for c in agent.capabilities] == ["deployment_correlation", "release_impact"]
     req = ProductAgent.context_requirements
     assert req.data_source_types == [DataSourceType.MCP, DataSourceType.GITHUB]
-    assert req.table_keywords == ["deploy", "release", "commit", "change"]
+    assert req.table_keywords == ["deploy", "release", "commit", "change", "incident", "issue"]
     assert req.semantic_types == ["datetime"]
 
 
@@ -301,3 +302,78 @@ def test_deploy_history_rules():
     assert commit_url({"commit_sha": "abc", "repo": "acme/api"}) is None
     change = change_from_event({"time": "2026-10-08T08:00:00Z", "labels": {"version": "v3"}})
     assert change["author"] is None and change["deployedAt"] == "2026-10-08T08:00:00Z"
+
+
+INCIDENT_214 = (
+    'Incident OPS-214 "Web checkout: payment step fails after address validation" (Highest '
+    "priority, web-checkout) was opened at 09:10 UTC on Thursday 2026-10-08, during the revenue "
+    "drop day, 30 minutes after the web-checkout v2.14.0 deploy; it was resolved at 06:40 UTC on "
+    "Friday 2026-10-09."
+)
+
+
+async def test_incident_tickets_on_the_drop_day_support_the_deploy(engine):
+    sources = [incidents_data_source(str(uuid4())), orders_data_source(str(uuid4()))]
+    done = await _agent(engine).execute(_task(assembled_context(
+        "PRODUCT", sources, focus_dates=["2026-10-08"], metric_keys=["revenue"],
+        direction="drop", upstream_evidence=[UPSTREAM_SEGMENT],
+    )))
+    assert done.status == AgentTaskStatus.SUCCEEDED, done.error
+    assert engine.paths() == ["/events/align"] * 3
+    incident_call = engine.requests[2][1]
+    assert incident_call["events"]["dataset"]["table"] == "incidents"
+    assert incident_call["events"]["timeColumn"] == "created_at"
+    assert incident_call["windowHoursBefore"] == 0 and incident_call["windowHoursAfter"] == 0
+
+    result = done.result
+    deploys = [f for f in result["findings"] if f["analyticsType"] == "DIAGNOSTIC"]
+    tickets = [f for f in result["findings"] if f["analyticsType"] == "DESCRIPTIVE"]
+    assert [f["statement"] for f in deploys] == [WEB_CHECKOUT, SEARCH]
+    assert tickets[0]["statement"] == INCIDENT_214
+    assert tickets[0]["confidence"] == 0.9
+    assert "OPS-215" in tickets[1]["statement"]
+    assert len(tickets) == 2
+    data = next(e for e in result["evidence"] if e["data"]["kind"] == "incident_report")["data"]
+    assert data["key"] == "OPS-214" and data["minutesAfterDeploy"] == 30
+    assert data["deploy"]["version"] == "v2.14.0"
+    # The ticket from Oct 6 is outside the anomaly day.
+    assert "OPS-207" not in json.dumps(result["findings"])
+    assert result["plan"]["incidentsTable"] == "incidents"
+    assert_numbers_backed(result)
+
+
+async def test_incident_tickets_without_a_deploy_table(engine):
+    source = incidents_data_source(str(uuid4()))
+    source["schemas"] = [t for t in source["schemas"] if t["tableName"] == "incidents"]
+    done = await _agent(engine).execute(_task(assembled_context(
+        "PRODUCT", [source, orders_data_source(str(uuid4()))], focus_dates=["2026-10-08"],
+        metric_keys=["revenue"], direction="drop",
+    )))
+    assert done.status == AgentTaskStatus.SUCCEEDED, done.error
+    statements = [f["statement"] for f in done.result["findings"]]
+    assert statements and all(s.startswith("Incident OPS-") for s in statements)
+    assert "deploy" not in statements[0]
+    assert done.result["plan"]["eventsTable"] is None
+    assert_numbers_backed(done.result)
+
+
+async def test_incident_lookup_failure_keeps_the_deploys(engine, monkeypatch):
+    import httpx
+
+    original = engine._handle
+
+    def flaky(request):
+        body = json.loads(request.content or b"{}")
+        if ((body.get("events") or {}).get("dataset") or {}).get("table") == "incidents":
+            return httpx.Response(500, json={"detail": "boom"})
+        return original(request)
+
+    monkeypatch.setattr(engine, "_handle", flaky)
+    sources = [incidents_data_source(str(uuid4())), orders_data_source(str(uuid4()))]
+    done = await _agent(engine).execute(_task(assembled_context(
+        "PRODUCT", sources, focus_dates=["2026-10-08"], metric_keys=["revenue"],
+        direction="drop",
+    )))
+    assert done.status == AgentTaskStatus.SUCCEEDED, done.error
+    assert all(f["analyticsType"] == "DIAGNOSTIC" for f in done.result["findings"])
+    assert any("Incident ticket lookup skipped" in r for r in done.result["plan"]["reasoning"])

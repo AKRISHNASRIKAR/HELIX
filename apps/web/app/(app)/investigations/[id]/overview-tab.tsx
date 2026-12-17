@@ -20,6 +20,7 @@ import {
   agentLabel,
   buildRootCauseStory,
   readCulprit,
+  readIncidents,
   contributingFindings,
   metricSeriesById,
   plannerLabel,
@@ -63,7 +64,9 @@ export function OverviewTab({
   const monitor = investigation.monitor ?? trace?.investigation.monitor ?? null;
   const autonomous = String(investigation.triggerType) === 'ANOMALY_DETECTED';
   const story = trace ? buildRootCauseStory(trace) : null;
+  const culprit = trace ? readCulprit(trace) : null;
   const series = trace ? metricSeriesById(trace) : new Map<string, MetricSeries>();
+  const answer = rootCause ? null : answerWithoutRootCause(investigation, findings);
 
   // Findings grouped by agent, in plan order (Coordinator last).
   const planOrder = new Map(steps.map((s) => [s.agentType, s.order]));
@@ -83,7 +86,19 @@ export function OverviewTab({
       {autonomous && <TriggerCard rows={triggerContextRows(triggerContext)} monitor={monitor} />}
 
       {story ? (
-        <StoryHero story={story} contributors={contributors.length} culprit={trace ? readCulprit(trace) : null} />
+        <StoryHero story={story} contributors={contributors.length} culprit={culprit} tickets={trace ? readIncidents(trace, culprit) : []} />
+      ) : !rootCause && answer ? (
+        <section
+          aria-label={answer.label}
+          className="flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-[var(--border-strong)] bg-[var(--surface)] p-6 shadow-[var(--shadow-lg)]"
+        >
+          <div className="min-w-0 flex-1">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">{answer.label}</p>
+            <p className="mt-2 text-xl font-semibold leading-snug tracking-tight sm:text-2xl">{answer.statement}</p>
+            {answer.detail && <p className="mt-2 text-sm text-[var(--text-secondary)]">{answer.detail}</p>}
+          </div>
+          {answer.confidence != null && <ConfidenceRing value={answer.confidence} />}
+        </section>
       ) : (
         rootCause && (
           <CueOnView cue="rootCause">
@@ -477,4 +492,31 @@ function FindingCard({ finding: f, series }: { finding: InvestigationFinding; se
       )}
     </article>
   );
+}
+
+/**
+ * What to lead with when there is no root cause: the reason HELIX could not
+ * answer (a question about something the data does not measure, or a day it
+ * does not cover), or the forecast for a look-ahead question.
+ */
+function answerWithoutRootCause(
+  investigation: InvestigationDetail,
+  findings: InvestigationFinding[],
+): { label: string; statement: string; detail: string | null; confidence: number | null } | null {
+  const summary = investigation.summary ?? '';
+  if (investigation.status === 'FAILED' && summary.startsWith("HELIX can't answer")) {
+    const [, reason = summary] = /^HELIX can't answer this from the connected data:\s*([\s\S]*)$/.exec(summary) ?? [];
+    const statement = reason.charAt(0).toUpperCase() + reason.slice(1);
+    return { label: "Can't answer from this data", statement, detail: null, confidence: null };
+  }
+  if (summary.startsWith('Forecast:')) {
+    const forecast = findings.find((f) => f.analyticsType === 'PREDICTIVE');
+    return {
+      label: 'Forecast',
+      statement: forecast?.statement ?? summary.replace(/^Forecast:\s*/, ''),
+      detail: forecast ? 'Analytics agent, predictive analysis. Past anomalies are listed below as context.' : null,
+      confidence: forecast?.confidence ?? null,
+    };
+  }
+  return null;
 }

@@ -50,6 +50,7 @@ from .formatting import (
 from .planner import (
     AnalysisPlan,
     NoUsableDatasetError,
+    UnanswerableQuestionError,
     find_table,
     pick_segment_dimensions,
     plan_analysis,
@@ -68,6 +69,19 @@ from .records import (
 from .task_context import TaskContext, parse_task_context
 
 logger = logging.getLogger(__name__)
+
+_MONTH_NAMES = (
+    "January", "February", "March", "April", "May", "June", "July", "August",
+    "September", "October", "November", "December",
+)
+
+
+def _hint_text(hint: tuple[int | None, int, int] | None) -> str:
+    """'December 1' or 'December 1, 2026' for a (year, month, day) date hint."""
+    if hint is None:
+        return "a day"
+    year, month, day = hint
+    return f"{_MONTH_NAMES[month - 1]} {day}" + (f", {year}" if year else "")
 
 CAPABILITIES = [
     AgentCapability(
@@ -140,8 +154,13 @@ class AnalyticsAgent(BaseAgent):
         plan: AnalysisPlan | None = None
         try:
             ctx = parse_task_context(task)
-            plan = plan_analysis(ctx.question, ctx.data_sources, objective=task.objective)
+            plan = plan_analysis(
+                ctx.question, ctx.data_sources, objective=task.objective,
+                strict=ctx.trigger_context is None,
+            )
             outputs = await self._run(task, ctx, plan, log)
+        except UnanswerableQuestionError as exc:
+            return self._fail(task, str(exc), log, plan, unanswerable=True)
         except (AnalyticsEngineError, NoUsableDatasetError) as exc:
             return self._fail(task, str(exc), log, plan)
         except Exception as exc:  # the BaseAgent boundary must never raise
@@ -160,12 +179,16 @@ class AnalyticsAgent(BaseAgent):
         return task
 
     def _fail(
-        self, task: AgentTask, error: str, log: ToolCallLog, plan: AnalysisPlan | None
+        self, task: AgentTask, error: str, log: ToolCallLog, plan: AnalysisPlan | None,
+        *, unanswerable: bool = False,
     ) -> AgentTask:
         task.status = AgentTaskStatus.FAILED
         task.error = error
         summary = plan.summary() if plan else None
         task.result = {"toolCalls": log.to_list(), "analysisPlan": summary, "plan": summary}
+        if unanswerable:
+            # The Coordinator reports this as "can't answer", not as a failure.
+            task.result["unanswerable"] = True
         task.completed_at = _now()
         return task
 
@@ -259,6 +282,16 @@ class AnalyticsAgent(BaseAgent):
             plan.date_hint, [str(p.get("timestamp") or "") for p in series]
         )
         if plan.target_date is None:
+            if plan.strict and not plan.forecast:
+                days = sorted(
+                    str(p.get("timestamp"))[:10] for p in series if p.get("timestamp")
+                )
+                covered = f" The data covers {days[0]} to {days[-1]}." if days else ""
+                raise UnanswerableQuestionError(
+                    "HELIX can't answer this from the connected data: the question asks about "
+                    f"{_hint_text(plan.date_hint)}, a day the {plan.intent.label} data does not "
+                    f"cover.{covered} Ask about a day inside that range."
+                )
             plan.reasoning.append(
                 "The question names a day the data does not cover, so every day was considered."
             )
@@ -455,8 +488,25 @@ class AnalyticsAgent(BaseAgent):
             f"; backtest MAPE {mape:.1f}% over {backtest.get('holdoutDays', '?')} "
             "holdout days" if mape is not None else ""
         )
+        # "Next week": the first 7 forecast days, summed for totals (revenue,
+        # orders, refunds) and averaged for means (average order value).
+        week = points[:7]
+        week_total = sum(float(p["value"]) for p in week)
+        week_mean = week_total / len(week)
+        if intent.series_aggregation in ("sum", "count"):
+            week_text = (
+                f"Over the next {len(week)} days ({format_date(week[0]['timestamp'])} to "
+                f"{format_date(week[-1]['timestamp'])}), {label} is forecast to total "
+                f"{format_value(week_total, unit)} (about {format_value(week_mean, unit)} a day). "
+            )
+        else:
+            week_text = (
+                f"Over the next {len(week)} days ({format_date(week[0]['timestamp'])} to "
+                f"{format_date(week[-1]['timestamp'])}), {label} is forecast to average "
+                f"{format_value(week_mean, unit)} a day. "
+            )
         statement = (
-            f"Daily {label} is forecast at {format_value(last['value'], unit)} on "
+            f"{week_text}Daily {label} is forecast at {format_value(last['value'], unit)} on "
             f"{format_date(last['timestamp'])}{interval}, {len(points)} days ahead using "
             f"{method_used}{accuracy}."
         )
@@ -480,6 +530,13 @@ class AnalyticsAgent(BaseAgent):
                 "methodUsed": method_used,
                 "backtest": backtest,
                 "forecast": points,
+                "nextWeek": {
+                    "days": len(week),
+                    "start": week[0]["timestamp"],
+                    "end": week[-1]["timestamp"],
+                    "total": week_total,
+                    "dailyMean": week_mean,
+                },
                 "computationMethod": metric.computation_method,
             },
             confidence=confidence,

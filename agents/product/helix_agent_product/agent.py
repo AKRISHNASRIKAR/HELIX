@@ -22,6 +22,13 @@ source in the context). Work:
    this deploy is marked rolled back. A failed history call only leaves
    `history` null (with a reasoning line); the alignment itself stands.
 
+Incident tickets (Jira-style, e.g. the MCP demo server's `incidents` table):
+tickets opened on an anomaly day whose summary or component mentions the
+affected area become `incident_report` evidence and a DESCRIPTIVE finding
+("Incident OPS-214 ... was opened at 09:10 UTC ..., 30 minutes after the
+web-checkout v2.14.0 deploy"). They support the story; a ticket reports a
+problem rather than causing it, so it is never a root-cause candidate.
+
 keywordMatch = event label words that also appear in the upstream segment
 topSlice values (e.g. "web") or the focus metric's vocabulary (revenue ->
 checkout, payment, cart, ...).
@@ -71,6 +78,8 @@ CAPABILITIES = [
 ]
 
 EVENTS_TABLE_PATTERN = re.compile(r"deploy|release|commit", re.IGNORECASE)
+#: Issue-tracker tables (Jira-style incident, bug and task tickets).
+INCIDENTS_TABLE_PATTERN = re.compile(r"incident|issue|ticket", re.IGNORECASE)
 WINDOW_HOURS_BEFORE = 24.0
 WINDOW_HOURS_AFTER = 24.0
 MAX_EVENTS_PER_DAY = 3
@@ -258,6 +267,21 @@ def find_events_table(
     return None
 
 
+def find_incidents_table(
+    data_sources: list[DataSourceContext],
+) -> tuple[DataSourceContext, TableSchema, str] | None:
+    """(source, table, time column) of the first incident/issue table, MCP sources first."""
+    ordered = sorted(data_sources, key=lambda s: s.type != DataSourceType.MCP)
+    for source in ordered:
+        for table in source.schemas:
+            if not INCIDENTS_TABLE_PATTERN.search(table.table_name):
+                continue
+            time_col = pick_time_column(table)
+            if time_col is not None:
+                return source, table, time_col.name
+    return None
+
+
 class ProductAgent(DomainAgent):
     agent_type = AgentType.PRODUCT
     name = "Product Agent"
@@ -268,7 +292,7 @@ class ProductAgent(DomainAgent):
     version = __version__
     context_requirements = ContextRequirements(
         dataSourceTypes=[DataSourceType.MCP, DataSourceType.GITHUB],
-        tableKeywords=["deploy", "release", "commit", "change"],
+        tableKeywords=["deploy", "release", "commit", "change", "incident", "issue"],
         semanticTypes=["datetime"],
     )
 
@@ -278,6 +302,7 @@ class ProductAgent(DomainAgent):
 
     async def run(self, run: AgentRun) -> None:
         found = find_events_table(run.ctx.data_sources)
+        incidents = find_incidents_table(run.ctx.data_sources)
         if found is None:
             run.reasoning.append(
                 "No deployment, release or commit table with a datetime column is connected "
@@ -285,20 +310,31 @@ class ProductAgent(DomainAgent):
                 "the anomaly."
             )
             run.plan.update(eventsTable=None)
-            return
-        source, table, time_column = found
-        run.plan.update(
-            eventsTable=table.table_name, eventsDataSourceId=str(source.id), timeColumn=time_column
-        )
-        run.reasoning.append(
-            f"Using events table '{table.table_name}' from data source '{source.name}' "
-            f"(time column '{time_column}')."
-        )
+            if incidents is None:
+                return
+        else:
+            source, table, time_column = found
+            run.plan.update(
+                eventsTable=table.table_name, eventsDataSourceId=str(source.id),
+                timeColumn=time_column,
+            )
+            run.reasoning.append(
+                f"Using events table '{table.table_name}' from data source '{source.name}' "
+                f"(time column '{time_column}')."
+            )
+        if incidents is not None:
+            run.plan.update(incidentsTable=incidents[1].table_name)
+            run.reasoning.append(
+                f"Using incident tickets table '{incidents[1].table_name}' from data source "
+                f"'{incidents[0].name}' (time column '{incidents[2]}')."
+            )
 
         # Own detection (fallback) only looks at the non-event tables.
         tabular = [
             s.model_copy(update={"schemas": [
-                t for t in s.schemas if not EVENTS_TABLE_PATTERN.search(t.table_name)
+                t for t in s.schemas
+                if not EVENTS_TABLE_PATTERN.search(t.table_name)
+                and not INCIDENTS_TABLE_PATTERN.search(t.table_name)
             ]})
             for s in run.ctx.data_sources
         ]
@@ -306,6 +342,21 @@ class ProductAgent(DomainAgent):
         if not focus.dates:
             return
 
+        deploys: list[tuple[str, dict[str, Any]]] = []
+        if found is not None:
+            deploys = await self._deploys(run, focus, *found)
+        if incidents is not None:
+            await self._incidents(run, focus, *incidents, deploys)
+
+    async def _deploys(
+        self,
+        run: AgentRun,
+        focus: Focus,
+        source: DataSourceContext,
+        table: TableSchema,
+        time_column: str,
+    ) -> list[tuple[str, dict[str, Any]]]:
+        """Align and record deploys. Returns (day, change) of the recorded non-revert ones."""
         label_columns = [c.name for c in table.columns if c.name != time_column]
         response = await self.engine.align_events(
             {
@@ -335,6 +386,7 @@ class ProductAgent(DomainAgent):
             run, source, table, time_column, label_columns, service_column, focus,
             [event for _, event, _, _ in selected],
         )
+        recorded: list[tuple[str, dict[str, Any]]] = []
         for day, event, keyword_match, confidence in selected:
             service = _text((event.get("labels") or {}).get(service_column or ""))
             same_service = histories.get(service) if service is not None else None
@@ -342,6 +394,175 @@ class ProductAgent(DomainAgent):
             change = change_from_event(event, service_column)
             self._record(run, focus, source, table, day, event, keyword_match, confidence,
                          response, change, history)
+            if not looks_like_revert(event.get("labels") or {}):
+                recorded.append((day, change))
+        return recorded
+
+    async def _incidents(
+        self,
+        run: AgentRun,
+        focus: Focus,
+        source: DataSourceContext,
+        table: TableSchema,
+        time_column: str,
+        deploys: list[tuple[str, dict[str, Any]]],
+    ) -> None:
+        """Incident tickets opened on the anomaly day that mention the affected area.
+
+        Supporting evidence only (DESCRIPTIVE): a ticket reports the problem, it
+        does not cause it, so it never becomes a root-cause candidate."""
+        label_columns = [c.name for c in table.columns if c.name != time_column]
+        try:
+            response = await self.engine.align_events(
+                {
+                    "events": {
+                        "dataset": {
+                            "dataSourceId": str(source.id),
+                            "organizationId": run.ctx.organization_id,
+                            "table": table.table_name,
+                        },
+                        "timeColumn": time_column,
+                        "labelColumns": label_columns,
+                    },
+                    "targets": [
+                        {"date": day, "label": f"{focus.metric_label} {focus.move}"}
+                        for day in focus.dates
+                    ],
+                    "windowHoursBefore": 0.0,
+                    "windowHoursAfter": 0.0,
+                },
+                run.log,
+            )
+        except AnalyticsEngineError as exc:
+            run.reasoning.append(f"Incident ticket lookup skipped: {exc}")
+            return
+        for match in response.get("matches") or []:
+            day = str((match.get("target") or {}).get("date") or "")[:10]
+            keywords = self._keywords(run, focus, day)
+            day_deploys = [c for d, c in deploys if d == day]
+            for change in day_deploys:
+                keywords |= _words(change.get("service") or "")
+            same_day = [e for e in match.get("events") or [] if e.get("sameDay")]
+            picked = []
+            for event in same_day:
+                labels = event.get("labels") or {}
+                words = _words(labels.get("summary") or labels.get("title") or "")
+                words |= _words(labels.get("component") or "")
+                hits = sorted(words & keywords)
+                if hits:
+                    picked.append((event, hits))
+            skipped = len(same_day) - len(picked)
+            if skipped:
+                run.reasoning.append(
+                    f"{skipped} ticket(s) opened on {day} do not mention the affected area "
+                    "and were left out."
+                )
+            if not same_day:
+                run.reasoning.append(f"No incident tickets were opened on {day}.")
+            picked.sort(key=lambda item: str(item[0].get("time")))
+            for event, hits in picked[:MAX_EVENTS_PER_DAY]:
+                self._record_incident(run, focus, source, table, day, event, hits, day_deploys,
+                                      response)
+
+    def _record_incident(
+        self,
+        run: AgentRun,
+        focus: Focus,
+        source: DataSourceContext,
+        table: TableSchema,
+        day: str,
+        event: dict[str, Any],
+        keyword_match: list[str],
+        day_deploys: list[dict[str, Any]],
+        response: dict[str, Any],
+    ) -> None:
+        labels = dict(event.get("labels") or {})
+        when = parse_timestamp(event["time"])
+        clock = when.strftime("%H:%M")
+        key = _text(labels.get("key")) or _text(labels.get("id")) or "ticket"
+        kind = _text(labels.get("issue_type")) or "Ticket"
+        summary = _text(labels.get("summary")) or _text(labels.get("title"))
+        component = _text(labels.get("component"))
+        priority = _text(labels.get("priority"))
+        details = ", ".join(p for p in (f"{priority} priority" if priority else None, component)
+                            if p)
+        subject = f"{kind} {key}"
+        if summary:
+            subject += f' "{summary}"'
+        if details:
+            subject += f" ({details})"
+        statement = (
+            f"{subject} was opened at {clock} UTC on {format_day(when)}, during the "
+            f"{focus.metric_label} {focus.move} day"
+        )
+
+        deploy = None
+        for change in day_deploys:
+            at = parse_timestamp(change["deployedAt"]) if change.get("deployedAt") else None
+            if at is None or at > when:
+                continue
+            service_words = _words(change.get("service") or "")
+            same_area = component is not None and component == change.get("service")
+            related = same_area or bool(service_words & set(keyword_match))
+            if not related:
+                continue
+            if deploy is None or (same_area and not deploy[2]):
+                deploy = (change, at, same_area)
+        minutes_after = None
+        hours_after = None
+        if deploy is not None:
+            change, at, same_area = deploy
+            minutes_after = int(round((when - at).total_seconds() / 60))
+            hours_after = round(minutes_after / 60, 1)
+            name = " ".join(p for p in (change.get("service"), change.get("version")) if p)
+            gap = (
+                f"{minutes_after} minutes" if minutes_after < 120 else f"{hours_after:.1f} hours"
+            )
+            statement += f", {gap} after the {name} deploy"
+        resolved = labels.get("resolved_at")
+        resolved_at = parse_timestamp(str(resolved)) if resolved else None
+        if resolved_at is not None:
+            statement += (
+                f"; it was resolved at {resolved_at.strftime('%H:%M')} UTC on "
+                f"{format_day(resolved_at)}"
+            )
+        statement += "."
+
+        confidence = 0.9 if deploy is not None and deploy[2] else 0.7
+        evidence = run.rec.add_evidence(
+            source_type=EvidenceSourceType.API_RESPONSE,
+            data_source_id=str(source.id),
+            description=f"Incident ticket from table '{table.table_name}' opened on {day} "
+            "(analytics-engine /events/align)",
+            summary=statement,
+            data={
+                "kind": "incident_report",
+                "metricKey": focus.metric_key,
+                "metricName": focus.metric_label,
+                "date": day,
+                "ticket": {"time": event["time"], "labels": labels},
+                "key": key,
+                "keywordMatch": keyword_match,
+                "minutesAfterDeploy": minutes_after,
+                "hoursAfterDeploy": hours_after,
+                "deploy": deploy[0] if deploy is not None else None,
+                "incidentsTable": table.table_name,
+                "computationMethod": response.get("computationMethod") or "analytics-engine",
+                "formatted": {
+                    "time": f"{clock} UTC",
+                    "day": format_day(when),
+                    "resolvedTime": f"{resolved_at.strftime('%H:%M')} UTC" if resolved_at else None,
+                    "resolvedDay": format_day(resolved_at) if resolved_at else None,
+                },
+            },
+            confidence=confidence,
+        )
+        run.rec.add_finding(
+            analytics_type=AnalyticsType.DESCRIPTIVE,
+            statement=statement,
+            confidence=confidence,
+            evidence=[evidence],
+        )
 
     async def _histories(
         self,

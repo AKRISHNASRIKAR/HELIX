@@ -11,6 +11,7 @@ end-to-end investigation evaluation later (see `docs/research/evaluation.md`).
 | `ground_truth.json` | The injected anomalies and the intended root cause, machine-readable. |
 | `generate_deployments.py` | Deterministic generator (`random.Random(20261008)`, stdlib only) for `deployments.json`; also stamps `rootCause.trigger` into `ground_truth.json`. |
 | `deployments.json` | 40 production deploys over the same window, served by `services/mcp-demo` (`list_deployments`). |
+| `incidents.json` | 11 Jira-style tickets (hand-written), served by `services/mcp-demo` (`list_incidents`). On 2026-10-08: `OPS-214` (web-checkout, Highest, 09:10 UTC) and `OPS-215` (payments, 13:25 UTC); none on the other anomaly days. |
 
 Regenerate with any Python that has numpy and pandas, for example:
 

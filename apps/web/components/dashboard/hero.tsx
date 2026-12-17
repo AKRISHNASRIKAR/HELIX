@@ -17,6 +17,8 @@ export interface HeroInvestigation {
   why: string | null;
   because: string | null;
   duration: string | null;
+  /** Specialist agents the investigation's plan used (the Coordinator not counted). */
+  agents?: number | null;
   /** "Caused by carla.m" and the first fix step, read from the investigation trace. */
   culprit?: { handle: string; change: string; firstStep: string | null } | null;
 }
@@ -91,7 +93,9 @@ export function DashboardHero({ firstName, story, investigation, sourceName, ser
             <p className="mt-4 max-w-2xl text-sm text-[var(--text-secondary)] sm:text-base">
               {story
                 ? investigation
-                  ? 'HELIX noticed it, sent four agents to dig in, and came back with a root cause.'
+                  ? `HELIX noticed it, sent ${
+                      investigation.agents ? `${investigation.agents} agent${investigation.agents === 1 ? '' : 's'}` : 'its agents'
+                    } to dig in, and came back with a root cause.`
                   : 'HELIX flagged it as the biggest break in your data. Ask why, and four agents will dig in.'
                 : 'Connect an orders table and HELIX will watch revenue, orders and refunds for you.'}
             </p>

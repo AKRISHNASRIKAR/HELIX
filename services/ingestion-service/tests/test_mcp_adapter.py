@@ -75,8 +75,9 @@ def _connection(url: str, token: str | None = TOKEN, **config) -> dict:
 def test_connect_discovers_deployments_table(server_url):
     body = client.post("/connect", json={"connection": _connection(server_url)}).json()
     assert body["ok"] is True, body
-    [table] = body["schemas"]
-    assert table["tableName"] == "deployments"
+    tables = {t["tableName"]: t for t in body["schemas"]}
+    assert sorted(tables) == ["deployments", "incidents"]
+    table = tables["deployments"]
     assert table["rowCountEstimate"] == 40
     semantic = {c["name"]: c["semanticType"] for c in table["columns"]}
     assert semantic == {
@@ -92,6 +93,15 @@ def test_connect_discovers_deployments_table(server_url):
     }
     types = {c["name"]: c["type"] for c in table["columns"]}
     assert types["deployed_at"] == "timestamp"
+
+
+def test_connect_discovers_jira_style_incidents_table(server_url):
+    body = client.post("/connect", json={"connection": _connection(server_url)}).json()
+    incidents = next(t for t in body["schemas"] if t["tableName"] == "incidents")
+    assert incidents["rowCountEstimate"] == 11
+    semantic = {c["name"]: c["semanticType"] for c in incidents["columns"]}
+    assert semantic["created_at"] == "datetime"
+    assert semantic["key"] == "identifier"
 
 
 def test_preview_extract_profile(server_url):

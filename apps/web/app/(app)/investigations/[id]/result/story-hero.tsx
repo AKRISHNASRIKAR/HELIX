@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import type { Culprit, RootCauseStory } from '../../../../../lib/trace';
+import type { Culprit, IncidentTicket, RootCauseStory } from '../../../../../lib/trace';
 import { CueOnView, LiveDot, Reveal, Stagger } from '../../../../../components/motion';
 import { CulpritCard } from './culprit-card';
 import { ConfidenceRing, DeltaBars, EventTimeline, SeriesChart, ValueVsExpected, fmtPct, fmtValue } from './charts';
@@ -24,10 +24,12 @@ export function StoryHero({
   story,
   contributors,
   culprit = null,
+  tickets = [],
 }: {
   story: RootCauseStory;
   contributors: number;
   culprit?: Culprit | null;
+  tickets?: IncidentTicket[];
 }) {
   const { what, where, volume, why } = story;
   const tiles: ReactNode[] = [];
@@ -161,6 +163,7 @@ export function StoryHero({
           {culprit && (
             <CulpritCard
               culprit={culprit}
+              tickets={tickets}
               broke={
                 what
                   ? {

@@ -1,9 +1,12 @@
 # mcp-demo
 
-A local MCP server that stands in for a deploy tracker. It serves the
-deployments feed in `tests/fixtures/deployments.json` (see
-`tests/fixtures/README.md`) as one tool, so an investigation can line a metric
-anomaly up against deploys through a real MCP connection (build spec, section 7).
+A local MCP server that stands in for a deploy tracker and a Jira-style issue
+tracker. It serves the deployments feed in `tests/fixtures/deployments.json`
+(see `tests/fixtures/README.md`) and the tickets in
+`tests/fixtures/incidents.json` as two tools, so an investigation can line a
+metric anomaly up against deploys, and cite the incident tickets opened that
+day, through a real MCP connection (build spec, section 7). The tickets are
+demo data, not a connection to a real Jira site.
 
 Built with the official `mcp` Python SDK (`mcp==1.30.0`, FastMCP), streamable
 HTTP transport, stateless with JSON responses.
@@ -30,6 +33,15 @@ timestamp comes back as a tool error with a readable message.
 The tool has no required arguments, so the ingestion service's `McpAdapter`
 (type `MCP`) exposes it as a table named `deployments`.
 
+`list_incidents(since?: str, until?: str, component?: str, status?: str) -> list[dict]`
+
+Jira-style tickets, oldest first: `{key, project, issue_type, summary,
+component, priority, status, reporter, created_at, resolved_at}`, filtered on
+`created_at` like `list_deployments`. Exposed as a table named `incidents`.
+The Product agent cites tickets opened on an anomaly day that mention the
+affected area (for the seeded scenario: `OPS-214`, opened 30 minutes after the
+web-checkout v2.14.0 deploy). Set `MCP_DEMO_INCIDENTS=0` to serve deploys only.
+
 ```bash
 curl -s -X POST localhost:8006/mcp \
   -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
@@ -45,7 +57,9 @@ Connect it as a HELIX data source with
 |---|---|---|
 | `MCP_DEMO_PORT` | `8006` | Port for `pnpm dev` |
 | `MCP_DEMO_TOKEN` | unset | When set, `/mcp` requires this bearer token |
-| `MCP_DEMO_FIXTURE_PATH` | `tests/fixtures/deployments.json` (repo root) | Deployments file served by the tool |
+| `MCP_DEMO_FIXTURE_PATH` | `tests/fixtures/deployments.json` (repo root) | Deployments file served by `list_deployments` |
+| `MCP_DEMO_INCIDENTS_PATH` | `tests/fixtures/incidents.json` (repo root) | Tickets served by `list_incidents` |
+| `MCP_DEMO_INCIDENTS` | `1` | `0` leaves `list_incidents` out |
 
 FastMCP's DNS rebinding protection is on, so requests must use a `localhost`
 or `127.0.0.1` Host header.

@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     token: str | None = None
     #: MCP_DEMO_FIXTURE_PATH. The deployments feed served by `list_deployments`.
     fixture_path: Path = REPO_ROOT / "tests" / "fixtures" / "deployments.json"
+    #: MCP_DEMO_INCIDENTS_PATH. Jira-style tickets served by `list_incidents`.
+    incidents_path: Path = REPO_ROOT / "tests" / "fixtures" / "incidents.json"
+    #: MCP_DEMO_INCIDENTS=0 hides `list_incidents` (deploy feed only).
+    incidents: bool = True
 
 
 settings = Settings()

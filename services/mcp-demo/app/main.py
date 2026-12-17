@@ -52,9 +52,16 @@ class BearerTokenMiddleware:
         await send({"type": "http.response.body", "body": body})
 
 
-def create_app(fixture_path: Path | None = None, token: str | None = None) -> ASGIApp:
-    """Build the ASGI app. Defaults come from MCP_DEMO_FIXTURE_PATH / MCP_DEMO_TOKEN."""
-    server = build_server(fixture_path or settings.fixture_path)
+def create_app(
+    fixture_path: Path | None = None,
+    token: str | None = None,
+    incidents_path: Path | None = None,
+) -> ASGIApp:
+    """Build the ASGI app. Defaults come from MCP_DEMO_FIXTURE_PATH / MCP_DEMO_TOKEN /
+    MCP_DEMO_INCIDENTS_PATH (MCP_DEMO_INCIDENTS=0 leaves `list_incidents` out)."""
+    if incidents_path is None and settings.incidents:
+        incidents_path = settings.incidents_path
+    server = build_server(fixture_path or settings.fixture_path, incidents_path)
     app: ASGIApp = server.streamable_http_app()
     token = token if token is not None else settings.token
     if token:

@@ -402,15 +402,41 @@ DEPLOYMENTS: list[dict[str, Any]] = [
 ]
 
 
+#: Jira-style tickets of the MCP demo server (a subset of tests/fixtures/incidents.json).
+INCIDENTS: list[dict[str, Any]] = [
+    {
+        "key": "OPS-207", "project": "OPS", "issue_type": "Bug",
+        "summary": "Promo banner shows the wrong end date", "component": "catalog",
+        "priority": "Low", "status": "Done", "reporter": "emeka.o",
+        "created_at": "2026-10-06T10:40:00Z", "resolved_at": "2026-10-06T17:15:00Z",
+    },
+    {
+        "key": "OPS-214", "project": "OPS", "issue_type": "Incident",
+        "summary": "Web checkout: payment step fails after address validation",
+        "component": "web-checkout", "priority": "Highest", "status": "Done",
+        "reporter": "support.desk", "created_at": "2026-10-08T09:10:00Z",
+        "resolved_at": "2026-10-09T06:40:00Z",
+    },
+    {
+        "key": "OPS-215", "project": "OPS", "issue_type": "Incident",
+        "summary": "Refund requests for web payments that never completed",
+        "component": "payments", "priority": "High", "status": "Done",
+        "reporter": "support.desk", "created_at": "2026-10-08T13:25:00Z",
+        "resolved_at": "2026-10-09T09:05:00Z",
+    },
+]
+
+
 def events_align_response(body: dict[str, Any]) -> dict[str, Any]:
-    """Implements the spec's /events/align window rule over DEPLOYMENTS."""
+    """Implements the spec's /events/align window rule over DEPLOYMENTS (or INCIDENTS)."""
     events_spec = body.get("events") or {}
     time_column = events_spec.get("timeColumn", "deployed_at")
     label_columns = events_spec.get("labelColumns")
     before = float(body.get("windowHoursBefore", 24))
     after = float(body.get("windowHoursAfter", 24))
     spec = events_spec.get("filter")
-    rows = DEPLOYMENTS
+    table = ((events_spec.get("dataset") or {}).get("table") or "").lower()
+    rows = INCIDENTS if "incident" in table else DEPLOYMENTS
     if spec:
         values = spec["value"] if spec["op"] == "in" else [spec["value"]]
         keep = [str(row.get(spec["column"])) in {str(v) for v in values} for row in rows]
@@ -551,6 +577,33 @@ def deployments_data_source(data_source_id: str) -> dict[str, Any]:
             }
         ],
     }
+
+
+def incidents_data_source(data_source_id: str) -> dict[str, Any]:
+    """Wire-shape DataSourceContext with the MCP demo server's deployments and incidents."""
+    def col(name: str, semantic: str, col_type: str = "string") -> dict[str, Any]:
+        return {"name": name, "type": col_type, "nullable": False, "semanticType": semantic}
+
+    source = deployments_data_source(data_source_id)
+    source["schemas"].append(
+        {
+            "tableName": "incidents",
+            "rowCountEstimate": 11,
+            "columns": [
+                col("key", "identifier"),
+                col("project", "categorical"),
+                col("issue_type", "categorical"),
+                col("summary", "text"),
+                col("component", "categorical"),
+                col("priority", "categorical"),
+                col("status", "categorical"),
+                col("reporter", "categorical"),
+                col("created_at", "datetime", "datetime64[ns, UTC]"),
+                col("resolved_at", "datetime", "datetime64[ns, UTC]"),
+            ],
+        }
+    )
+    return source
 
 
 # ---------------------------------------------------------------------------

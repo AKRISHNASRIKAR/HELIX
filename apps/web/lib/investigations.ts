@@ -110,3 +110,60 @@ export function formatEventType(type: string): string {
   const words = type.replace(/[._]/g, ' ').trim();
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
+
+type StoryCandidate = Pick<
+  Investigation,
+  'id' | 'question' | 'summary' | 'status' | 'rootCauseFindingId' | 'createdAt' | 'triggerType'
+>;
+
+const FORWARD_LOOKING = /\b(will|forecast\w*|predict\w*|projection|outlook|upcoming|next\s+(week|month|quarter|year))\b/i;
+const ASKS_WHY = /\b(why|cause[ds]?|explain\w*|reason\w*|root)\b|what happened|went wrong/i;
+const DIRECTION_WORDS: Record<'drop' | 'spike', RegExp> = {
+  drop: /\b(drop\w*|fell|fall\w*|declin\w*|decreas\w*|down|dip\w*|plung\w*|slump\w*|collaps\w*)\b/i,
+  spike: /\b(spik\w*|rose|rise|rising|jump\w*|increas\w*|surg\w*|soar\w*|grew|grow\w*)\b/i,
+};
+
+/** The root-cause sentence of an investigation summary ("Root cause: ... Context: ..."). */
+export function rootCauseText(summary: string | null | undefined): string {
+  if (!summary) return '';
+  const match = /Root cause:\s*([\s\S]*?)(?:\s+Context:|$)/.exec(summary);
+  return (match?.[1] ?? summary).trim();
+}
+
+/**
+ * The investigation the dashboard's headline story should link to: a finished
+ * one whose root cause is about the story's day, metric and direction. Forecast
+ * questions ("What will revenue look like next week?") never qualify, even when
+ * their summary mentions the day. Prefers a question that asks why the metric
+ * moved, then the newest. Returns null when nothing matches, so the dashboard
+ * never pairs the story with an unrelated investigation.
+ */
+export function pickStoryInvestigation<T extends StoryCandidate>(
+  investigations: T[],
+  story: { date: string; direction: 'drop' | 'spike' },
+  metricWords: RegExp = /\b(revenue|sales|gmv|income)\b/i,
+): T | null {
+  const done = new Set(['COMPLETED', 'PARTIALLY_COMPLETED']);
+  const scored = investigations
+    .filter((i) => done.has(String(i.status)) && i.rootCauseFindingId)
+    .filter((i) => {
+      const asksWhy = ASKS_WHY.test(i.question);
+      return asksWhy || !FORWARD_LOOKING.test(i.question);
+    })
+    .map((i) => {
+      const root = rootCauseText(i.summary);
+      const aboutDay = root.includes(story.date) || i.question.includes(story.date);
+      const aboutMetric = metricWords.test(root);
+      const aboutDirection = DIRECTION_WORDS[story.direction].test(root);
+      if (!aboutDay || !aboutMetric || !aboutDirection) return null;
+      const question = i.question;
+      const score =
+        (metricWords.test(question) ? 4 : 0) +
+        (DIRECTION_WORDS[story.direction].test(question) ? 2 : 0) +
+        (ASKS_WHY.test(question) ? 1 : 0);
+      return { i, score, at: new Date(i.createdAt).getTime() };
+    })
+    .filter((x): x is { i: T; score: number; at: number } => x !== null)
+    .sort((a, b) => b.score - a.score || b.at - a.at);
+  return scored[0]?.i ?? null;
+}

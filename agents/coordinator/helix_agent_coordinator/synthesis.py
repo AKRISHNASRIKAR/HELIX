@@ -262,6 +262,46 @@ def _agent_label(agent_type: str) -> str:
     return f"{agent_type.capitalize()} Agent"
 
 
+def unanswerable_reason(tasks: list[RunTask]) -> str | None:
+    """The Analytics Agent's explanation when it judged the question unanswerable
+    from the connected data (its result carries `unanswerable: true`)."""
+    for task in tasks:
+        if isinstance(task.result, dict) and task.result.get("unanswerable") and task.error:
+            return task.error
+    return None
+
+
+#: A question asking "why" something happened (a diagnosis, not only a forecast).
+_WHY_RE = re.compile(
+    r"\b(why|cause[ds]?|explain\w*|reason\w*|root)\b|what happened|went wrong", re.IGNORECASE
+)
+
+
+def is_forecast_question(question: str, analytics_plan: dict[str, Any] | None) -> bool:
+    """True when the question only looks ahead ("What will revenue look like next
+    week?"): the Analytics Agent planned a forecast, the question names no
+    direction or day and does not ask why. Such a question is answered with the
+    forecast, not with the biggest past anomaly."""
+    plan = analytics_plan or {}
+    return (
+        bool(plan.get("forecast"))
+        and not plan.get("directionHint")
+        and not plan.get("targetDate")
+        and not _WHY_RE.search(question)
+    )
+
+
+def forecast_note(findings: list[RunFinding]) -> str:
+    """The answer to a forecast question: the forecast finding(s), stated first."""
+    forecasts = [f for f in findings if f.analytics_type == AnalyticsType.PREDICTIVE]
+    if not forecasts:
+        return (
+            "Forecast: the Analytics Agent could not produce a forecast for this metric, so "
+            "there is no prediction to report."
+        )
+    return "Forecast: " + " ".join(f.statement for f in forecasts)
+
+
 def build_summary(
     status: RunStatus,
     tasks: list[RunTask],
@@ -279,6 +319,9 @@ def build_summary(
     if status == "FAILED":
         if not tasks:
             return "Investigation failed: the plan produced no agent tasks."
+        refused = unanswerable_reason(tasks)
+        if refused is not None:
+            return refused
         return f"Investigation failed: no agent task completed ({failure_text})."
 
     parts: list[str] = []

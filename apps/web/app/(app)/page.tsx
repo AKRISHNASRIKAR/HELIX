@@ -14,7 +14,7 @@ import {
   getRevenue,
   getThroughput,
 } from '../../lib/api';
-import { countActive, formatDuration, formatTriggerType } from '../../lib/investigations';
+import { countActive, formatDuration, formatTriggerType, pickStoryInvestigation } from '../../lib/investigations';
 import { formatDelta, formatRelative, formatUtcDay } from '../../lib/format';
 import { culpritChange, readCulprit } from '../../lib/trace';
 import { Panel, SeverityBadge } from '../../components/panel';
@@ -63,12 +63,11 @@ export default async function DashboardPage() {
   );
   const recent = byNewest.slice(0, 6);
 
-  // Latest finished investigation with a root cause; prefer one about the story day.
+  // With a headline story, link only an investigation whose root cause explains that
+  // day's move (never a forecast or an unrelated question); without one, the latest
+  // finished investigation with a root cause.
   const solved = byNewest.filter((i) => DONE.has(i.status) && i.rootCauseFindingId);
-  const aboutStory = story
-    ? solved.find((i) => `${i.question} ${i.summary ?? ''}`.includes(story.date))
-    : undefined;
-  const pick = aboutStory ?? solved[0] ?? null;
+  const pick = story ? pickStoryInvestigation(investigations, story) : (solved[0] ?? null);
   // The trace carries the culprit ("Caused by carla.m"); fail soft so the hero never waits on it.
   const [detail, heroTrace] = pick
     ? await Promise.all([getInvestigation(pick.id), getInvestigationTrace(pick.id).catch(() => null)])
@@ -89,6 +88,9 @@ export default async function DashboardPage() {
           why: storyWhy(detail),
           because: storyBecause(detail),
           duration: formatDuration(pick.startedAt, pick.completedAt),
+          agents: new Set(
+            (detail.plan?.steps ?? []).map((s) => s.agentType).filter((a) => a !== 'COORDINATOR'),
+          ).size || null,
           culprit:
             culprit && culprit.author
               ? { handle: culprit.author, change: culpritChange(culprit), firstStep: culprit.fixPlan?.steps[0]?.title ?? null }

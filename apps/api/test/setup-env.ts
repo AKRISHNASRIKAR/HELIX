@@ -13,3 +13,5 @@ process.env.LOG_LEVEL = 'error';
 process.env.HELIX_INTERNAL_TOKEN = 'e2e-internal-token';
 process.env.HELIX_UPLOAD_DIR = mkdtempSync(join(tmpdir(), 'helix-e2e-uploads-'));
 delete process.env.HELIX_DEMO;
+// Never post test notices to a real Slack channel from .env (real env vars beat .env files).
+process.env.SLACK_NOTIFY = 'off';
