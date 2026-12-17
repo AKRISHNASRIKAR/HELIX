@@ -53,6 +53,7 @@ from .planner import (
     find_table,
     pick_segment_dimensions,
     plan_analysis,
+    resolve_date_hint,
 )
 from .records import (
     Outputs,
@@ -88,6 +89,12 @@ CAPABILITIES = [
 ]
 
 _now = now
+
+
+#: Threshold used to score a day the question names when it is not flagged at
+#: the normal threshold (3): low enough that the day always gets a score. The
+#: root-cause ranking then names a cause only if one slice moved sharply.
+ASKED_DAY_THRESHOLD = 0.01
 
 
 class AnalyticsAgent(BaseAgent):
@@ -195,6 +202,8 @@ class AnalyticsAgent(BaseAgent):
             log,
         )
         self._add_kpis(rec, plan, kpi_response)
+        if plan.date_hint is not None:
+            anomaly_response = await self._asked_day(plan, dataset, anomaly_response, log)
         top = self._add_anomalies(rec, plan, anomaly_response)
         if top is not None:
             await self._add_segment(rec, plan, ctx.data_sources, dataset, top, log)
@@ -237,6 +246,51 @@ class AnalyticsAgent(BaseAgent):
                 unit=intent.unit,
                 window_days=self.kpi_window_days,
             )
+
+    async def _asked_day(
+        self, plan: AnalysisPlan, dataset: dict[str, Any], response: dict[str, Any],
+        log: ToolCallLog,
+    ) -> dict[str, Any]:
+        """Keep only the day the question names. When that day is not flagged at
+        the normal threshold, score it anyway (threshold 1) so the segment step
+        can still look for one channel or segment that moved sharply."""
+        series = (response.get("metric") or {}).get("series") or []
+        plan.target_date = resolve_date_hint(
+            plan.date_hint, [str(p.get("timestamp") or "") for p in series]
+        )
+        if plan.target_date is None:
+            plan.reasoning.append(
+                "The question names a day the data does not cover, so every day was considered."
+            )
+            return response
+
+        def on_day(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+            return [a for a in items if str(a.get("timestamp") or "")[:10] == plan.target_date]
+
+        flagged = on_day(response.get("anomalies") or [])
+        if flagged:
+            plan.reasoning.append(
+                f"The question asks about {plan.target_date}; explaining that day."
+            )
+            return {**response, "anomalies": flagged}
+        rescored = await self.engine.detect_anomalies(
+            {
+                "dataset": dataset,
+                **plan.series_spec,
+                "method": "auto",
+                "threshold": ASKED_DAY_THRESHOLD,
+                "metricName": plan.intent.series_label or plan.intent.key,
+            },
+            log,
+        )
+        weak = on_day(rescored.get("anomalies") or [])
+        plan.reasoning.append(
+            f"The question asks about {plan.target_date}; the total is not unusual that day"
+            + (f" (score {weak[0].get('deviationScore', 0):+.1f}), so the breakdown checks "
+               "whether one part of the business moved sharply." if weak
+               else ", and it moved the other way, so there is nothing to explain.")
+        )
+        return {**response, "anomalies": weak}
 
     def _add_anomalies(
         self, rec: Recorder, plan: AnalysisPlan, response: dict[str, Any]
@@ -292,7 +346,8 @@ class AnalyticsAgent(BaseAgent):
         """
         raw, anomaly_evidence = top
         severity = str(raw.get("severity") or "").upper()
-        if severity not in ("HIGH", "CRITICAL"):
+        asked_day = plan.target_date and str(raw.get("timestamp") or "")[:10] == plan.target_date
+        if severity not in ("HIGH", "CRITICAL") and not asked_day:
             plan.reasoning.append(
                 f"Top anomaly is {severity or 'unrated'} severity, so no segment breakdown was run."
             )

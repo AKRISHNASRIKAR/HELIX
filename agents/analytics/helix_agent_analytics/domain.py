@@ -27,8 +27,10 @@ from .planner import (
     INTENTS,
     DatasetChoice,
     NoUsableDatasetError,
+    date_hint,
     direction_hint,
     plan_analysis,
+    resolve_date_hint,
 )
 from .records import Outputs, Recorder, now, rank_anomalies
 from .task_context import TaskContext, parse_task_context
@@ -44,7 +46,8 @@ class Focus:
     metric_key: str
     metric_label: str
     direction: str | None
-    #: "context" (AssembledContext.focus), "detected" (own anomaly detection) or "none".
+    #: "context" (AssembledContext.focus), "question" (a day the question names),
+    #: "detected" (own anomaly detection) or "none".
     source: str
 
     @property
@@ -175,6 +178,14 @@ class DomainAgent(BaseAgent):
             },
             run.log,
         )
+        series = (response.get("metric") or {}).get("series") or []
+        asked = resolve_date_hint(
+            date_hint(ctx.question), [str(p.get("timestamp") or "") for p in series]
+        )
+        if asked:
+            run.reasoning.append(f"The question names {asked}; explaining that day.")
+            run.plan.update(focusSource="question", focusDates=[asked], focusMetric=plan.intent.key)
+            return Focus([asked], plan.intent.key, label, direction, "question")
         ranked = rank_anomalies(response.get("anomalies") or [], direction, 1)
         if not ranked:
             run.reasoning.append(

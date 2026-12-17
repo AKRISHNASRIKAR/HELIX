@@ -94,6 +94,57 @@ _SPIKE_RE = re.compile(
 )
 
 
+_MONTHS = {
+    m: i + 1
+    for i, names in enumerate([
+        ("january", "jan"), ("february", "feb"), ("march", "mar"), ("april", "apr"),
+        ("may",), ("june", "jun"), ("july", "jul"), ("august", "aug"),
+        ("september", "sep", "sept"), ("october", "oct"), ("november", "nov"),
+        ("december", "dec"),
+    ])
+    for m in names
+}
+_MONTH = "|".join(sorted(_MONTHS, key=len, reverse=True))
+_ISO_DATE_RE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
+_MONTH_DAY_RE = re.compile(
+    rf"\b({_MONTH})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?\b(?:,?\s+(\d{{4}}))?", re.IGNORECASE
+)
+_DAY_MONTH_RE = re.compile(
+    rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+(?:of\s+)?({_MONTH})\b\.?(?:,?\s+(\d{{4}}))?",
+    re.IGNORECASE,
+)
+
+
+def date_hint(text: str) -> tuple[int | None, int, int] | None:
+    """(year or None, month, day) of a calendar day named in the question:
+    "2026-10-08", "October 8", "Oct 8th, 2026", "8 October". None when absent."""
+    if m := _ISO_DATE_RE.search(text):
+        return int(m.group(1)), int(m.group(2)), int(m.group(3))
+    if m := _MONTH_DAY_RE.search(text):
+        year = int(m.group(3)) if m.group(3) else None
+        return year, _MONTHS[m.group(1).lower()], int(m.group(2))
+    if m := _DAY_MONTH_RE.search(text):
+        year = int(m.group(3)) if m.group(3) else None
+        return year, _MONTHS[m.group(2).lower()], int(m.group(1))
+    return None
+
+
+def resolve_date_hint(
+    hint: tuple[int | None, int, int] | None, days: Iterable[str]
+) -> str | None:
+    """The ISO day in `days` (the series' dates) that `hint` names; without a
+    year, the latest matching day. None when the series has no such day."""
+    if hint is None:
+        return None
+    year, month, day = hint
+    matches = sorted(
+        d[:10] for d in days
+        if len(d) >= 10 and int(d[5:7]) == month and int(d[8:10]) == day
+        and (year is None or int(d[:4]) == year)
+    )
+    return matches[-1] if matches else None
+
+
 @dataclass(frozen=True)
 class DatasetChoice:
     data_source_id: str
@@ -115,6 +166,10 @@ class AnalysisPlan:
     forecast: bool
     direction_hint: str | None  # "drop" | "spike" | None
     reasoning: list[str] = field(default_factory=list)
+    #: (year or None, month, day) named in the question, and the ISO day it
+    #: resolved to once the series is known (None when no day was named).
+    date_hint: tuple[int | None, int, int] | None = None
+    target_date: str | None = None
 
     def summary(self) -> dict[str, Any]:
         """JSON-safe description stored in task.result for auditability."""
@@ -128,6 +183,7 @@ class AnalysisPlan:
             "filter": self.dataset.filter,
             "forecast": self.forecast,
             "directionHint": self.direction_hint,
+            "targetDate": self.target_date,
             "reasoning": self.reasoning,
         }
 
@@ -365,6 +421,7 @@ def plan_analysis(
             forecast=forecast,
             direction_hint=direction_hint(question),
             reasoning=reasoning,
+            date_hint=date_hint(question),
         )
 
     tables = sum(len(source.schemas) for source in data_sources)
