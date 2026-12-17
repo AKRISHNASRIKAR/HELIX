@@ -1,0 +1,401 @@
+{
+  "generatedAt": "2026-12-17",
+  "datasets": [
+    {
+      "name": "Numenta Anomaly Benchmark (NAB)",
+      "kind": "Real",
+      "size": "58 series, 365,558 points, 116 labelled anomaly windows",
+      "source": "github.com/numenta/NAB",
+      "url": "https://github.com/numenta/NAB",
+      "licence": "AGPL-3.0",
+      "usedFor": "Anomaly detection"
+    },
+    {
+      "name": "UCI Online Retail II",
+      "kind": "Real",
+      "size": "1,067,371 transactions of a UK online retailer, 2009 to 2011",
+      "source": "doi.org/10.24432/C5CG6D",
+      "url": "https://doi.org/10.24432/C5CG6D",
+      "licence": "CC BY 4.0",
+      "usedFor": "Forecasting, root cause (planted incidents)"
+    },
+    {
+      "name": "NYC taxi demand (NAB)",
+      "kind": "Real",
+      "size": "10,320 half-hour counts, 5 labelled events",
+      "source": "github.com/numenta/NAB",
+      "url": "https://github.com/numenta/NAB",
+      "licence": "AGPL-3.0",
+      "usedFor": "Forecasting, anomaly detection"
+    },
+    {
+      "name": "Controlled daily series",
+      "kind": "Synthetic",
+      "size": "300 series, 406 injected anomalies of known size",
+      "source": "tests/benchmarks/bench_anomaly.py",
+      "url": null,
+      "licence": "Generated",
+      "usedFor": "Detection rate by size"
+    },
+    {
+      "name": "Root-cause scenarios",
+      "kind": "Synthetic + real",
+      "size": "55 in the reported set (40 synthetic, 5 on real UCI data, 10 controls)",
+      "source": "tests/benchmarks/rca_scenarios.py",
+      "url": null,
+      "licence": "Generated",
+      "usedFor": "Root cause"
+    }
+  ],
+  "limits": [
+    "NAB is scored offline (the whole series is visible), so it is not comparable to the NAB leaderboard score.",
+    "Root-cause incidents are planted, even in the real UCI data; no public dataset labels business incidents with causes.",
+    "Only 5 to 7 UCI windows qualify per set (no store-closure weekdays), so real-data intervals are wide.",
+    "Two question styles are scored: naming the incident day (how a user asks about a drop they saw) and an open \"Why did revenue drop?\".",
+    "Root-cause checks match the statement text (day, affected value, deploy), not human judgement.",
+    "Runs use the rules pipeline with the LLM off; an LLM baseline is not measured yet."
+  ],
+  "detection": [
+    {
+      "title": "Controlled daily series",
+      "note": "300 series, 406 injected anomalies",
+      "rows": [
+        {
+          "method": "HELIX (STL + robust z)",
+          "helix": true,
+          "f1": 0.629,
+          "precision": 0.616,
+          "recall": 0.643,
+          "bestF1": 0.629,
+          "bestThreshold": "4"
+        },
+        {
+          "method": "Global robust z-score",
+          "helix": false,
+          "f1": 0.307,
+          "precision": 0.578,
+          "recall": 0.209,
+          "bestF1": 0.324,
+          "bestThreshold": "3"
+        },
+        {
+          "method": "IQR (Tukey fences)",
+          "helix": false,
+          "f1": 0.427,
+          "precision": 0.891,
+          "recall": 0.281,
+          "bestF1": 0.45,
+          "bestThreshold": "3"
+        },
+        {
+          "method": "Rolling z-score (7 periods)",
+          "helix": false,
+          "f1": 0.401,
+          "precision": 0.89,
+          "recall": 0.259,
+          "bestF1": 0.499,
+          "bestThreshold": "3"
+        }
+      ]
+    },
+    {
+      "title": "NAB, daily (real)",
+      "note": "11 series, 29 labelled windows",
+      "rows": [
+        {
+          "method": "HELIX (STL + robust z)",
+          "helix": true,
+          "f1": 0.609,
+          "precision": 0.68,
+          "recall": 0.552,
+          "bestF1": 0.609,
+          "bestThreshold": "4"
+        },
+        {
+          "method": "Global robust z-score",
+          "helix": false,
+          "f1": 0.512,
+          "precision": 0.786,
+          "recall": 0.379,
+          "bestF1": 0.615,
+          "bestThreshold": "3"
+        },
+        {
+          "method": "IQR (Tukey fences)",
+          "helix": false,
+          "f1": 0.558,
+          "precision": 0.857,
+          "recall": 0.414,
+          "bestF1": 0.692,
+          "bestThreshold": "3"
+        },
+        {
+          "method": "Rolling z-score (7 periods)",
+          "helix": false,
+          "f1": 0.463,
+          "precision": 0.909,
+          "recall": 0.31,
+          "bestF1": 0.63,
+          "bestThreshold": "3"
+        }
+      ]
+    },
+    {
+      "title": "NAB, hourly (real)",
+      "note": "58 series, 116 labelled windows",
+      "rows": [
+        {
+          "method": "HELIX (STL + robust z)",
+          "helix": true,
+          "f1": 0.292,
+          "precision": 0.175,
+          "recall": 0.871,
+          "bestF1": 0.394,
+          "bestThreshold": "8"
+        },
+        {
+          "method": "Global robust z-score",
+          "helix": false,
+          "f1": 0.297,
+          "precision": 0.183,
+          "recall": 0.793,
+          "bestF1": 0.354,
+          "bestThreshold": "8"
+        },
+        {
+          "method": "IQR (Tukey fences)",
+          "helix": false,
+          "f1": 0.323,
+          "precision": 0.205,
+          "recall": 0.759,
+          "bestF1": 0.379,
+          "bestThreshold": "8"
+        },
+        {
+          "method": "Rolling z-score (7 periods)",
+          "helix": false,
+          "f1": 0.49,
+          "precision": 0.389,
+          "recall": 0.664,
+          "bestF1": 0.509,
+          "bestThreshold": "5"
+        }
+      ]
+    }
+  ],
+  "forecasting": [
+    {
+      "series": "UCI retail, revenue",
+      "real": true,
+      "days": 739,
+      "helix": 0.85,
+      "seasonalNaive": 0.951,
+      "seasonalMean": 0.813,
+      "naive": 1.439,
+      "coverage": 0.979
+    },
+    {
+      "series": "UCI retail, orders",
+      "real": true,
+      "days": 739,
+      "helix": 0.866,
+      "seasonalNaive": 0.897,
+      "seasonalMean": 0.836,
+      "naive": 1.628,
+      "coverage": 0.968
+    },
+    {
+      "series": "NYC taxi (NAB)",
+      "real": true,
+      "days": 213,
+      "helix": 2.03,
+      "seasonalNaive": 2.24,
+      "seasonalMean": 1.79,
+      "naive": 3.225,
+      "coverage": 0.786
+    },
+    {
+      "series": "HELIX demo fixture",
+      "real": false,
+      "days": 90,
+      "helix": 1.044,
+      "seasonalNaive": 1.025,
+      "seasonalMean": 1.242,
+      "naive": 2.103,
+      "coverage": 0.905
+    }
+  ],
+  "rootCause": {
+    "set": "final",
+    "scenarios": 55,
+    "questionModes": [
+      {
+        "label": "Question names the day",
+        "k": 43,
+        "n": 45,
+        "ci": "85% to 99%",
+        "controlsQuiet": 9,
+        "controls": 10
+      },
+      {
+        "label": "Open question, no day",
+        "k": 30,
+        "n": 45,
+        "ci": "52% to 79%",
+        "controlsQuiet": 7,
+        "controls": 10
+      }
+    ],
+    "measures": [
+      {
+        "label": "Fully correct",
+        "k": 43,
+        "n": 45,
+        "ci": "85% to 99%"
+      },
+      {
+        "label": "Synthetic incidents",
+        "k": 39,
+        "n": 40,
+        "ci": "87% to 100%"
+      },
+      {
+        "label": "Incidents in real data",
+        "k": 4,
+        "n": 5,
+        "ci": "38% to 96%"
+      },
+      {
+        "label": "Right day",
+        "k": 43,
+        "n": 45,
+        "ci": "85% to 99%"
+      },
+      {
+        "label": "Right channel, segment or country",
+        "k": 37,
+        "n": 39,
+        "ci": "83% to 99%"
+      },
+      {
+        "label": "Right deploy named",
+        "k": 33,
+        "n": 33,
+        "ci": "90% to 100%"
+      },
+      {
+        "label": "No deploy blamed when none caused it",
+        "k": 7,
+        "n": 7,
+        "ci": "65% to 100%"
+      },
+      {
+        "label": "Controls with no cause named",
+        "k": 9,
+        "n": 10,
+        "ci": "60% to 98%"
+      }
+    ],
+    "untraced": 2,
+    "numbersChecked": 1870,
+    "byType": [
+      {
+        "type": "channel drop",
+        "k": 14,
+        "n": 14
+      },
+      {
+        "type": "channel spike",
+        "k": 5,
+        "n": 6
+      },
+      {
+        "type": "country drop",
+        "k": 4,
+        "n": 5
+      },
+      {
+        "type": "orders drop",
+        "k": 6,
+        "n": 6
+      },
+      {
+        "type": "refund spike",
+        "k": 6,
+        "n": 6
+      },
+      {
+        "type": "segment drop",
+        "k": 8,
+        "n": 8
+      }
+    ],
+    "patterns": [
+      {
+        "label": "Asked why something dropped, explained a spike instead",
+        "count": 0,
+        "of": 33,
+        "example": null
+      },
+      {
+        "label": "Asked about revenue, explained a different metric",
+        "count": 0,
+        "of": 32,
+        "example": null
+      },
+      {
+        "label": "Blamed a deploy when none caused it (controls included)",
+        "count": 0,
+        "of": 17,
+        "example": null
+      },
+      {
+        "label": "Named a root cause with nothing planted",
+        "count": 1,
+        "of": 10,
+        "example": "syn-42"
+      },
+      {
+        "label": "Stated a shortfall that is under 5% of the real gap",
+        "count": 0,
+        "of": 44,
+        "example": null
+      }
+    ],
+    "beforeAfter": [
+      {
+        "set": "dev",
+        "before": [
+          25,
+          47
+        ],
+        "after": [
+          31,
+          47
+        ]
+      },
+      {
+        "set": "test",
+        "before": [
+          27,
+          47
+        ],
+        "after": [
+          28,
+          47
+        ]
+      },
+      {
+        "set": "holdout",
+        "before": [
+          28,
+          47
+        ],
+        "after": [
+          41,
+          47
+        ]
+      }
+    ]
+  }
+}
