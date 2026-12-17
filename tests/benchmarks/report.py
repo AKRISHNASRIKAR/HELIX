@@ -408,17 +408,129 @@ DATASETS = [
 ]
 
 LIMITS = [
-    "NAB is scored offline (the whole series is visible), so it is not comparable to the NAB leaderboard score.",
-    "Root-cause incidents are planted, even in the real UCI data; no public dataset labels business incidents with causes.",
-    "Only 5 to 7 UCI windows qualify per set (no store-closure weekdays), so real-data intervals are wide.",
-    "Two question styles are scored: naming the incident day (how a user asks about a drop they saw) and an open \"Why did revenue drop?\".",
-    "Root-cause checks match the statement text (day, affected value, deploy), not human judgement.",
-    "Runs use the rules pipeline with the LLM off; an LLM baseline is not measured yet.",
+    "Root-cause problems are planted (even in the real UCI data): no public dataset labels business incidents with their causes.",
+    "An answer counts as correct when its text names the right day, segment and release; no human grading.",
+    "All runs use the rules pipeline with the LLM off, so results are reproducible; an LLM-only baseline is not measured yet.",
 ]
 
 
+def _cm_root(rows):
+    tp = fp = fn = tn = 0
+    for r in rows:
+        named = bool(r["statement"])
+        if r["kind"] == "control":
+            fp, tn = fp + named, tn + (not named)
+        elif not named:
+            fn += 1
+        elif r["correct"]:
+            tp += 1
+        else:  # named the wrong cause: a false alarm and a miss
+            fp, fn = fp + 1, fn + 1
+    return tp, fp, fn, tn
+
+
+def _cm_deploy(rows):
+    tp = fp = fn = tn = 0
+    for r in rows:
+        trig = r["truth"].get("trigger") if r["kind"] != "control" else None
+        if trig:
+            if r["checks"]["deploy"]:
+                tp += 1
+            else:
+                fn += 1
+                fp += bool(r["blamedDeploy"])
+        else:
+            fp, tn = fp + bool(r["blamedDeploy"]), tn + (not r["blamedDeploy"])
+    return tp, fp, fn, tn
+
+
+def _scores(tp, fp, fn, tn=None):
+    p = tp / (tp + fp) if tp + fp else 0.0
+    r = tp / (tp + fn) if tp + fn else 0.0
+    f1 = 2 * p * r / (p + r) if p + r else 0.0
+    out = {"precision": p, "recall": r, "f1": f1}
+    if tn is not None:
+        out["accuracy"] = (tp + tn) / (tp + fp + fn + tn)
+        out["specificity"] = tn / (tn + fp) if tn + fp else 0.0
+    return out
+
+
+def standard_metrics(rca, a, f) -> list[dict]:
+    """Confusion matrices and textbook metrics, each with how it was counted."""
+    cards = []
+    if rca:
+        tp, fp, fn, tn = _cm_root(rca)
+        cards.append({
+            "title": "Finding the root cause",
+            "cases": f"{len(rca)} test cases (45 with a planted problem, 10 with nothing planted)",
+            "matrix": {"tp": tp, "fp": fp, "fn": fn, "tn": tn},
+            "labels": {"tp": "Problem planted, right cause named", "fp": "Named a cause that was wrong or not there",
+                       "fn": "Problem planted, no right cause named", "tn": "Nothing planted, nothing named"},
+            "scores": _scores(tp, fp, fn, tn),
+        })
+        tp, fp, fn, tn = _cm_deploy(rca)
+        cards.append({
+            "title": "Blaming a software release",
+            "cases": f"{len(rca)} test cases ({tp + fn} where a release caused it)",
+            "matrix": {"tp": tp, "fp": fp, "fn": fn, "tn": tn},
+            "labels": {"tp": "Release caused it, that release named", "fp": "Named a release that did not cause it",
+                       "fn": "Release caused it, not named", "tn": "No release caused it, none named"},
+            "scores": _scores(tp, fp, fn, tn),
+        })
+    if a:
+        d = a["daily"]["methods"]["helix"][MONITOR_T]
+        cards.append({
+            "title": "Spotting unusual days",
+            "cases": f"{a['daily']['series']} series, {a['daily']['injected']} planted anomalies, "
+                     f"{a['daily']['days']:,} days",
+            "matrix": {"tp": d["tp"], "fp": d["fp"], "fn": d["fn"],
+                       "tn": a["daily"]["days"] - d["tp"] - d["fp"] - d["fn"]},
+            "labels": {"tp": "Planted anomaly flagged", "fp": "Normal day flagged",
+                       "fn": "Planted anomaly missed", "tn": "Normal day not flagged"},
+            "scores": _scores(d["tp"], d["fp"], d["fn"],
+                              a["daily"]["days"] - d["tp"] - d["fp"] - d["fn"]),
+            "note": "Accuracy is high only because almost every day is normal; F1 is the fair score.",
+            "bySize": d["recallBySize"],
+        })
+    if f:
+        rows = {(r["series"], r["method"]): r for r in f["summary"]}
+        cards.append({
+            "title": "Forecasting",
+            "cases": "rolling 14-day forecasts on 3 real series",
+            "forecast": [
+                {"series": label, "helix": 100 - rows[(s, "helix")]["wape"],
+                 "baseline": 100 - rows[(s, "seasonal_naive")]["wape"], "coverage": f["piCoverage95"][s]}
+                for s, label in (("nyc_taxi", "NYC taxi"), ("retail_orders", "UCI retail orders"),
+                                 ("retail_revenue", "UCI retail revenue"))
+            ],
+        })
+    return cards
+
+
+def metrics_section(cards) -> list[str]:
+    out = ["## Standard metrics", "",
+           "Each test case has a known answer, so outcomes are counted like a classifier: "
+           "TP (found), FP (false alarm), FN (missed), TN (correctly quiet). "
+           "Precision = TP/(TP+FP), recall = TP/(TP+FN), F1 = 2PR/(P+R), "
+           "accuracy = (TP+TN)/all, specificity = TN/(TN+FP). "
+           "Forecast accuracy = 100% minus WAPE (total absolute error / total actual).", ""]
+    for c in cards:
+        out.append(f"**{c['title']}** ({c['cases']})")
+        if "matrix" in c:
+            m, sc = c["matrix"], c["scores"]
+            tn = "n/a" if m["tn"] is None else m["tn"]
+            out.append(f"TP {m['tp']}, FP {m['fp']}, FN {m['fn']}, TN {tn}: " + ", ".join(
+                f"{k} {v:.1%}" if k != "f1" else f"F1 {v:.2f}" for k, v in sc.items()))
+        else:
+            out += [f"- {r['series']}: HELIX {r['helix']:.0f}%, same as last week {r['baseline']:.0f}%, "
+                    f"95% range contained the actual {r['coverage']:.0%}" for r in c["forecast"]]
+        out.append("")
+    return out
+
+
 def web_payload(a, f, rca, after_sets, before_sets, open_rows=None) -> dict:
-    payload: dict = {"generatedAt": date.today().isoformat(), "datasets": DATASETS, "limits": LIMITS}
+    payload: dict = {"generatedAt": date.today().isoformat(), "datasets": DATASETS, "limits": LIMITS,
+                     "standard": standard_metrics(rca, a, f)}
     if a:
         blocks = []
         for key, title, note in (
@@ -520,6 +632,7 @@ def main() -> None:
         "",
     ]
     lines += headline(a, f, rca, dev)
+    lines += metrics_section(standard_metrics(rca, a, f))
     if a:
         lines += anomaly_section(a)
     if f:

@@ -48,12 +48,111 @@
     }
   ],
   "limits": [
-    "NAB is scored offline (the whole series is visible), so it is not comparable to the NAB leaderboard score.",
-    "Root-cause incidents are planted, even in the real UCI data; no public dataset labels business incidents with causes.",
-    "Only 5 to 7 UCI windows qualify per set (no store-closure weekdays), so real-data intervals are wide.",
-    "Two question styles are scored: naming the incident day (how a user asks about a drop they saw) and an open \"Why did revenue drop?\".",
-    "Root-cause checks match the statement text (day, affected value, deploy), not human judgement.",
-    "Runs use the rules pipeline with the LLM off; an LLM baseline is not measured yet."
+    "Root-cause problems are planted (even in the real UCI data): no public dataset labels business incidents with their causes.",
+    "An answer counts as correct when its text names the right day, segment and release; no human grading.",
+    "All runs use the rules pipeline with the LLM off, so results are reproducible; an LLM-only baseline is not measured yet."
+  ],
+  "standard": [
+    {
+      "title": "Finding the root cause",
+      "cases": "55 test cases (45 with a planted problem, 10 with nothing planted)",
+      "matrix": {
+        "tp": 43,
+        "fp": 1,
+        "fn": 2,
+        "tn": 9
+      },
+      "labels": {
+        "tp": "Problem planted, right cause named",
+        "fp": "Named a cause that was wrong or not there",
+        "fn": "Problem planted, no right cause named",
+        "tn": "Nothing planted, nothing named"
+      },
+      "scores": {
+        "precision": 0.9772727272727273,
+        "recall": 0.9555555555555556,
+        "f1": 0.9662921348314608,
+        "accuracy": 0.9454545454545454,
+        "specificity": 0.9
+      }
+    },
+    {
+      "title": "Blaming a software release",
+      "cases": "55 test cases (33 where a release caused it)",
+      "matrix": {
+        "tp": 33,
+        "fp": 0,
+        "fn": 0,
+        "tn": 22
+      },
+      "labels": {
+        "tp": "Release caused it, that release named",
+        "fp": "Named a release that did not cause it",
+        "fn": "Release caused it, not named",
+        "tn": "No release caused it, none named"
+      },
+      "scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "specificity": 1.0
+      }
+    },
+    {
+      "title": "Spotting unusual days",
+      "cases": "300 series, 406 planted anomalies, 36,000 days",
+      "matrix": {
+        "tp": 261,
+        "fp": 163,
+        "fn": 145,
+        "tn": 35431
+      },
+      "labels": {
+        "tp": "Planted anomaly flagged",
+        "fp": "Normal day flagged",
+        "fn": "Planted anomaly missed",
+        "tn": "Normal day not flagged"
+      },
+      "scores": {
+        "precision": 0.6155660377358491,
+        "recall": 0.6428571428571429,
+        "f1": 0.6289156626506025,
+        "accuracy": 0.9914444444444445,
+        "specificity": 0.9954205765016576
+      },
+      "note": "Accuracy is high only because almost every day is normal; F1 is the fair score.",
+      "bySize": {
+        "3 sigma": 0.2743362831858407,
+        "4 sigma": 0.56,
+        "6 sigma": 0.8446601941747572,
+        "8 sigma": 0.9666666666666667
+      }
+    },
+    {
+      "title": "Forecasting",
+      "cases": "rolling 14-day forecasts on 3 real series",
+      "forecast": [
+        {
+          "series": "NYC taxi",
+          "helix": 88.145,
+          "baseline": 86.734,
+          "coverage": 0.786
+        },
+        {
+          "series": "UCI retail orders",
+          "helix": 75.043,
+          "baseline": 73.82,
+          "coverage": 0.968
+        },
+        {
+          "series": "UCI retail revenue",
+          "helix": 63.513,
+          "baseline": 58.713,
+          "coverage": 0.979
+        }
+      ]
+    }
   ],
   "detection": [
     {

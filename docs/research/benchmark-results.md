@@ -21,6 +21,24 @@ Generated 2026-12-17 by `tests/benchmarks/report.py` from `tests/benchmarks/resu
 
 Reported set (`final`, seed 20261220): generated after every fix and run once. The `dev`, `test` and `holdout` sets were all inspected while finding and fixing failures, so their scores are not reported as accuracy.
 
+## Standard metrics
+
+Each test case has a known answer, so outcomes are counted like a classifier: TP (found), FP (false alarm), FN (missed), TN (correctly quiet). Precision = TP/(TP+FP), recall = TP/(TP+FN), F1 = 2PR/(P+R), accuracy = (TP+TN)/all, specificity = TN/(TN+FP). Forecast accuracy = 100% minus WAPE (total absolute error / total actual).
+
+**Finding the root cause** (55 test cases (45 with a planted problem, 10 with nothing planted))
+TP 43, FP 1, FN 2, TN 9: precision 97.7%, recall 95.6%, F1 0.97, accuracy 94.5%, specificity 90.0%
+
+**Blaming a software release** (55 test cases (33 where a release caused it))
+TP 33, FP 0, FN 0, TN 22: precision 100.0%, recall 100.0%, F1 1.00, accuracy 100.0%, specificity 100.0%
+
+**Spotting unusual days** (300 series, 406 planted anomalies, 36,000 days)
+TP 261, FP 163, FN 145, TN 35431: precision 61.6%, recall 64.3%, F1 0.63, accuracy 99.1%, specificity 99.5%
+
+**Forecasting** (rolling 14-day forecasts on 3 real series)
+- NYC taxi: HELIX 88%, same as last week 87%, 95% range contained the actual 79%
+- UCI retail orders: HELIX 75%, same as last week 74%, 95% range contained the actual 97%
+- UCI retail revenue: HELIX 64%, same as last week 59%, 95% range contained the actual 98%
+
 ## 1. Anomaly detection
 
 **NAB, hourly.** 58 series, 116 labelled anomaly windows, 54,827 hourly points. Window recall = labelled windows with at least one alert inside; event precision = alerts (consecutive flagged hours merged) that fall inside a window.
