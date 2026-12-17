@@ -18,6 +18,11 @@
   synthetic, 7 planted in real UCI data), with a held-out set and
   controls. Results in `docs/research/benchmark-results.md`.
 
+- Evaluation page and benchmark report: standard metrics (TP, FP, FN, TN,
+  precision, recall, F1, accuracy, specificity, forecast accuracy) with how
+  each is counted, on a shorter Evaluation page. Data sources page lists the
+  public datasets used.
+
 ### Changed
 - Simpler web app: sidebar down to Overview, Data sources, Investigations,
   Evaluation and How it works (Settings in the account menu); an investigation

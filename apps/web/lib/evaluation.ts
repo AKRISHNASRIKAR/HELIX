@@ -62,8 +62,20 @@ export interface RootCause {
   beforeAfter: { set: string; before: [number, number]; after: [number, number] }[];
 }
 
+export interface MetricCard {
+  title: string;
+  cases: string;
+  matrix?: { tp: number; fp: number; fn: number; tn: number };
+  labels?: { tp: string; fp: string; fn: string; tn: string };
+  scores?: { precision: number; recall: number; f1: number; accuracy?: number; specificity?: number };
+  note?: string;
+  bySize?: Record<string, number>;
+  forecast?: { series: string; helix: number; baseline: number; coverage: number }[];
+}
+
 export interface BenchmarkResults {
   generatedAt: string;
+  standard?: MetricCard[];
   datasets: Dataset[];
   limits: string[];
   detection?: DetectionBlock[];
