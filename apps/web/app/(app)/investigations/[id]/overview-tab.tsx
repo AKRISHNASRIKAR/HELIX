@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { TaskStatusPill } from '@helix/ui';
 import type {
   EvidenceItem,
@@ -32,7 +31,6 @@ import {
 } from '../../../../lib/trace';
 import { Panel } from '../../../../components/panel';
 import { CueOnView, Reveal, Stagger } from '../../../../components/motion';
-import { linkClass } from '../../../../components/ui';
 import { StoryHero } from './result/story-hero';
 import { ConfidenceMeter, ConfidenceRing } from './result/charts';
 import { EvidenceVisual } from './result/evidence-visual';
@@ -57,9 +55,6 @@ export function OverviewTab({
   const findings = investigation.findings ?? [];
   const recommendations = investigation.recommendations ?? [];
   const steps = joinStepsWithTasks(investigation);
-  const events = [...(investigation.events ?? [])].sort(
-    (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
-  );
   const rootCause =
     findings.find((f) => f.id && f.id === investigation.rootCauseFindingId) ?? findings.find((f) => f.isRootCause);
   const contributors = trace && rootCause?.id ? contributingFindings(trace, rootCause.id) : [];
@@ -67,7 +62,6 @@ export function OverviewTab({
   const triggerContext = investigation.triggerContext ?? trace?.investigation.triggerContext ?? null;
   const monitor = investigation.monitor ?? trace?.investigation.monitor ?? null;
   const autonomous = String(investigation.triggerType) === 'ANOMALY_DETECTED';
-  const meta = investigation.meta ?? trace?.meta ?? null;
   const story = trace ? buildRootCauseStory(trace) : null;
   const series = trace ? metricSeriesById(trace) : new Map<string, MetricSeries>();
 
@@ -108,6 +102,58 @@ export function OverviewTab({
             </section>
           </CueOnView>
         )
+      )}
+
+      {recommendations.length > 0 && (
+        <section className="space-y-4" aria-labelledby="recs-heading">
+          <SectionHeading id="recs-heading" title="What to do next" caption={`${recommendations.length} action${recommendations.length === 1 ? '' : 's'}, most urgent first`} />
+          <Stagger className="grid gap-3 md:grid-cols-2 xl:grid-cols-3" step={0.07}>
+            {[...recommendations]
+              .sort((a, b) => priorityRank(a.priority) - priorityRank(b.priority))
+              .map((r, i) => {
+                const why = r.id ? (justifications.get(r.id) ?? []) : [];
+                return (
+                  <article
+                    key={r.id ?? `${i}-${recommendationTitle(r)}`}
+                    className={`flex h-full flex-col rounded-2xl border bg-[var(--surface)] p-4 shadow-[var(--shadow)] transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-[var(--border-strong)] ${
+                      r.priority === 'CRITICAL' ? 'border-[var(--status-critical)]/50' : 'border-[var(--border)]'
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-xs font-semibold tabular-nums">
+                        {i + 1}
+                      </span>
+                      <span
+                        className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${PRIORITY_STYLE[r.priority] ?? PRIORITY_STYLE.MEDIUM}`}
+                      >
+                        {r.priority.toLowerCase()}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 text-sm font-semibold leading-snug">{recommendationTitle(r)}</h3>
+                    {r.description && <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--text-secondary)]">{r.description}</p>}
+                    {r.expectedImpact && (
+                      <p className="mt-3 rounded-lg bg-[var(--surface-2)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)]">
+                        <span className="font-semibold text-[var(--text-primary)]">Impact </span>
+                        {r.expectedImpact}
+                      </p>
+                    )}
+                    {why.length > 0 && (
+                      <div className="mt-auto pt-3">
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">Justified by</p>
+                        <ul className="mt-1 space-y-1">
+                          {why.map((f) => (
+                            <li key={f.id} className="border-l-2 border-[var(--border-strong)] pl-2 text-xs text-[var(--text-secondary)]">
+                              <span className="font-medium text-[var(--text-primary)]">{agentLabel(f.agentType)}:</span> {f.statement}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+          </Stagger>
+        </section>
       )}
 
       <Reveal>
@@ -163,125 +209,92 @@ export function OverviewTab({
         )}
       </section>
 
-      {recommendations.length > 0 && (
-        <section className="space-y-4" aria-labelledby="recs-heading">
-          <SectionHeading id="recs-heading" title="What to do next" caption={`${recommendations.length} action${recommendations.length === 1 ? '' : 's'}, most urgent first`} />
-          <Stagger className="grid gap-3 md:grid-cols-2 xl:grid-cols-3" step={0.07}>
-            {[...recommendations]
-              .sort((a, b) => priorityRank(a.priority) - priorityRank(b.priority))
-              .map((r, i) => {
-                const why = r.id ? (justifications.get(r.id) ?? []) : [];
-                return (
-                  <article
-                    key={r.id ?? `${i}-${recommendationTitle(r)}`}
-                    className={`flex h-full flex-col rounded-2xl border bg-[var(--surface)] p-4 shadow-[var(--shadow)] transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-[var(--border-strong)] ${
-                      r.priority === 'CRITICAL' ? 'border-[var(--status-critical)]/50' : 'border-[var(--border)]'
-                    }`}
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-xs font-semibold tabular-nums">
-                        {i + 1}
-                      </span>
-                      <span
-                        className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${PRIORITY_STYLE[r.priority] ?? PRIORITY_STYLE.MEDIUM}`}
-                      >
-                        {r.priority.toLowerCase()}
-                      </span>
-                    </div>
-                    <h3 className="mt-3 text-sm font-semibold leading-snug">{recommendationTitle(r)}</h3>
-                    {r.description && <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--text-secondary)]">{r.description}</p>}
-                    {r.expectedImpact && (
-                      <p className="mt-3 rounded-lg bg-[var(--surface-2)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)]">
-                        <span className="font-semibold text-[var(--text-primary)]">Impact </span>
-                        {r.expectedImpact}
-                      </p>
-                    )}
-                    {why.length > 0 && (
-                      <div className="mt-auto pt-3">
-                        <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">Justified by</p>
-                        <ul className="mt-1 space-y-1">
-                          {why.map((f) => (
-                            <li key={f.id} className="border-l-2 border-[var(--border-strong)] pl-2 text-xs text-[var(--text-secondary)]">
-                              <span className="font-medium text-[var(--text-primary)]">{agentLabel(f.agentType)}:</span> {f.statement}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </article>
-                );
-              })}
-          </Stagger>
-        </section>
-      )}
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <Panel
-          title={meta?.planner ? `Plan, ${plannerLabel(meta)}` : 'Plan'}
-          subtitle={investigation.plan?.reasoning ?? undefined}
-          className="!pb-2"
-        >
-          {steps.length === 0 ? (
-            <p className="pb-3 text-sm text-[var(--text-muted)]">
-              {active ? 'The Coordinator is planning which agents to involve.' : 'No plan was produced.'}
-            </p>
-          ) : (
-            <ol className="-mx-5 divide-y divide-[var(--grid)] border-t border-[var(--grid)]">
-              {steps.map((step) => (
-                <li key={step.key} className="flex gap-3 px-5 py-3">
-                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--surface-2)] text-xs font-medium text-[var(--text-secondary)] ring-1 ring-[var(--border)]">
-                    {step.order}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-sm font-medium">{agentLabel(step.agentType)} agent</p>
-                      {step.task && <TaskStatusPill status={step.task.status} />}
-                      {step.task && formatDuration(step.task.startedAt, step.task.completedAt) && (
-                        <span className="text-[11px] text-[var(--text-muted)]">
-                          {formatDuration(step.task.startedAt, step.task.completedAt)}
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-0.5 text-[13px] text-[var(--text-secondary)]">{step.objective}</p>
-                    {step.dependsOn.length > 0 && (
-                      <p className="mt-1 text-xs text-[var(--text-muted)]">
-                        after step{step.dependsOn.length > 1 ? 's' : ''} {step.dependsOn.join(', ')}
-                      </p>
-                    )}
-                    {step.task?.error && (
-                      <p className="mt-1.5 rounded-md bg-[var(--anomaly-fill)] px-2 py-1 text-xs text-[var(--text-bad)]">{step.task.error}</p>
+    </div>
+  );
+}
+
+/** The Coordinator's plan and the event timeline, shown under "How the agents got there". */
+export function PlanAndTimeline({
+  investigation,
+  trace,
+}: {
+  investigation: InvestigationDetail;
+  trace: InvestigationTrace | null;
+}) {
+  const active = isActiveStatus(investigation.status);
+  const steps = joinStepsWithTasks(investigation);
+  const events = [...(investigation.events ?? [])].sort(
+    (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
+  );
+  const meta = investigation.meta ?? trace?.meta ?? null;
+  return (
+    <div className="grid gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <Panel
+        title={meta?.planner ? `Plan, ${plannerLabel(meta)}` : 'Plan'}
+        subtitle={investigation.plan?.reasoning ?? undefined}
+        className="!pb-2"
+      >
+        {steps.length === 0 ? (
+          <p className="pb-3 text-sm text-[var(--text-muted)]">
+            {active ? 'The Coordinator is planning which agents to involve.' : 'No plan was produced.'}
+          </p>
+        ) : (
+          <ol className="-mx-5 divide-y divide-[var(--grid)] border-t border-[var(--grid)]">
+            {steps.map((step) => (
+              <li key={step.key} className="flex gap-3 px-5 py-3">
+                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--surface-2)] text-xs font-medium text-[var(--text-secondary)] ring-1 ring-[var(--border)]">
+                  {step.order}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-sm font-medium">{agentLabel(step.agentType)} agent</p>
+                    {step.task && <TaskStatusPill status={step.task.status} />}
+                    {step.task && formatDuration(step.task.startedAt, step.task.completedAt) && (
+                      <span className="text-[11px] text-[var(--text-muted)]">
+                        {formatDuration(step.task.startedAt, step.task.completedAt)}
+                      </span>
                     )}
                   </div>
-                </li>
-              ))}
-            </ol>
-          )}
-        </Panel>
+                  <p className="mt-0.5 text-[13px] text-[var(--text-secondary)]">{step.objective}</p>
+                  {step.dependsOn.length > 0 && (
+                    <p className="mt-1 text-xs text-[var(--text-muted)]">
+                      after step{step.dependsOn.length > 1 ? 's' : ''} {step.dependsOn.join(', ')}
+                    </p>
+                  )}
+                  {step.task?.error && (
+                    <p className="mt-1.5 rounded-md bg-[var(--anomaly-fill)] px-2 py-1 text-xs text-[var(--text-bad)]">{step.task.error}</p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        )}
+      </Panel>
 
-        <Panel title="Timeline" subtitle={events.length > 0 ? `${events.length} events` : undefined}>
-          {events.length === 0 ? (
-            <p className="text-sm text-[var(--text-muted)]">No events recorded yet.</p>
-          ) : (
-            <ol className="relative space-y-3 border-l border-[var(--border)] pl-4">
-              {events.map((e) => (
-                <li key={e.id} className="relative">
-                  <span
-                    className={`absolute -left-[21px] top-1.5 h-2 w-2 rounded-full ring-2 ring-[var(--surface)] ${eventDot(e.type)}`}
-                    aria-hidden
-                  />
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                    <p className="text-[13px] font-medium">{formatEventType(e.type)}</p>
-                    <time dateTime={e.createdAt} title={formatDate(e.createdAt)} className="text-[11px] text-[var(--text-muted)]">
-                      {formatRelative(e.createdAt)}
-                    </time>
-                  </div>
-                  {eventDetail(e) && <p className="mt-0.5 text-xs text-[var(--text-secondary)]">{eventDetail(e)}</p>}
-                </li>
-              ))}
-            </ol>
-          )}
-        </Panel>
-      </div>
+      <Panel title="Timeline" subtitle={events.length > 0 ? `${events.length} events` : undefined}>
+        {events.length === 0 ? (
+          <p className="text-sm text-[var(--text-muted)]">No events recorded yet.</p>
+        ) : (
+          <ol className="relative space-y-3 border-l border-[var(--border)] pl-4">
+            {events.map((e) => (
+              <li key={e.id} className="relative">
+                <span
+                  className={`absolute -left-[21px] top-1.5 h-2 w-2 rounded-full ring-2 ring-[var(--surface)] ${eventDot(e.type)}`}
+                  aria-hidden
+                />
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <p className="text-[13px] font-medium">{formatEventType(e.type)}</p>
+                  <time dateTime={e.createdAt} title={formatDate(e.createdAt)} className="text-[11px] text-[var(--text-muted)]">
+                    {formatRelative(e.createdAt)}
+                  </time>
+                </div>
+                {eventDetail(e) && <p className="mt-0.5 text-xs text-[var(--text-secondary)]">{eventDetail(e)}</p>}
+              </li>
+            ))}
+          </ol>
+        )}
+      </Panel>
     </div>
   );
 }
@@ -329,9 +342,6 @@ function TriggerCard({
               )}
             </p>
           </div>
-          <Link href="/monitoring" className={`text-xs font-medium ${linkClass}`}>
-            Monitoring →
-          </Link>
         </div>
         {rows.length > 0 && (
           <dl className="relative mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">

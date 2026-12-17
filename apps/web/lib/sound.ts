@@ -22,7 +22,6 @@ export type Cue =
   | 'alert' // monitor caught an anomaly
   | 'notify' // notification arrived
   | 'scan' // monitor sweep tick
-  | 'type' // typewriter tick
   | 'success'
   | 'error';
 
@@ -145,7 +144,6 @@ const lastPlayed = new Map<Cue, number>();
 /** Minimum gap per cue so bursts (many findings at once) don't turn to noise. */
 const THROTTLE_MS: Partial<Record<Cue, number>> = {
   hover: 60,
-  type: 35,
   message: 70,
   evidence: 60,
   finding: 120,
@@ -217,9 +215,6 @@ export function playCue(cue: Cue, opts: { pan?: number } = {}): void {
       break;
     case 'scan':
       tone(c, { freq: 300, to: 1200, type: 'sine', dur: 0.35, gain: 0.05, attack: 0.1 });
-      break;
-    case 'type':
-      tone(c, { freq: 3000 + Math.random() * 800, type: 'square', dur: 0.012, gain: 0.025 });
       break;
     case 'success':
       tone(c, { freq: 523.25, type: 'sine', dur: 0.15, gain: 0.14 });

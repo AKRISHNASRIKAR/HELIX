@@ -9,41 +9,53 @@ import { Panel } from '../../../../components/panel';
 import { AutoRefresh } from '../../../../components/auto-refresh';
 import { EmptyState, linkClass } from '../../../../components/ui';
 import { CancelInvestigationButton } from './cancel-button';
-import { OverviewTab } from './overview-tab';
+import { OverviewTab, PlanAndTimeline } from './overview-tab';
 import { ReplayPlayer } from './replay-player';
 import { EvidenceGraph } from './evidence-graph';
 import { TraceTab } from './trace-tab';
 import { RunTheater } from './theater/run-theater';
 import { PlayRunButton } from './theater/play-button';
-import { ConfidenceRing } from './theater/confidence-ring';
 
+/** Two views: the answer first, then everything behind it in one place. */
 const TABS = [
-  { key: 'overview', label: 'Overview' },
-  { key: 'replay', label: 'Replay' },
-  { key: 'graph', label: 'Evidence graph' },
-  { key: 'trace', label: 'Trace' },
+  { key: 'overview', label: 'Answer' },
+  { key: 'details', label: 'How the agents got there' },
 ] as const;
 type TabKey = (typeof TABS)[number]['key'];
+
+/** The technical views folded under "How the agents got there". */
+const VIEWS = [
+  { key: 'steps', label: 'Plan and timeline', hint: 'Which agent did what, in order.' },
+  { key: 'replay', label: 'Step-by-step replay', hint: 'Scrub through the run one event at a time.' },
+  { key: 'graph', label: 'Evidence graph', hint: 'How each piece of evidence supports the root cause.' },
+  { key: 'trace', label: 'Agent trace', hint: 'Context each agent received and the messages between them.' },
+] as const;
+type ViewKey = (typeof VIEWS)[number]['key'];
 
 export default async function InvestigationDetailPage({
   params,
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ tab?: string; play?: string }>;
+  searchParams: Promise<{ tab?: string; view?: string; play?: string }>;
 }) {
-  const [{ id }, { tab, play }] = await Promise.all([params, searchParams]);
+  const [{ id }, { tab, view, play }] = await Promise.all([params, searchParams]);
   const [investigation, trace] = await Promise.all([getInvestigation(id), getInvestigationTrace(id)]);
 
   if (!investigation) notFound();
 
-  const current: TabKey = TABS.find((t) => t.key === tab)?.key ?? 'overview';
+  // Old links (?tab=replay|graph|trace) land on the matching view.
+  const legacyView = VIEWS.find((v) => v.key === tab)?.key;
+  const current: TabKey = legacyView ? 'details' : (TABS.find((t) => t.key === tab)?.key ?? 'overview');
+  const currentView: ViewKey = legacyView ?? VIEWS.find((v) => v.key === view)?.key ?? 'steps';
   const active = isActiveStatus(investigation.status);
   const theaterOpen = play === '1';
   const canPlay = !!trace || active;
   const base = `/investigations/${investigation.id}`;
   const tabHref = (key: TabKey) => (key === 'overview' ? base : `${base}?tab=${key}`);
-  const playHref = current === 'overview' ? `${base}?play=1` : `${base}?tab=${current}&play=1`;
+  const viewHref = (key: ViewKey) => `${base}?tab=details&view=${key}`;
+  const playHref = current === 'overview' ? `${base}?play=1` : `${viewHref(currentView)}&play=1`;
+  const confidence = investigation.overallConfidence;
 
   const startMs = investigation.startedAt ? new Date(investigation.startedAt).getTime() : NaN;
   const endMs = investigation.completedAt ? new Date(investigation.completedAt).getTime() : NaN;
@@ -54,6 +66,11 @@ export default async function InvestigationDetailPage({
   const evidenceCount = trace ? trace.evidence.length : null;
 
   const stats = [
+    {
+      label: 'Confidence',
+      value: confidence == null ? (active ? '...' : '-') : `${Math.round(confidence * 100)}%`,
+      hint: 'overall',
+    },
     { label: 'Run time', value: duration ?? (active ? 'running' : '-'), hint: 'start to finish' },
     { label: 'Agents', value: agentCount == null ? '-' : String(agentCount), hint: 'specialists briefed' },
     { label: 'Findings', value: findingCount == null ? '-' : String(findingCount), hint: 'reported' },
@@ -73,11 +90,6 @@ export default async function InvestigationDetailPage({
 
       <header className="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow)]">
         <div className="helix-dots pointer-events-none absolute inset-0 opacity-50" aria-hidden />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full blur-3xl"
-          style={{ background: 'radial-gradient(closest-side, var(--glow), transparent)' }}
-        />
         <div className="relative flex flex-col gap-6 p-5 sm:p-7 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2.5">
@@ -95,25 +107,16 @@ export default async function InvestigationDetailPage({
               {active && <AutoRefresh intervalMs={2000} />}
             </div>
             <h1 className="mt-3 text-2xl font-semibold leading-tight tracking-tight sm:text-4xl">{investigation.question}</h1>
-            <p className="mt-2 break-all font-mono text-[11px] text-[var(--text-muted)]">{investigation.id}</p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               {canPlay && <PlayRunButton href={playHref} active={theaterOpen} />}
               {active && !isDemoMode() && <CancelInvestigationButton id={investigation.id} />}
             </div>
           </div>
-          {investigation.overallConfidence != null && (
-            <div className="flex items-center gap-4 lg:flex-col lg:items-end">
-              <ConfidenceRing value={investigation.overallConfidence} size={116} stroke={8} />
-            </div>
-          )}
         </div>
 
-        <div className="relative grid grid-cols-2 border-t border-[var(--border)] sm:grid-cols-4">
-          {stats.map((s, i) => (
-            <div
-              key={s.label}
-              className={`px-5 py-4 sm:px-7 ${i % 2 === 1 ? 'border-l' : ''} ${i >= 2 ? 'border-t sm:border-t-0' : ''} ${i === 2 ? 'sm:border-l' : ''} border-[var(--border)]`}
-            >
+        <div className="relative grid grid-cols-2 gap-px border-t border-[var(--border)] bg-[var(--border)] sm:grid-cols-5">
+          {stats.map((s) => (
+            <div key={s.label} className="bg-[var(--surface)] px-5 py-4 last:col-span-2 sm:px-6 sm:last:col-span-1">
               <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--text-muted)]">{s.label}</p>
               <p className="mt-1 text-2xl font-semibold tabular-nums tracking-tight sm:text-3xl">{s.value}</p>
               <p className="text-[11px] text-[var(--text-muted)]">{s.hint}</p>
@@ -130,6 +133,9 @@ export default async function InvestigationDetailPage({
               <span className="tabular-nums text-[var(--text-primary)]">{formatDate(step.value)}</span>
             </li>
           ))}
+          <li className="w-full break-all font-mono text-[11px] text-[var(--text-muted)] sm:ml-auto sm:w-auto" title="Investigation ID">
+            {investigation.id}
+          </li>
         </ol>
       </header>
 
@@ -162,10 +168,38 @@ export default async function InvestigationDetailPage({
       </nav>
 
       {current === 'overview' && <OverviewTab investigation={investigation} trace={trace} />}
-      {current !== 'overview' && !trace && <TraceUnavailable active={active} />}
-      {current === 'replay' && trace && <ReplayPlayer steps={buildReplaySteps(trace)} />}
-      {current === 'graph' && trace && <GraphTab trace={trace} />}
-      {current === 'trace' && trace && <TraceTab trace={trace} />}
+      {current === 'details' && (
+        <div className="space-y-5">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <nav aria-label="Behind the answer">
+              <ul className="grid grid-cols-2 gap-0.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-0.5 sm:inline-flex">
+                {VIEWS.map((v) => (
+                  <li key={v.key}>
+                    <Link
+                      href={viewHref(v.key)}
+                      aria-current={currentView === v.key ? 'page' : undefined}
+                      scroll={false}
+                      className={`block rounded-md px-3 py-1.5 text-center text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+                        currentView === v.key
+                          ? 'bg-[var(--surface-2)] font-medium text-[var(--text-primary)] shadow-[var(--shadow)]'
+                          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      }`}
+                    >
+                      {v.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <p className="text-xs text-[var(--text-muted)]">{VIEWS.find((v) => v.key === currentView)?.hint}</p>
+          </div>
+          {currentView === 'steps' && <PlanAndTimeline investigation={investigation} trace={trace} />}
+          {currentView !== 'steps' && !trace && <TraceUnavailable active={active} />}
+          {currentView === 'replay' && trace && <ReplayPlayer steps={buildReplaySteps(trace)} />}
+          {currentView === 'graph' && trace && <GraphTab trace={trace} />}
+          {currentView === 'trace' && trace && <TraceTab trace={trace} />}
+        </div>
+      )}
     </main>
   );
 }

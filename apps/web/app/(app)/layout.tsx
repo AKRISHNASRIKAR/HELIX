@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { NavLink } from '../../components/nav-link';
-import { NAV, SOON } from '../../components/nav';
+import { NAV, NAV_MOBILE_EXTRA } from '../../components/nav';
 import { LogoMark } from '../../components/logo';
 import { OrgSwitcher } from '../../components/org-switcher';
 import { NotificationBell } from '../../components/notification-bell';
@@ -70,12 +70,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
                 {item.label}
               </NavLink>
             ))}
-            {SOON.map((label) => (
-              <span key={label} className="flex items-center justify-between rounded-lg px-2.5 py-2 text-sm text-[var(--text-muted)]">
-                {label}
-                <span className="rounded bg-[var(--canvas)] px-1.5 py-0.5 text-[10px]">soon</span>
-              </span>
-            ))}
           </nav>
 
           <div className="mt-auto space-y-3">
@@ -124,7 +118,10 @@ function AgentFleetBlock({ agents }: { agents: AgentSummary[] | null }) {
   }
   const s = summarizeAgents(agents);
   return (
-    <div className="rounded-xl border border-[var(--border)] bg-[var(--canvas)] p-3">
+    <Link
+      href="/agents"
+      className="block rounded-xl border border-[var(--border)] bg-[var(--canvas)] p-3 transition-colors hover:border-[var(--border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+    >
       <p className="text-xs font-medium">
         {s.online} agent{s.online === 1 ? '' : 's'} online
       </p>
@@ -146,7 +143,7 @@ function AgentFleetBlock({ agents }: { agents: AgentSummary[] | null }) {
           />
         ))}
       </div>
-    </div>
+    </Link>
   );
 }
 
@@ -207,7 +204,7 @@ function MobileBar({ me, orgLabel, unread }: { me: Me | null; orgLabel: string; 
             <SoundToggle />
             <NotificationBell count={unread} />
             <form action={logoutAction}>
-              <button type="submit" className="rounded-md px-2 py-1 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]">
+              <button type="submit" className="whitespace-nowrap rounded-md px-2 py-1 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]">
                 Sign out
               </button>
             </form>
@@ -215,7 +212,7 @@ function MobileBar({ me, orgLabel, unread }: { me: Me | null; orgLabel: string; 
         )}
       </div>
       <nav className="flex gap-1 overflow-x-auto px-3 py-2" aria-label="Main">
-        {NAV.map((item) => (
+        {[...NAV, ...NAV_MOBILE_EXTRA].map((item) => (
           <NavLink key={item.href} href={item.href} icon={item.icon} compact>
             {item.label}
           </NavLink>

@@ -19,7 +19,7 @@ export default async function DataSourcesPage() {
       <PageHeader
         eyebrow="Data"
         title="Data sources"
-        description="Databases, files, MCP servers and repositories your agents can read. HELIX discovers tables and column types on connect."
+        description="The data your agents can read. HELIX finds the tables and columns when you connect."
         actions={
           <Link href="/data-sources/new" className={buttonClass('primary', 'md')}>
             + Connect a source
@@ -63,17 +63,6 @@ export default async function DataSourcesPage() {
             {sources.map((s) => (
               <SourceCard key={s.id ?? s.name} source={s} />
             ))}
-            <Link
-              href="/data-sources/new"
-              className="group grid h-full min-h-[180px] place-items-center rounded-2xl border border-dashed border-[var(--border-strong)] text-center text-sm text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-            >
-              <span>
-                <span className="mx-auto grid h-10 w-10 place-items-center rounded-full border border-[var(--border-strong)] text-lg transition-transform duration-300 group-hover:rotate-90 group-hover:scale-110">
-                  +
-                </span>
-                <span className="mt-2 block font-medium">Connect another source</span>
-              </span>
-            </Link>
           </Stagger>
         </>
       )}

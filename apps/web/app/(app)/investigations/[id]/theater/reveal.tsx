@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { EASE, LiveDot, Typewriter, motion } from '../../../../../components/motion';
+import { EASE, LiveDot, motion } from '../../../../../components/motion';
 import { buttonClass } from '../../../../../components/ui';
 import { formatMs } from '../../../../../lib/trace';
 import type { Timeline } from '../../../../../lib/theater';
@@ -41,9 +41,14 @@ export function Reveal({
           <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-bad)]">
             <LiveDot tone="bad" /> Root cause found
           </p>
-          <p className="mt-3 text-xl font-semibold leading-snug tracking-tight text-[var(--text-primary)] sm:text-2xl lg:text-[28px] lg:leading-[1.25]">
-            {instant ? root.statement : <Typewriter text={root.statement} speed={11} delay={500} />}
-          </p>
+          <motion.p
+            className="mt-3 text-xl font-semibold leading-snug tracking-tight text-[var(--text-primary)] sm:text-2xl lg:text-[28px] lg:leading-[1.25]"
+            initial={instant ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3, ease: EASE }}
+          >
+            {root.statement}
+          </motion.p>
           <p className="mt-3 text-xs text-[var(--text-muted)]">
             {timeline.findingTotal} findings and {timeline.evidenceTotal} pieces of evidence
             {real ? `, all gathered in ${real} of real time` : ''}.

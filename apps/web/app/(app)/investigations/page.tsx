@@ -28,17 +28,11 @@ export default async function InvestigationsPage() {
         className="helix-beam relative scroll-mt-6 overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-lg)] sm:p-8"
       >
         <div className="helix-dots pointer-events-none absolute inset-0 opacity-60" aria-hidden />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[70%] -translate-x-1/2 rounded-full blur-3xl"
-          style={{ background: 'radial-gradient(closest-side, var(--glow), transparent)' }}
-        />
         <div className="relative">
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--text-muted)]">Investigations</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">Ask HELIX anything.</h1>
           <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)] sm:text-base">
-            The Coordinator plans, specialist agents dig through your data in parallel, and you get one root cause with
-            the evidence behind it.
+            Ask why a number changed. Five agents check your data and come back with one root cause and what to do.
           </p>
           <div className="mt-6">
             {demo ? (
@@ -68,7 +62,7 @@ export default async function InvestigationsPage() {
             {[
               { label: 'Total', value: sorted.length },
               { label: 'Running', value: running },
-              { label: 'Autonomous', value: autonomous },
+              ...(autonomous > 0 ? [{ label: 'Autonomous', value: autonomous }] : []),
             ].map((s) => (
               <div key={s.label}>
                 <dt className="text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)]">{s.label}</dt>

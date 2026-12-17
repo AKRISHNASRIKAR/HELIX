@@ -1,7 +1,7 @@
 'use client';
 
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform, type HTMLMotionProps } from 'motion/react';
-import { Children, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Children, useEffect, useRef, type ReactNode } from 'react';
 import { useSound } from './experience';
 import type { Cue } from '../lib/sound';
 
@@ -107,62 +107,6 @@ export function CountUp({
     <motion.span ref={ref} className={`tabular-nums ${className ?? ''}`}>
       {text}
     </motion.span>
-  );
-}
-
-/** Types text out character by character, with optional typewriter ticks. */
-export function Typewriter({
-  text,
-  speed = 14,
-  delay = 0,
-  sound = true,
-  className,
-  onDone,
-}: {
-  text: string;
-  speed?: number;
-  delay?: number;
-  sound?: boolean;
-  className?: string;
-  onDone?: () => void;
-}) {
-  const [n, setN] = useState(0);
-  const play = useSound();
-  const reduce = useReducedMotion();
-  useEffect(() => {
-    if (reduce) {
-      setN(text.length);
-      onDone?.();
-      return;
-    }
-    setN(0);
-    let i = 0;
-    let id: number | undefined;
-    const start = window.setTimeout(() => {
-      id = window.setInterval(() => {
-        i += 1;
-        setN(i);
-        if (sound && i % 3 === 0) play('type');
-        if (i >= text.length) {
-          window.clearInterval(id);
-          onDone?.();
-        }
-      }, speed);
-    }, delay);
-    return () => {
-      window.clearTimeout(start);
-      if (id) window.clearInterval(id);
-    };
-    // onDone, play and sound are read at call time on purpose: restarting the
-    // animation whenever a parent re-renders would loop forever.
-  }, [text, speed, delay, reduce]);
-  const done = n >= text.length;
-  return (
-    <span className={className}>
-      {text.slice(0, n)}
-      {!done && <span className="ml-0.5 inline-block h-[1em] w-[2px] translate-y-[2px] animate-pulse bg-current" aria-hidden />}
-      <span className="sr-only">{text}</span>
-    </span>
   );
 }
 

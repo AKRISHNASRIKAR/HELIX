@@ -7,7 +7,7 @@ import { AgentGlyph } from '../../../components/brand/agent-glyph';
 import { AgentFlow } from './agent-flow';
 import { AgentStats } from './agent-stats';
 
-export const metadata = { title: 'Agents · HELIX' };
+export const metadata = { title: 'How it works · HELIX' };
 
 const STATUS: Record<AgentSummary['status'], { label: string; tone: 'accent' | 'bad' | 'good' | null }> = {
   BUSY: { label: 'Working', tone: 'accent' },
@@ -31,9 +31,9 @@ export default async function AgentsPage() {
   return (
     <main className="space-y-6">
       <PageHeader
-        eyebrow="Agents"
-        title="Agent registry"
-        description="Five specialists, one investigation. Each agent asks for exactly the context it needs, and the Context Engine assembles it before every task."
+        eyebrow="How it works"
+        title="Five agents, one answer"
+        description="Each question follows the same path. Every agent gets only the data it needs."
         actions={
           agents && agents.length > 0 ? (
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs text-[var(--text-secondary)]">
@@ -58,7 +58,7 @@ export default async function AgentsPage() {
                 <div className="helix-dots pointer-events-none absolute inset-0 opacity-50" aria-hidden />
                 <div className="relative">
                   <h2 className="text-sm font-semibold">How an investigation flows</h2>
-                  <p className="mt-0.5 text-xs text-[var(--text-muted)]">Every question or monitor alert follows this path.</p>
+                  <p className="mt-0.5 text-xs text-[var(--text-muted)]">Every question follows this path.</p>
                   <div className="mt-5">
                     <AgentFlow agents={sorted.map((a) => ({ type: a.type, name: a.name, status: a.status }))} />
                   </div>
