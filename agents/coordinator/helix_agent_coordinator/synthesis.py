@@ -11,8 +11,15 @@ Root cause (Phase 7):
   and scores >= ROOT_CAUSE_MIN_SCORE, it becomes a new COORDINATOR DIAGNOSTIC
   finding (isRootCause, confidence = score) linked to all contributing
   evidence plus the `root_cause_ranking` evidence.
-- When only a bare anomaly exists (no enrichments), the Phase 5 rule applies:
-  the highest-confidence DIAGNOSTIC finding with confidence >= 0.9.
+- Candidates are limited to what was asked: the question's metric and
+  direction (or the monitor trigger's), at SIGNIFICANT_SEVERITY or above
+  (HIGH, the bar monitors alert at; a monitor-triggered run uses its own
+  anomaly's severity). With nothing qualifying, no root cause is named and
+  `outcome.note` says so: a natural MEDIUM wobble, a spike when a drop was
+  asked about, or another metric's anomaly is not an answer.
+- When only a bare anomaly exists (no enrichments), the Phase 5 rule applies
+  to the findings backed by that anomaly: the highest-confidence DIAGNOSTIC
+  one with confidence >= 0.9.
 - Culprit and fix plan: when the selected candidate's trigger is a deploy
   (`event_alignment`, not a revert), the ranking evidence also carries
   `culprit` (who shipped what, from the deploy feed) and a rules-based
@@ -48,6 +55,11 @@ from .fix_plan import build_fix_plan, culprit_from_event, format_when
 ROOT_CAUSE_MIN_CONFIDENCE = 0.9
 #: Phase 7: a synthesized candidate needs at least this score.
 ROOT_CAUSE_MIN_SCORE = 0.75
+#: Weakest anomaly severity that can be called a root cause (monitors alert at HIGH).
+SIGNIFICANT_SEVERITY = "HIGH"
+#: When the question names the day, that day qualifies at any score; the ranking
+#: then needs a sharp slice move for a total that is within the normal range.
+ASKED_DAY_SEVERITY = "LOW"
 #: A KPI moving the wrong way by more than this many percentage points earns a recommendation.
 KPI_CHANGE_THRESHOLD = 10.0
 
@@ -88,6 +100,37 @@ class RootCauseOutcome:
     #: True when `root` was created by the Coordinator (append it to findings).
     synthesized: bool = False
     method: str = "phase5"
+    #: Why no root cause was named, when the question's metric had no significant
+    #: anomaly in the asked direction.
+    note: str | None = None
+
+
+def _no_significant_note(
+    evidence: list[RunEvidence], metric_key: str | None, direction: str | None,
+    min_severity: str | None, day: str | None = None,
+) -> str | None:
+    if not metric_key:
+        return None
+    name = next(
+        (e.data.get("metricName") for e in evidence
+         if (e.data or {}).get("metricKey") == metric_key and e.data.get("metricName")),
+        metric_key,
+    )
+    move = {"drop": " drop", "spike": " spike"}.get(direction or "", " anomaly")
+    if day:
+        return (
+            f"{_cap_first(str(name))} on {day} was within its normal range and no channel, "
+            "segment or country moved sharply that day, so no root cause is named."
+        )
+    bar = f"{min_severity} or CRITICAL" if min_severity == "HIGH" else f"{min_severity}+"
+    return (
+        f"No significant {str(name).lower()}{move} ({bar} severity) was found in the data, "
+        "so no root cause is named."
+    )
+
+
+def _cap_first(text: str) -> str:
+    return text[:1].upper() + text[1:]
 
 
 def synthesize_root_cause(
@@ -96,8 +139,14 @@ def synthesize_root_cause(
     *,
     synthesis_task_id: UUID,
     metric_key: str | None = None,
+    direction: str | None = None,
+    min_severity: str | None = SIGNIFICANT_SEVERITY,
+    day: str | None = None,
 ) -> RootCauseOutcome:
-    candidates = rank_root_causes(findings, evidence, metric_key=metric_key)
+    candidates = rank_root_causes(
+        findings, evidence, metric_key=metric_key, direction=direction,
+        min_severity=min_severity, day=day,
+    )
     top = candidates[0] if candidates else None
     enriched = top is not None and top.enriched
     selected = top if enriched and top.score >= ROOT_CAUSE_MIN_SCORE else None
@@ -148,9 +197,23 @@ def synthesize_root_cause(
             )
     outcome = RootCauseOutcome(ranking_evidence=ranking, candidates=candidates)
 
+    if top is None:
+        # Nothing significant on the asked metric/direction: name no root cause.
+        has_anomalies = any(_kind(e) == "anomaly" for e in evidence)
+        if has_anomalies or day:
+            outcome.note = _no_significant_note(
+                evidence, metric_key, direction, min_severity, day
+            ) or (
+                "No significant anomaly was found in the data, so no root cause is named."
+            )
+        else:
+            outcome.root = select_root_cause(findings)
+        return outcome
     if not enriched:
-        # Phase 5 fallback: a bare anomaly (or nothing rankable).
-        outcome.root = select_root_cause(findings)
+        # Phase 5 fallback: a bare anomaly. Only findings backed by it qualify.
+        anchor_id = top.anomaly_evidence_id
+        backed = [f for f in findings if anchor_id in f.evidence_ids]
+        outcome.root = select_root_cause(backed)
         return outcome
 
     outcome.method = "ranked"
@@ -168,6 +231,10 @@ def synthesize_root_cause(
         )
         outcome.synthesized = True
     return outcome
+
+
+def _kind(e: RunEvidence) -> str | None:
+    return (e.data or {}).get("kind")
 
 
 def overall_confidence(findings: list[RunFinding], root: RunFinding | None) -> float | None:
@@ -202,6 +269,7 @@ def build_summary(
     root: RunFinding | None,
     confidence: float | None,
     candidate: RootCauseCandidate | None = None,
+    note: str | None = None,
 ) -> str:
     """`tasks` are the domain tasks (the synthesis task is not a failure source)."""
     failed = [t for t in tasks if t.status != AgentTaskStatus.SUCCEEDED]
@@ -230,6 +298,10 @@ def build_summary(
         parts.append(f"Root cause: {root.statement}")
         if descriptive is not None:
             parts.append(f"Context: {descriptive.statement}")
+    elif note is not None:
+        parts.append(note)
+        if descriptive is not None:
+            parts.append(f"Context: {descriptive.statement}")
     elif candidate is not None:
         parts.append(
             f"No root-cause candidate reached the {ROOT_CAUSE_MIN_SCORE:.0%} score needed to "
@@ -246,7 +318,11 @@ def build_summary(
         )
         if descriptive is not None and descriptive is not top:
             parts.append(f"Context: {descriptive.statement}")
-    parts.append(f"{len(findings)} finding(s) in total; overall confidence {_pct(confidence)}.")
+    if note is not None and root is None:
+        # No root cause: an average of unrelated findings' confidences means nothing.
+        parts.append(f"{len(findings)} finding(s) in total.")
+    else:
+        parts.append(f"{len(findings)} finding(s) in total; overall confidence {_pct(confidence)}.")
     return " ".join(parts)
 
 

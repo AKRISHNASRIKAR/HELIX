@@ -11,13 +11,23 @@ One candidate per *anchor*: an `anomaly` evidence on the question's metric
 (`metric_key`, default: the metricKey of the first `anomaly` evidence, which
 is the Analytics Agent's top-ranked anomaly because step 0 is collected
 first). Anchors keep their input order, so ties keep the agent's ranking.
+
+Anchors are also filtered by what was asked: with `direction` ("drop" or
+"spike") only anomalies moving that way qualify, and with `min_severity` only
+anomalies at or above it (the Coordinator uses HIGH, the bar monitors alert
+at). With `metric_key` given and nothing qualifying there are no candidates:
+"no significant revenue drop" is the honest answer, not an explanation of a
+spike or of another metric. With `day` (a date named in the question) only
+that day's anomaly qualifies.
 Each candidate is enriched with the evidence that explains the same day:
 
 - segment (s): `segment` / `segment_volume` evidence with the same date and a
   non-null topSlice; s = max(concentration), clipped to [0, 1].
-- event (e): `event_alignment` evidence with the same date; the event with a
-  keywordMatch is preferred, then the highest confidence; e = its confidence
-  (the Product Agent already folds keyword relevance into it). The statement
+- event (e): `event_alignment` evidence with the same date *and* a
+  keywordMatch (its labels share a word with the affected segment or the
+  metric's area, e.g. "web" for channel = web, "payments" for refunds), the
+  highest confidence first; e = its confidence. A deploy that merely shipped
+  nearby, with nothing tying it to what broke, is not named as the trigger. The statement
   names who shipped it ("shipped by <author>") when the feed says so and the
   event is not a revert; `eventEvidenceId` records which event was chosen.
 - co-anomaly (c): `co_anomaly` evidence, or `anomaly` evidence on another
@@ -101,21 +111,75 @@ def score_components(anomaly: float, segment: float, event: float, co_anomaly: f
     return round(_clip(score), 4)
 
 
+SEVERITY_ORDER = {"LOW": 0, "MEDIUM": 1, "HIGH": 2, "CRITICAL": 3}
+
+
+def anomaly_direction(e: RunEvidence) -> str:
+    score = _num(e.data.get("deviationScore"))
+    return e.data.get("direction") or ("drop" if score < 0 else "spike")
+
+
+def meets_severity(e: RunEvidence, min_severity: str | None) -> bool:
+    if not min_severity:
+        return True
+    have = SEVERITY_ORDER.get(str(e.data.get("severity") or "").upper(), -1)
+    return have >= SEVERITY_ORDER.get(min_severity.upper(), 0)
+
+
 def rank_root_causes(
     findings: list[RunFinding],
     evidence: list[RunEvidence],
     *,
     metric_key: str | None = None,
+    direction: str | None = None,
+    min_severity: str | None = None,
+    day: str | None = None,
 ) -> list[RootCauseCandidate]:
     anomalies = [e for e in evidence if _kind(e) == "anomaly"]
     if not anomalies:
         return []
-    metric_key = metric_key or anomalies[0].data.get("metricKey")
-    anchors = [e for e in anomalies if e.data.get("metricKey") == metric_key] or anomalies[:1]
+    if metric_key:
+        anchors = [e for e in anomalies if e.data.get("metricKey") == metric_key]
+    else:
+        first = anomalies[0].data.get("metricKey")
+        anchors = [e for e in anomalies if e.data.get("metricKey") == first]
+    if direction in ("drop", "spike"):
+        anchors = [e for e in anchors if anomaly_direction(e) == direction]
+    anchors = [e for e in anchors if meets_severity(e, min_severity)]
+    if day:
+        anchors = [
+            e for e in anchors if str(_day(e.data.get("date") or e.data.get("timestamp"))) == day
+        ]
 
     candidates = [_candidate(anchor, findings, evidence) for anchor in anchors]
+    if day:
+        # A day the user named whose total is not unusual (LOW) only gets a
+        # cause when one slice moved sharply the asked way; otherwise noise.
+        candidates = [
+            c for c, a in zip(candidates, anchors, strict=True)
+            if meets_severity(a, "MEDIUM") or _sharp_slice(c, evidence, anomaly_direction(a))
+        ]
     candidates.sort(key=lambda c: -c.score)
     return candidates
+
+
+#: How far a slice must move (percent vs its expected) to explain a day whose
+#: total is within the normal range.
+SHARP_SLICE_PERCENT = 30.0
+
+
+def _sharp_slice(c: RootCauseCandidate, evidence: list[RunEvidence], direction: str) -> bool:
+    ids = set(c.contributing_evidence_ids)
+    for e in evidence:
+        top = e.data.get("topSlice") if e.id in ids and _kind(e) in _SEGMENT_KINDS else None
+        if isinstance(top, dict):
+            delta = _num(top.get("deltaPercent"))
+            sharp = delta <= -SHARP_SLICE_PERCENT if direction == "drop" else (
+                delta >= SHARP_SLICE_PERCENT
+            )
+            if sharp:
+                return True
+    return False
 
 
 # ---------------------------------------------------------------------------
@@ -146,9 +210,11 @@ def _candidate(
     primary_segment = _pick_segment(segments, metric_key)
 
     # trigger: aligned event ------------------------------------------------
-    events = [e for e in same_day if _kind(e) == "event_alignment"]
+    events = [
+        e for e in same_day if _kind(e) == "event_alignment" and e.data.get("keywordMatch")
+    ]
     # A revert or hotfix is a response to the problem, not its trigger.
-    events.sort(key=lambda e: (_is_revert(e), not e.data.get("keywordMatch"), -e.confidence))
+    events.sort(key=lambda e: (_is_revert(e), -e.confidence))
     event = events[0] if events else None
     event_score = event.confidence if event else 0.0
     if event is not None:
@@ -302,10 +368,19 @@ def _statement(
         move = "shortfall" if is_drop else "increase"
         amount = ""
         if total.get("delta") is not None:
-            seg_unit = segment.data.get("unit") or unit
-            amount = _value(abs(_num(total.get("delta"))), seg_unit)
+            if segment.data.get("metricKey") == data.get("metricKey"):
+                amount = _value(abs(_num(total.get("delta"))), segment.data.get("unit") or unit)
+            else:
+                # A breakdown of another metric (an order-count split for a revenue
+                # drop): state its delta in that metric's own terms, never in the
+                # anchor's unit.
+                noun = (segment.data.get("metricName") or segment.data.get("metricKey")
+                        or "units").lower()
+                amount = f"{_value(abs(_num(total.get('delta'))), segment.data.get('unit'))} {noun}"
             formatted["totalDelta"] = amount
         whole = f"{amount} {move}" if amount else move
+        if amount and segment.data.get("metricKey") != data.get("metricKey"):
+            whole = f"{move} of {amount}"
         if share_value > 1:
             # The slice moved more than the total; other slices partly offset it.
             explain = (

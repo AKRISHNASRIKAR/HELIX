@@ -202,3 +202,49 @@ def test_number_guard():
     assert summary_numbers_ok("Down 41% on 2026-10-08.", allowed) == ["41"]
     assert summary_numbers_ok("No numbers here.", []) == []
     assert summary_numbers_ok("3 agents", []) == ["3"]
+
+
+def _ground_truth_evidence():
+    from helix_contracts import RunEvidence, RunFinding
+    from helix_root_cause.testing import orders_ground_truth
+
+    evidence, findings = [], []
+    for result in orders_ground_truth().values():
+        evidence += [RunEvidence.model_validate(e) for e in result["evidence"]]
+        findings += [RunFinding.model_validate(f) for f in result["findings"]]
+    return findings, evidence
+
+
+def test_no_root_cause_when_asked_direction_has_no_significant_anomaly():
+    from uuid import uuid4
+
+    from helix_agent_coordinator.synthesis import build_summary, synthesize_root_cause
+
+    findings, evidence = _ground_truth_evidence()
+    outcome = synthesize_root_cause(
+        findings, evidence, synthesis_task_id=uuid4(), metric_key="revenue", direction="spike"
+    )
+    assert outcome.root is None
+    assert outcome.note.startswith("No significant revenue spike (HIGH or CRITICAL severity)")
+    summary = build_summary("COMPLETED", [], findings, None, None, None, note=outcome.note)
+    assert outcome.note in summary
+    assert "overall confidence" not in summary
+
+    asked = synthesize_root_cause(
+        findings, evidence, synthesis_task_id=uuid4(), metric_key="revenue", direction="drop"
+    )
+    assert asked.root is not None and asked.note is None
+
+
+def test_asked_day_without_anomaly_says_so():
+    from uuid import uuid4
+
+    from helix_agent_coordinator.synthesis import ASKED_DAY_SEVERITY, synthesize_root_cause
+
+    findings, evidence = _ground_truth_evidence()
+    outcome = synthesize_root_cause(
+        findings, evidence, synthesis_task_id=uuid4(), metric_key="revenue", direction="drop",
+        min_severity=ASKED_DAY_SEVERITY, day="1999-01-01",
+    )
+    assert outcome.root is None
+    assert "on 1999-01-01 was within its normal range" in outcome.note

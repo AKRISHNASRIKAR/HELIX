@@ -53,7 +53,9 @@ from .context import DEFAULT_REQUIREMENTS, ContextProvider, assemble_locally, to
 from .planner import build_llm_plan, build_plan, with_synthesis
 from .progress import NullProgressReporter, ProgressReporter
 from .synthesis import (
+    ASKED_DAY_SEVERITY,
     LLM_SUMMARY_SYSTEM,
+    SIGNIFICANT_SEVERITY,
     SUMMARY_SCHEMA,
     RootCauseOutcome,
     build_recommendations,
@@ -239,7 +241,10 @@ class CoordinatorAgent(BaseAgent):
         confidence = overall_confidence(findings, root)
         evidence_by_id = {e.id: e for e in evidence}
         recommendations = build_recommendations(findings, evidence_by_id, root)
-        summary = build_summary(status, domain_tasks, findings, root, confidence, candidate)
+        note = outcome.note if outcome else None
+        summary = build_summary(
+            status, domain_tasks, findings, root, confidence, candidate, note=note
+        )
         if status != "FAILED" and findings:
             summary = await self._llm_summary(
                 run, summary, status=status, root=root, candidate=candidate,
@@ -349,6 +354,31 @@ class CoordinatorAgent(BaseAgent):
             error=reason,
             timeoutMs=self.task_timeout_ms,
         )
+
+    @staticmethod
+    def _question_focus(
+        inv: Any, run: _Run
+    ) -> tuple[str | None, str | None, str | None, str | None]:
+        """(metricKey, direction, minimum severity, day) the root cause must match.
+
+        A monitor-triggered run anchors on its trigger (and that anomaly's own
+        severity); a question uses the Analytics Agent's reading of it (the
+        `plan` it stores: metric, directionHint, targetDate) with the HIGH bar,
+        or the MEDIUM bar when the question names the day.
+        """
+        trigger = inv.trigger_context or {}
+        if trigger.get("metricKey"):
+            return (trigger.get("metricKey"), trigger.get("direction"),
+                    trigger.get("severity") or SIGNIFICANT_SEVERITY, None)
+        for task in run.tasks.values():
+            if task.agent_type != AgentType.ANALYTICS or not isinstance(task.result, dict):
+                continue
+            plan = task.result.get("plan") or {}
+            if plan.get("metric"):
+                day = plan.get("targetDate")
+                bar = ASKED_DAY_SEVERITY if day else SIGNIFICANT_SEVERITY
+                return plan.get("metric"), plan.get("directionHint"), bar, day
+        return None, None, SIGNIFICANT_SEVERITY, None
 
     def _upstream(self, step: RunStep, run: _Run) -> ContextUpstream:
         return ContextUpstream(
@@ -559,9 +589,10 @@ class CoordinatorAgent(BaseAgent):
 
         findings = [f for o in all_orders for f in run.findings_by_order.get(o, [])]
         evidence = [e for o in all_orders for e in run.evidence_by_order.get(o, [])]
-        metric_key = (inv.trigger_context or {}).get("metricKey")
+        metric_key, direction, min_severity, day = self._question_focus(inv, run)
         outcome = synthesize_root_cause(
-            findings, evidence, synthesis_task_id=task_id, metric_key=metric_key
+            findings, evidence, synthesis_task_id=task_id, metric_key=metric_key,
+            direction=direction, min_severity=min_severity, day=day,
         )
         own_evidence = [outcome.ranking_evidence]
         own_findings = [outcome.root] if outcome.synthesized and outcome.root else []

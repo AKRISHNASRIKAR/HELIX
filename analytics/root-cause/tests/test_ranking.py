@@ -218,3 +218,77 @@ def test_score_is_monotonic(component):
     assert score_components(1, 1, 1, 1) == 0.952  # 1 - 0.3 * 0.4 * 0.5 * 0.8
     assert score_components(0, 0, 0, 0) == 0.0
     assert score_components(1, 0, 0, 0) == 0.7
+
+
+def test_direction_filter_drops_opposite_anomalies():
+    findings, evidence = collect(orders_ground_truth())
+    assert rank_root_causes(findings, evidence, metric_key="revenue", direction="spike") == []
+    assert rank_root_causes(findings, evidence, metric_key="revenue", direction="drop")
+
+
+def test_severity_bar_excludes_weak_anomalies():
+    findings, evidence = collect(orders_ground_truth())
+    for e in by_kind(evidence, "anomaly"):
+        e.data["severity"] = "MEDIUM"
+    assert rank_root_causes(findings, evidence, min_severity="HIGH") == []
+    assert rank_root_causes(findings, evidence, min_severity="MEDIUM")
+
+
+def test_metric_key_without_matching_anomaly_gives_no_candidates():
+    findings, evidence = collect(orders_ground_truth())
+    assert rank_root_causes(findings, evidence, metric_key="customers_signups") == []
+
+
+def test_unrelated_deploy_is_not_named():
+    results = orders_ground_truth()
+    data = results["PRODUCT"]["evidence"][0]["data"]
+    data["keywordMatch"] = []
+    findings, evidence = collect(results)
+    [top] = rank_root_causes(findings, evidence)
+    assert "deploy" not in top.statement
+    assert top.event_evidence_id is None
+    assert top.components["event"] == 0.0
+
+
+def test_order_count_breakdown_is_not_stated_in_dollars():
+    results = orders_ground_truth()
+    # Only the order-volume breakdown explains the revenue drop.
+    results["ANALYTICS"]["evidence"] = [
+        e for e in results["ANALYTICS"]["evidence"] if e["data"].get("kind") != "segment"
+    ]
+    for e in results["FINANCE"]["evidence"]:
+        if e["data"].get("kind") == "segment_volume":
+            e["data"]["unit"] = None
+    findings, evidence = collect(results)
+    [top] = rank_root_causes(findings, evidence)
+    volume = by_kind(evidence, "segment_volume")[0]
+    delta = abs(volume.data["total"]["delta"])
+    assert f"${delta:,.2f}" not in top.statement
+    assert "orders" in top.statement.split("(", 1)[1]
+
+
+def _anomaly_day(evidence) -> str:
+    e = by_kind(evidence, "anomaly")[0]
+    return str(e.data.get("date") or e.data.get("timestamp"))[:10]
+
+
+def test_asked_day_keeps_only_that_day():
+    findings, evidence = collect(orders_ground_truth())
+    day = _anomaly_day(evidence)
+    assert rank_root_causes(findings, evidence, metric_key="revenue", day=day)
+    assert rank_root_causes(findings, evidence, metric_key="revenue", day="1999-01-01") == []
+
+
+def test_asked_day_within_normal_range_needs_a_sharp_slice():
+    findings, evidence = collect(orders_ground_truth())
+    day = _anomaly_day(evidence)
+    for e in by_kind(evidence, "anomaly"):
+        e.data["severity"] = "LOW"
+    # The fixture's top slice (web) fell far more than 30%: still explained.
+    assert rank_root_causes(findings, evidence, metric_key="revenue", day=day, min_severity="LOW")
+    for e in evidence:
+        if isinstance(e.data.get("topSlice"), dict):
+            e.data["topSlice"]["deltaPercent"] = -12.0
+    assert rank_root_causes(
+        findings, evidence, metric_key="revenue", day=day, min_severity="LOW"
+    ) == []
